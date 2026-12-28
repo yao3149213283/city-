@@ -1,0 +1,299 @@
+/* ==========================================================================
+   bath.css —— 沈阳洗浴文化页专属样式
+   延续全站「红墙 + 琉璃金 + 冬夜蓝」，叠加一点暖木与热汽氛围
+   ========================================================================== */
+
+.bath-hero .hero-shade {
+  background:
+    radial-gradient(50% 50% at 50% 55%, rgba(9, 13, 19, .05) 0%, rgba(9, 13, 19, .56) 78%),
+    linear-gradient(180deg, rgba(8, 12, 18, .5) 0%, rgba(8, 12, 18, .2) 32%, rgba(11, 16, 23, .58) 74%, #0B1017 100%);
+}
+.bath-hero .hero-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 42% at 50% 66%, rgba(201, 162, 39, .14), transparent 70%);
+}
+.bath-hero .hero-breadcrumb a { transition: color .25s; }
+.bath-hero .hero-breadcrumb a:hover { color: var(--gold-light); }
+
+/* ---------- 数据名片与三代澡堂 ---------- */
+.bath-facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.bath-fact {
+  position: relative; overflow: hidden; padding: 28px 24px 24px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(155deg, rgba(24, 33, 45, .96), rgba(12, 18, 27, .96));
+  transition: transform .4s var(--ease), border-color .35s;
+}
+.bath-fact:hover { transform: translateY(-4px); border-color: rgba(201, 162, 39, .38); }
+.bath-fact::before {
+  content: ""; position: absolute; left: 24px; top: 0; width: 38px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.bath-fact > b {
+  display: block; font-family: var(--serif); font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  font-weight: 900; line-height: 1.15; color: var(--gold-light); letter-spacing: .05em;
+}
+.bath-fact strong { display: block; margin-top: 10px; font-size: 14px; letter-spacing: .18em; color: var(--ink); }
+.bath-fact p { margin-top: 9px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+
+.era-strip {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 22px; margin-top: 26px;
+}
+.era-card {
+  position: relative; padding: 30px 28px 28px; border-radius: 18px;
+  border: 1px solid rgba(201, 162, 39, .2);
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(158, 43, 37, .14), transparent 65%),
+    linear-gradient(180deg, #121B26, #0E151E);
+}
+.era-no { font-size: 12px; letter-spacing: .28em; color: var(--gold); }
+.era-card h3 { margin: 14px 0 12px; font-family: var(--serif); font-size: 1.75rem; letter-spacing: .1em; color: var(--ink); }
+.era-card p { font-size: 14.5px; line-height: 1.95; color: var(--muted); }
+.era-card small { display: block; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; letter-spacing: .14em; color: var(--faint); }
+.fact-footnote, .scene-disclaimer { margin-top: 22px; font-size: 12px; line-height: 1.85; letter-spacing: .03em; color: var(--faint); }
+
+/* ---------- 洗大澡四步切换 ---------- */
+.ritual-section { overflow: hidden; }
+.ritual-section::before {
+  content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+  right: -220px; top: 12%; pointer-events: none;
+  background: radial-gradient(circle, rgba(201, 162, 39, .08), transparent 68%);
+}
+.ritual-shell { position: relative; display: grid; grid-template-columns: .34fr .66fr; gap: 24px; align-items: stretch; }
+.ritual-tabs { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.ritual-tab {
+  position: relative; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px;
+  width: 100%; flex: 1; min-height: 92px; padding: 20px 22px; text-align: left;
+  border: 1px solid var(--line); border-radius: 16px; background: rgba(14, 21, 30, .78);
+  transition: background .35s var(--ease), border-color .35s, transform .35s var(--ease), box-shadow .35s;
+}
+.ritual-tab:hover { border-color: rgba(201, 162, 39, .35); transform: translateX(3px); }
+.ritual-tab.is-active {
+  border-color: rgba(201, 162, 39, .62);
+  background: linear-gradient(125deg, rgba(158, 43, 37, .25), rgba(201, 162, 39, .1) 55%, rgba(18, 26, 36, .95));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .34);
+}
+.ritual-tab.is-active::before {
+  content: ""; position: absolute; left: -1px; top: 20%; bottom: 20%; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--gold); box-shadow: 0 0 14px var(--gold);
+}
+.rt-no { font-family: var(--serif); font-size: 1.55rem; font-weight: 900; color: rgba(232, 201, 106, .48); transition: color .3s; }
+.ritual-tab.is-active .rt-no { color: var(--gold-light); }
+.rt-text b { display: block; font-family: var(--serif); font-size: 1.38rem; letter-spacing: .14em; color: var(--ink); }
+.rt-text small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.rt-arrow { color: var(--gold); opacity: 0; transform: translateX(-6px); transition: .3s var(--ease); }
+.ritual-tab.is-active .rt-arrow { opacity: 1; transform: none; }
+.ritual-progress { height: 3px; margin: 4px 22px 0; border-radius: 99px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.ritual-progress span { display: block; width: 25%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red-bright), var(--gold-light)); transition: width .45s var(--ease); }
+
+.ritual-stage { min-width: 0; }
+.ritual-pane {
+  display: grid; grid-template-columns: .92fr 1.08fr; min-height: 100%;
+  border: 1px solid rgba(201, 162, 39, .28); border-radius: 22px; overflow: hidden;
+  background: linear-gradient(145deg, #18222E, #0E151E); box-shadow: var(--shadow-lg);
+}
+.ritual-pane[hidden] { display: none !important; }
+.ritual-visual { position: relative; min-height: 430px; overflow: hidden; background: #121A24; }
+.ritual-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.ritual-visual::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 12, 18, .08) 45%, rgba(8, 12, 18, .68) 100%), linear-gradient(90deg, transparent 70%, rgba(14, 21, 30, .42) 100%);
+}
+.rv-badge {
+  position: absolute; left: 22px; top: 22px; z-index: 3; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid rgba(232, 201, 106, .5); background: rgba(11, 16, 23, .72); backdrop-filter: blur(10px);
+  font-size: 11px; letter-spacing: .2em; color: var(--gold-light);
+}
+.ritual-visual.is-missing img { display: none; }
+.ritual-visual.is-missing::before { content: "洗浴场景示意图 · 待补充素材"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold); font-size: 13px; letter-spacing: .14em; }
+
+.steam { position: absolute; z-index: 2; bottom: -12%; width: 70%; height: 62%; border-radius: 50%; pointer-events: none; filter: blur(30px); opacity: .22; background: radial-gradient(ellipse, rgba(255, 248, 232, .85), transparent 70%); animation: steamRise 7s ease-in-out infinite; }
+.steam-a { left: 4%; }
+.steam-b { right: -8%; animation-delay: -3.5s; animation-duration: 8.5s; }
+@keyframes steamRise {
+  0%, 100% { transform: translateY(8%) scale(.92); opacity: .12; }
+  50% { transform: translateY(-28%) scale(1.14); opacity: .3; }
+}
+
+.ritual-info { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 3.6vw, 48px); animation: paneIn .48s var(--ease); }
+@keyframes paneIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.ri-kicker { font-size: 12px; letter-spacing: .26em; color: var(--gold); }
+.ritual-info h3 { margin: 12px 0 18px; font-family: var(--serif); font-size: clamp(1.7rem, 2.7vw, 2.3rem); line-height: 1.3; letter-spacing: .06em; color: var(--ink); }
+.ritual-info > p:not(.ri-kicker) { font-size: 15px; line-height: 1.95; color: var(--muted); }
+.ri-tip { margin-top: 24px; padding: 16px 18px; border-left: 2px solid var(--gold); border-radius: 0 12px 12px 0; background: rgba(201, 162, 39, .07); }
+.ri-tip b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .2em; color: var(--gold-light); }
+.ri-tip span { font-size: 13.5px; line-height: 1.85; color: rgba(237, 232, 223, .82); }
+.ritual-info .chips { margin-top: 22px; }
+
+/* ---------- 搓澡门道 ---------- */
+.rub-showcase { display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(28px, 4vw, 54px); align-items: center; }
+.rub-photo { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(201, 162, 39, .28); background: var(--bg-3); box-shadow: var(--shadow-lg); }
+.rub-photo img { width: 100%; aspect-ratio: 4 / 3.25; object-fit: cover; transition: transform 1s var(--ease); }
+.rub-photo:hover img { transform: scale(1.03); }
+.rub-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 42px 22px 18px; background: linear-gradient(180deg, transparent, rgba(7, 11, 17, .88)); }
+.rub-photo figcaption span { display: block; font-size: 14px; letter-spacing: .14em; color: var(--ink); }
+.rub-photo figcaption small { font-size: 11px; color: var(--muted); }
+.rub-rules { display: flex; flex-direction: column; gap: 16px; }
+.rub-rule { display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(18, 26, 36, .72); transition: border-color .3s, transform .3s var(--ease); }
+.rub-rule:hover { border-color: rgba(201, 162, 39, .35); transform: translateX(3px); }
+.rr-index { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold-dim); font-family: var(--serif); font-size: 1.3rem; font-weight: 900; color: var(--gold-light); background: rgba(201, 162, 39, .06); }
+.rub-rule h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 1.28rem; letter-spacing: .08em; color: var(--ink); }
+.rub-rule p { font-size: 14px; line-height: 1.88; color: var(--muted); }
+
+/* ---------- 搓澡沟通小抄 ---------- */
+.phrase-lab {
+  position: relative; margin-top: clamp(52px, 7vw, 88px); padding: clamp(26px, 4vw, 50px);
+  border-radius: 26px; border: 1px solid rgba(201, 162, 39, .28); overflow: hidden;
+  background:
+    radial-gradient(42% 70% at 100% 10%, rgba(158, 43, 37, .2), transparent 70%),
+    linear-gradient(135deg, #141D29 0%, #0D141D 100%);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .42);
+}
+.phrase-lab { display: grid; grid-template-columns: 1.14fr .86fr; gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.pl-head { margin-bottom: 28px; }
+.pl-head .eyebrow { margin-bottom: 10px; }
+.pl-head h3 { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.45rem); letter-spacing: .07em; color: var(--ink); }
+.pl-head p:last-child { margin-top: 10px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+.choice-group { margin-top: 20px; }
+.cg-label { display: block; margin-bottom: 10px; font-size: 12px; letter-spacing: .2em; color: var(--gold-light); }
+.cg-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.cg-options button {
+  padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(237, 232, 223, .16);
+  background: rgba(255, 255, 255, .025); font-size: 13.5px; letter-spacing: .08em; color: var(--muted);
+  transition: .28s var(--ease);
+}
+.cg-options button:hover { color: var(--ink); border-color: rgba(201, 162, 39, .45); }
+.cg-options button.is-active { background: var(--gold); border-color: var(--gold); color: #1B1303; font-weight: 600; box-shadow: 0 8px 24px rgba(201, 162, 39, .24); }
+.first-check { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.first-check input { position: absolute; width: 0; height: 0; opacity: 0; }
+.first-check > span { width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 5px; border: 1px solid var(--gold-dim); font-size: 11px; color: transparent; transition: .2s; flex: none; }
+.first-check input:checked + span { background: var(--gold); border-color: var(--gold); color: #1B1303; }
+.first-check input:checked + span::after { content: "✓"; font-weight: 700; }
+.first-check input:focus-visible + span { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+.phrase-ticket {
+  position: relative; padding: clamp(26px, 3vw, 36px); border-radius: 20px; color: #2A2116;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201, 162, 39, .22), transparent 36%),
+    linear-gradient(160deg, #F7F0E1 0%, #EDE2CC 100%);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .45), inset 0 0 0 6px rgba(158, 43, 37, .06);
+}
+.ticket-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.ticket-top span { font-size: 10px; letter-spacing: .24em; color: rgba(76, 54, 26, .62); }
+.ticket-top b { font-family: var(--serif); font-size: 1.5rem; letter-spacing: .16em; color: #8E2B24; }
+.ticket-dash { margin: 20px -30px; border-top: 1px dashed rgba(90, 65, 35, .32); }
+.ticket-label { font-size: 12px; letter-spacing: .18em; color: #80653D; }
+.phrase-ticket blockquote { margin-top: 14px; font-family: var(--serif); font-size: clamp(1.1rem, 1.65vw, 1.3rem); font-weight: 700; line-height: 1.95; letter-spacing: .04em; color: #241B11; min-height: 150px; }
+.ticket-summary { margin: 18px 0 22px; padding: 10px 12px; border-radius: 10px; background: rgba(158, 43, 37, .07); font-size: 12px; letter-spacing: .08em; color: #7B2A22; text-align: center; }
+.phrase-ticket .btn { color: #1D1404; }
+.ticket-note { margin-top: 14px; font-size: 11.5px; line-height: 1.75; color: rgba(64, 47, 28, .68); text-align: center; }
+
+/* ---------- 三种空间 ---------- */
+.bath-space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bs-card { overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, #151E2A, #0E151E); transition: transform .4s var(--ease), border-color .35s, box-shadow .4s; }
+.bs-card:hover { transform: translateY(-6px); border-color: rgba(201, 162, 39, .42); box-shadow: 0 24px 54px rgba(0, 0, 0, .42); }
+.bs-media { position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; background: var(--bg-3); }
+.bs-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.bs-card:hover .bs-media img { transform: scale(1.06); }
+.bs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(8, 12, 18, .8)); }
+.bs-media > span { position: absolute; left: 18px; bottom: 14px; z-index: 2; font-size: 12px; letter-spacing: .2em; color: var(--gold-light); }
+.bs-media.is-missing img { display: none; }
+.bs-body { padding: 24px 24px 26px; }
+.bs-body h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 1.4rem; letter-spacing: .06em; color: var(--ink); }
+.bs-body p { font-size: 14px; line-height: 1.88; color: var(--muted); }
+.bs-body .chips { margin-top: 18px; }
+
+/* ---------- 礼仪与入场清单 ---------- */
+.etiquette-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.rule-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.et-rule { padding: 24px 22px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(155deg, rgba(21, 30, 42, .92), rgba(12, 18, 26, .92)); }
+.et-rule > span { font-family: var(--serif); font-size: 1.1rem; font-weight: 900; letter-spacing: .1em; color: var(--red-bright); }
+.et-rule h3 { margin: 8px 0 8px; font-family: var(--serif); font-size: 1.18rem; letter-spacing: .04em; color: var(--ink); }
+.et-rule p { font-size: 13px; line-height: 1.86; color: var(--muted); }
+
+.bath-check-card { position: sticky; top: calc(var(--nav-h) + 24px); padding: clamp(26px, 3vw, 36px); border-radius: 24px; border: 1px solid rgba(201, 162, 39, .34); background: linear-gradient(160deg, #17212E, #0E151E); box-shadow: var(--shadow-lg); }
+.bcc-head { display: flex; align-items: center; gap: 16px; }
+.bcc-seal { width: 52px; height: 52px; display: grid; place-items: center; flex: none; border-radius: 12px; background: linear-gradient(135deg, #B5342D, #7E211C); box-shadow: 0 10px 24px rgba(158, 43, 37, .32); font-family: var(--serif); font-size: 1.75rem; font-weight: 900; color: #F6E7D6; }
+.bcc-head p { font-size: 10px; letter-spacing: .22em; color: var(--gold); }
+.bcc-head h3 { margin-top: 3px; font-family: var(--serif); font-size: 1.42rem; letter-spacing: .06em; }
+.bcc-desc { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+.bcc-progress { margin: 22px 0 18px; }
+.bcc-progress > span { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .12em; color: var(--gold-light); }
+.bcc-progress i { display: block; height: 5px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .07); }
+.bcc-progress b { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red-bright), var(--gold-light)); transition: width .35s var(--ease); }
+.bcc-list li { border-top: 1px solid rgba(237, 232, 223, .08); }
+.bcc-list label { display: flex; align-items: flex-start; gap: 12px; padding: 13px 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); cursor: pointer; transition: color .25s; }
+.bcc-list label:hover { color: var(--ink); }
+.bcc-list input { position: absolute; width: 0; height: 0; opacity: 0; }
+.bc-box { position: relative; width: 20px; height: 20px; margin-top: 2px; flex: none; border-radius: 6px; border: 1.5px solid var(--gold-dim); transition: .25s; }
+.bcc-list input:checked + .bc-box { background: var(--gold); border-color: var(--gold); }
+.bcc-list input:checked + .bc-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #1B1303; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.bcc-list input:checked ~ span:last-child { color: rgba(237, 232, 223, .46); text-decoration: line-through; text-decoration-color: rgba(201, 162, 39, .45); }
+.bcc-list input:focus-visible + .bc-box { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.bcc-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.bcc-reset { font-size: 12px; letter-spacing: .1em; color: var(--faint); transition: color .2s; }
+.bcc-reset:hover { color: var(--ink); }
+.bcc-next { font-size: 13px; letter-spacing: .08em; color: var(--gold-light); }
+.bcc-next:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.bath-quote .source-box { max-width: 860px; margin-top: 34px; padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(201, 162, 39, .18); background: rgba(15, 22, 32, .75); text-align: left; }
+.source-box span { display: inline-block; margin-right: 12px; font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+.source-box a { font-size: 13px; color: var(--ink); transition: color .2s; }
+.source-box a:hover { color: var(--gold-light); }
+.source-box p { margin-top: 8px; font-size: 12px; line-height: 1.85; color: var(--faint); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1120px) {
+  .nav-links .nav-link { padding-inline: 11px; }
+}
+@media (max-width: 1080px) {
+  .bath-facts { grid-template-columns: repeat(2, 1fr); }
+  .ritual-shell { grid-template-columns: 1fr; }
+  .ritual-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ritual-tab { grid-template-columns: 1fr; gap: 4px; min-height: 112px; padding: 16px; }
+  .ritual-tab:hover { transform: translateY(-2px); }
+  .rt-arrow { display: none; }
+  .ritual-progress { margin-inline: 4px; }
+  .phrase-lab { grid-template-columns: 1fr; }
+  .phrase-ticket blockquote { min-height: 0; }
+  .bath-space-grid { grid-template-columns: 1fr 1fr; }
+  .bs-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: .8fr 1.2fr; }
+  .bs-card:last-child .bs-media { aspect-ratio: auto; min-height: 260px; }
+}
+@media (max-width: 900px) {
+  .era-strip, .rub-showcase, .etiquette-grid { grid-template-columns: 1fr; }
+  .rub-photo { max-width: 680px; }
+  .bath-check-card { position: relative; top: 0; }
+}
+@media (max-width: 720px) {
+  .bath-facts { gap: 10px; }
+  .bath-fact { padding: 20px 16px; }
+  .bath-fact p { font-size: 12px; }
+  .ritual-tabs { grid-template-columns: 1fr 1fr; }
+  .ritual-tab { min-height: 92px; padding: 14px 16px; }
+  .rt-no { font-size: 1.2rem; }
+  .rt-text b { font-size: 1.2rem; }
+  .rt-text small { font-size: 11px; }
+  .ritual-pane { grid-template-columns: 1fr; }
+  .ritual-visual { min-height: 250px; aspect-ratio: 16 / 10; }
+  .ritual-info { padding: 26px 22px 30px; }
+  .rub-rule { grid-template-columns: 38px 1fr; gap: 14px; padding: 20px 18px; }
+  .rr-index { width: 38px; height: 38px; font-size: 1.1rem; }
+  .phrase-lab { padding: 24px 18px; border-radius: 20px; }
+  .cg-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cg-options button { padding: 10px 8px; font-size: 12px; letter-spacing: .02em; }
+  .phrase-ticket { padding: 26px 22px; }
+  .ticket-dash { margin-inline: -22px; }
+  .bath-space-grid, .rule-list { grid-template-columns: 1fr; }
+  .bs-card:last-child { display: block; grid-column: auto; }
+  .bs-card:last-child .bs-media { min-height: 0; aspect-ratio: 16 / 10.5; }
+  .bcc-actions { align-items: flex-start; flex-direction: column; }
+  .source-box span { display: block; margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam { animation: none !important; }
+  .ritual-info { animation: none !important; }
+}

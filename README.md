@@ -31,7 +31,8 @@ native/
 ├─ index.html            首页（整屏视频首屏 + 共和国长子 / coverflow / 年轮 / 四门导览）
 ├─ palace.html           盛京宫阙（大政殿 · 凤凰楼 · 文溯阁）
 ├─ industry.html         工业记忆（铁西 · 中国工业博物馆 · 1905 文创园 · 工业年轮）
-├─ street.html           街巷烟火（中街 · 西塔 · 老北市 · 沈阳味道）
+├─ street.html           街巷烟火（中街 · 西塔 · 老北市 · 洗浴文化入口 · 沈阳味道）
+├─ bath.html             洗浴文化（四步洗大澡 · 搓澡小抄生成器 · 入场礼仪清单）
 ├─ snow.html             冰雪沈阳（北陵 · 浑河 · 东陵 · 冬日打卡清单）
 ├─ map.html              沈阳地图（手绘轮廓 + 11 个金色热点 + 侧滑面板）
 ├─ gallery.html          宫阙合集（六宫格 + 分类筛选 + 灯箱）
@@ -40,7 +41,8 @@ native/
 │  ├─ base.css           设计变量 / 重置 / 导航 / 页脚 / 首屏模板 / 按钮 / 搜索层
 │  ├─ home.css           首页专属：整屏视频首屏（sticky 揭幕）、长子宣言、coverflow、年轮、四门导览
 │  ├─ pages.css          子页面：章节头、图文条目、年轮、美食墙、清单、六宫格灯箱、登录页
-│  └─ map.css            地图页：手绘地图、热点、侧滑面板
+│  ├─ map.css            地图页：手绘地图、热点、侧滑面板
+│  └─ bath.css           洗浴文化页：流程切换、沟通小抄票据、入场清单
 ├─ js/
 │  ├─ nav.js             动态注入导航 / 页脚 / 搜索索引 / 移动端抽屉 / 登录态 / 雪开关
 │  ├─ snow.js            Canvas 落雪（全站细雪；预留 #snow-wall 大雪花画布）
@@ -48,7 +50,8 @@ native/
 │  ├─ coverflow.js       首页 3D coverflow 轮播（拖拽 / 圆点 / 方向键 / 自动播放）
 │  ├─ map.js             地图热点与侧滑面板
 │  ├─ gallery.js         六宫格筛选与灯箱
-│  └─ login.js           登录校验与本地登录态
+│  ├─ login.js           登录校验与本地登录态
+│  └─ bath.js            洗浴流程 Tab、小抄生成复制、清单 localStorage
 ├─ assets/
 │  ├─ video/hero-snow.mp4
 │  └─ img/（见下表）
@@ -98,6 +101,12 @@ native/
 > 占位机制：每个图片容器都有 `data-file="xxx.jpg"`，`<img onerror>` 载入失败时给容器加 `.is-missing`，CSS 显示「待放入素材 · xxx.jpg」的渐变框。补上图片后自动消失，不需要删任何代码。
 
 ---
+
+### 洗浴文化页新增素材
+
+- `bath-hero.jpg`：沈阳洗浴公开介绍文章场景图（暖光汤泉泡池）。
+- `bath-rub.jpg`：沈阳网 / 沈阳晚报《到底搓几面？沉浸式解锁沈阳搓澡的 ABCD 面》（2024-11-05，记者金丹摄）配图。
+- `bath-pool.jpg`、`bath-sauna.jpg`、`bath-lounge.jpg`：公开汤泉与汗蒸空间参考图，页面已标注为场景示意，均下载压缩至本地 `assets/img/`，不依赖外链。
 
 ## 四、首页背景视频说明
 

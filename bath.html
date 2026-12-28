@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>洗浴文化｜雪在外面落，热汽在里面升 · 盛京沈阳</title>
+  <meta name="description" content="沈阳洗浴文化：从单位澡堂到现代汤泉综合体，读懂洗大澡、搓澡手法、澡堂社交与第一次体验礼仪。">
+  <meta name="theme-color" content="#0B1017">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/bath.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="bath">
+  <canvas id="snow-ambient" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <!-- ============ 首屏 ============ -->
+    <section class="hero hero--sub bath-hero">
+      <div class="hero-media" data-file="bath-hero.jpg">
+        <img class="hero-img" src="assets/img/bath-hero.jpg" alt="暖光木质穹顶下的汤泉泡池，水面映着金色灯光" onerror="this.parentNode.classList.add('is-missing')">
+      </div>
+      <div class="hero-topshade" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-tag">热气腾腾 · BATHING CULTURE</p>
+        <h1 class="hero-title" data-split>洗浴文化</h1>
+        <p class="hero-sub">雪在外面落，热汽在里面升</p>
+        <p class="hero-lead">在沈阳，“洗大澡”不只是清洁身体，更是一种把时间泡慢、把日子过暖的生活方式</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#ritual">体验洗大澡流程 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#etiquette">第一次来先看礼仪</a>
+        </div>
+      </div>
+      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="street.html">街巷烟火</a><i>/</i>洗浴文化</div>
+      <div class="hero-side" aria-hidden="true">STEAM &amp; SLOW LIFE · SHENYANG</div>
+      <a class="scroll-hint" href="#origin"><span>向下探索</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ 文化由来 ============ -->
+    <section class="chapter chapter--glow" id="origin">
+      <div class="container">
+        <div class="chapter-head">
+          <div data-reveal>
+            <p class="eyebrow">澡堂子 · CITY LIVING ROOM</p>
+            <h2 class="sec-title">一座城的<em>第二客厅</em></h2>
+          </div>
+          <p class="chapter-lead" data-reveal style="--d:.1s">
+            东北澡堂最初带着单位福利和厂区生活的底色。对许多 70 后、80 后来说，周末跟着父母洗完澡，出来喝瓶汽水或吃根雪糕，就是童年最舒坦的记忆。<b>后来，澡堂从厂房生活区走进商圈，长成吃饭、汗蒸、观影、聊天都能装下的一站式空间。</b>
+          </p>
+        </div>
+
+        <div class="bath-facts" data-reveal>
+          <div class="bath-fact">
+            <b>全国第一</b>
+            <strong>消费热度</strong>
+            <p>据沈阳晚报 2024 年报道，2024 年以来沈阳市洗浴消费规模位列全国第一。</p>
+          </div>
+          <div class="bath-fact">
+            <b>11—2 月</b>
+            <strong>冬日高峰</strong>
+            <p>每年 11 月至次年 2 月，洗浴中心迎来全年客流峰值，天黑越早，池子越暖。</p>
+          </div>
+          <div class="bath-fact">
+            <b>两面 / 四面</b>
+            <strong>常见搓法口径</strong>
+            <p>门店惯例不完全相同，也有“五面搓”等说法；加项与价格都要提前问清。</p>
+          </div>
+          <div class="bath-fact">
+            <b>24 小时</b>
+            <strong>一站式休闲</strong>
+            <p>部分大型汤泉全天候开放，融合餐饮、儿童区、休息大厅等业态。</p>
+          </div>
+        </div>
+
+        <div class="era-strip">
+          <article class="era-card" data-reveal style="--d:0s">
+            <span class="era-no">壹 · 集体记忆</span>
+            <h3>单位澡堂</h3>
+            <p>厂区与家属院周边的生活配套。洗澡是一周一次的郑重安排，热水、白汽和熟人的招呼声挤在一起。</p>
+            <small>关键词：职工福利 · 邻里关系</small>
+          </article>
+          <article class="era-card" data-reveal style="--d:.08s">
+            <span class="era-no">贰 · 街坊日常</span>
+            <h3>大众浴池</h3>
+            <p>价格亲民、烟火气浓。老师傅一把澡巾干了很多年，客人进门不用看菜单，手牌一戴就是老规矩。</p>
+            <small>关键词：亲民实惠 · 老手艺</small>
+          </article>
+          <article class="era-card" data-reveal style="--d:.16s">
+            <span class="era-no">叁 · 城市度假</span>
+            <h3>汤泉综合体</h3>
+            <p>泡池、汗蒸、餐厅、影院、淘气堡、休息舱分层展开。有人同学聚会来这儿，也有外地游客拖着行李来歇脚。</p>
+            <small>关键词：社交会客 · 一票多享</small>
+          </article>
+        </div>
+        <p class="fact-footnote" data-reveal>＊ 页面行业数据与文化观察参考：沈阳网 / 沈阳晚报《到底搓几面？沉浸式解锁沈阳搓澡的 ABCD 面》（2024-11-05）。具体项目与价格以各门店当日公示为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ 洗大澡流程 ============ -->
+    <section class="section section--alt ritual-section" id="ritual">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">完整仪式 · THE RITUAL</p>
+          <h2 class="sec-title">一场“洗大澡”，<em>四步走慢</em></h2>
+          <p class="sec-desc">日常冲澡只是过一遍水；在沈阳，把泡、搓、蒸和躺平做完整，才叫“洗大澡”。点开每一步，看看里面都有什么讲究。</p>
+        </div>
+
+        <div class="ritual-shell" data-reveal>
+          <div class="ritual-tabs" role="tablist" aria-label="洗大澡四个步骤" aria-orientation="vertical">
+            <button class="ritual-tab is-active" id="ritual-tab-1" type="button" role="tab" aria-selected="true" aria-controls="ritual-pane-1" data-step="0">
+              <span class="rt-no">01</span><span class="rt-text"><b>泡开</b><small>先冲后泡 · 让热气渗进来</small></span><span class="rt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="ritual-tab" id="ritual-tab-2" type="button" role="tab" aria-selected="false" aria-controls="ritual-pane-2" data-step="1" tabindex="-1">
+              <span class="rt-no">02</span><span class="rt-text"><b>搓透</b><small>灵魂一步 · 工具与力度先沟通</small></span><span class="rt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="ritual-tab" id="ritual-tab-3" type="button" role="tab" aria-selected="false" aria-controls="ritual-pane-3" data-step="2" tabindex="-1">
+              <span class="rt-no">03</span><span class="rt-text"><b>蒸暖</b><small>桑拿汗蒸 · 量力而行及时补水</small></span><span class="rt-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="ritual-tab" id="ritual-tab-4" type="button" role="tab" aria-selected="false" aria-controls="ritual-pane-4" data-step="3" tabindex="-1">
+              <span class="rt-no">04</span><span class="rt-text"><b>躺平</b><small>休息大厅 · 一杯热茶一局闲谈</small></span><span class="rt-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="ritual-progress" aria-hidden="true"><span id="ritualBar"></span></div>
+          </div>
+
+          <div class="ritual-stage">
+            <article class="ritual-pane" id="ritual-pane-1" role="tabpanel" aria-labelledby="ritual-tab-1">
+              <div class="ritual-visual" data-file="bath-pool.jpg">
+                <img src="assets/img/bath-pool.jpg" alt="室内汤泉泡池场景示意" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                <span class="rv-badge">STEP 01 · 泡</span>
+                <div class="steam steam-a" aria-hidden="true"></div><div class="steam steam-b" aria-hidden="true"></div>
+              </div>
+              <div class="ritual-info">
+                <p class="ri-kicker">先把身体交给热水</p>
+                <h3>泡开了，后面才舒服</h3>
+                <p>进池前先冲一遍淋浴，把自己收拾干净，也是对同池人的尊重。坐进温热泡池，肩膀慢慢沉下去，寒气一点点散开。</p>
+                <div class="ri-tip"><b>老练提醒</b><span>不必一开始就挑战高温池，从温水池适应；头晕、胸闷就立刻出来透气。</span></div>
+                <div class="chips"><span class="chip">先淋后泡</span><span class="chip">毛巾不入池</span><span class="chip">温水适应</span></div>
+              </div>
+            </article>
+
+            <article class="ritual-pane" id="ritual-pane-2" role="tabpanel" aria-labelledby="ritual-tab-2" hidden>
+              <div class="ritual-visual" data-file="bath-rub.jpg">
+                <img src="assets/img/bath-rub.jpg" alt="助浴师为客人提供护理服务，图源沈阳晚报" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                <span class="rv-badge">STEP 02 · 搓</span>
+              </div>
+              <div class="ritual-info">
+                <p class="ri-kicker">东北洗浴的精髓所在</p>
+                <h3>澡巾一响，疲惫退场</h3>
+                <p>泡到皮肤微微舒展后进入搓澡环节。沈阳助浴手法讲究刚柔并济，还融合了“轻、重、周到”的南北经验。</p>
+                <div class="ri-tip"><b>新手暗号</b><span>大方说一句“我第一次搓，麻烦轻一点”。觉得疼或想调整部位，随时开口，不用硬扛。</span></div>
+                <div class="chips"><span class="chip">澡巾 / 毛巾</span><span class="chip">先谈力度</span><span class="chip">问清加项</span></div>
+              </div>
+            </article>
+
+            <article class="ritual-pane" id="ritual-pane-3" role="tabpanel" aria-labelledby="ritual-tab-3" hidden>
+              <div class="ritual-visual" data-file="bath-sauna.jpg">
+                <img src="assets/img/bath-sauna.jpg" alt="暖色木质汗蒸房空间示意" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                <span class="rv-badge">STEP 03 · 蒸</span>
+                <div class="steam steam-a" aria-hidden="true"></div>
+              </div>
+              <div class="ritual-info">
+                <p class="ri-kicker">从水汽到干热</p>
+                <h3>坐进木屋里，慢慢冒汗</h3>
+                <p>搓完冲净，去桑拿房或不同温度的汗蒸房坐一会儿。有人安静闭目养神，也有人裹条浴巾和朋友小声唠嗑。</p>
+                <div class="ri-tip"><b>舒服边界</b><span>汗蒸不是越久越好，少量多次更舒服。带一瓶温水，感觉心跳快或闷就出去歇一歇。</span></div>
+                <div class="chips"><span class="chip">多种温区</span><span class="chip">少量多次</span><span class="chip">及时喝水</span></div>
+              </div>
+            </article>
+
+            <article class="ritual-pane" id="ritual-pane-4" role="tabpanel" aria-labelledby="ritual-tab-4" hidden>
+              <div class="ritual-visual" data-file="bath-lounge.jpg">
+                <img src="assets/img/bath-lounge.jpg" alt="木质休息大厅里的躺椅与茶座，空间设计示意" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                <span class="rv-badge">STEP 04 · 歇</span>
+              </div>
+              <div class="ritual-info">
+                <p class="ri-kicker">后半场才刚刚开始</p>
+                <h3>洗澡一小时，躺平大半天</h3>
+                <p>换上浴服来到休息大厅，喝茶、吃水果、看电影、下棋，或者干脆窝在懒人沙发里睡一觉。澡堂社交的松弛感，全在这一步。</p>
+                <div class="ri-tip"><b>离场前看一眼</b><span>核对剩余时间、过夜费和额外消费。部分门店提供行李寄存，出发前可先电话确认。</span></div>
+                <div class="chips"><span class="chip">茶歇观影</span><span class="chip">同学聚会</span><span class="chip">核对账单</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 搓澡门道 + 小抄生成 ============ -->
+    <section class="section rub-section" id="rub">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">搓澡门道 · RUBBING GUIDE</p>
+          <h2 class="sec-title">到底搓几面？<em>先把门道问明白</em></h2>
+          <p class="sec-desc">澡巾还是毛巾、文一点还是重一点、四面还是五面——不同门店、不同助浴师的习惯会有差异。懂下面三件事，第一次也不容易露怯。</p>
+        </div>
+
+        <div class="rub-showcase">
+          <figure class="rub-photo" data-reveal="left">
+            <img src="assets/img/bath-rub.jpg" alt="沈阳晚报报道中展示的搓澡服务场景" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            <figcaption><span>助浴服务场景</span><small>图源：沈阳晚报 / 沈阳网记者报道配图</small></figcaption>
+          </figure>
+          <div class="rub-rules" data-reveal="right">
+            <article class="rub-rule">
+              <span class="rr-index">A</span>
+              <div><h3>轻重怎么分？</h3><p>有门店采用“三轻三重”的南北结合手法：脖子、腋下、大腿内侧轻，手心、后背、脚心重。皮肤敏感或怕疼，从一开始就明确要求轻手法。</p></div>
+            </article>
+            <article class="rub-rule">
+              <span class="rr-index">B</span>
+              <div><h3>“几面”怎么算？</h3><p>报道走访中，常见说法是男士两面、女士四面或五面（前、后、左、右、前），也有“三轻一重”“两遍找”等手法。这是门店服务口径，不是统一国家标准，下单前先问清时长与部位。</p></div>
+            </article>
+            <article class="rub-rule">
+              <span class="rr-index">C</span>
+              <div><h3>澡巾还是毛巾？</h3><p>北方老客偏爱澡巾的清洁感，第一次尝试或皮肤薄的人更建议选柔和毛巾。一次性澡巾、护理用品和额外浴盐奶浴通常可能另计费，先确认总价。</p></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 互动：搓澡沟通小抄 -->
+        <div class="phrase-lab" data-reveal>
+          <div class="phrase-controls">
+            <div class="pl-head">
+              <p class="eyebrow">新手神器 · SAY IT CLEARLY</p>
+              <h3>搓澡沟通小抄生成器</h3>
+              <p>点选你的偏好，自动生成一句得体、清楚的话。可以直接照着念，也可以复制给师傅看。</p>
+            </div>
+
+            <div class="choice-group" data-key="strength">
+              <span class="cg-label">01 · 想要什么力度</span>
+              <div class="cg-options" role="group" aria-label="选择搓澡力度">
+                <button type="button" data-value="gentle" class="is-active" aria-pressed="true">轻柔试水</button>
+                <button type="button" data-value="medium" aria-pressed="false">适中舒服</button>
+                <button type="button" data-value="deep" aria-pressed="false">传统渗透</button>
+              </div>
+            </div>
+            <div class="choice-group" data-key="tool">
+              <span class="cg-label">02 · 用什么工具</span>
+              <div class="cg-options" role="group" aria-label="选择搓澡工具">
+                <button type="button" data-value="towel" class="is-active" aria-pressed="true">柔和毛巾</button>
+                <button type="button" data-value="mitt" aria-pressed="false">经典澡巾</button>
+                <button type="button" data-value="any" aria-pressed="false">听师傅建议</button>
+              </div>
+            </div>
+            <div class="choice-group" data-key="extra">
+              <span class="cg-label">03 · 额外护理怎么说</span>
+              <div class="cg-options" role="group" aria-label="选择额外护理意向">
+                <button type="button" data-value="basic" class="is-active" aria-pressed="true">基础净搓就好</button>
+                <button type="button" data-value="milk" aria-pressed="false">了解奶浴加项</button>
+                <button type="button" data-value="salt" aria-pressed="false">了解盐浴加项</button>
+              </div>
+            </div>
+            <label class="first-check">
+              <input type="checkbox" id="firstTimeCheck" checked>
+              <span aria-hidden="true"></span>我是第一次搓澡（提醒师傅耐心说明流程）
+            </label>
+          </div>
+
+          <div class="phrase-ticket">
+            <div class="ticket-top"><span>SHENGJING BATH PASS</span><b>洗浴小抄</b></div>
+            <div class="ticket-dash" aria-hidden="true"></div>
+            <p class="ticket-label">建议直接这样说：</p>
+            <blockquote id="phraseOutput" aria-live="polite">“师傅您好，我是第一次搓澡，想先用毛巾试试，力度轻一点，过程里不舒服我会随时跟您说。我这次做基础搓澡就好，麻烦您啦！”</blockquote>
+            <div class="ticket-summary" id="phraseSummary">柔和毛巾 · 轻柔力度 · 基础净搓</div>
+            <button class="btn btn-gold btn-block" id="copyPhraseBtn" type="button">复制这句话</button>
+            <p class="ticket-note">小提示：任何加项都让师傅先说明项目内容和总价，明明白白消费。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 空间体验 ============ -->
+    <section class="section section--alt" id="spaces">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">三种热乎空间 · THREE SPACES</p>
+          <h2 class="sec-title">水汽、木香与<em>慢下来的时间</em></h2>
+        </div>
+        <div class="bath-space-grid">
+          <article class="bs-card" data-reveal style="--d:0s">
+            <div class="bs-media" data-file="bath-pool.jpg"><img src="assets/img/bath-pool.jpg" alt="汤泉泡池水面" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"><span>01 · 泡池区</span></div>
+            <div class="bs-body"><h3>水汽氤氲，先暖手脚</h3><p>常见温水池、温度略高的热池或药浴池。泡池讲究公共卫生：下水前冲净，不把毛巾放进池里，不在池边奔跑。</p><div class="chips"><span class="chip">先冲后泡</span><span class="chip">防滑慢行</span></div></div>
+          </article>
+          <article class="bs-card" data-reveal style="--d:.08s">
+            <div class="bs-media" data-file="bath-sauna.jpg"><img src="assets/img/bath-sauna.jpg" alt="木质汗蒸房空间" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"><span>02 · 汗蒸区</span></div>
+            <div class="bs-body"><h3>木门一关，外面是冬天</h3><p>岩盘浴、盐蒸、传统桑拿等温度各异。进门留意温度牌，缩短单次停留时间；有心血管疾病或孕期等情况，先咨询医生意见。</p><div class="chips"><span class="chip">看清温标</span><span class="chip">量力补水</span></div></div>
+          </article>
+          <article class="bs-card" data-reveal style="--d:.16s">
+            <div class="bs-media" data-file="bath-lounge.jpg"><img src="assets/img/bath-lounge.jpg" alt="休息大厅的桌椅与灯光" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"><span>03 · 休息大厅</span></div>
+            <div class="bs-body"><h3>成年人的松弛会客厅</h3><p>这里往往分公共躺椅区、榻榻米区和半封闭休息舱。躺睡时用外套盖住随身小物，过夜记得确认是否安静分区与收费规则。</p><div class="chips"><span class="chip">看管好手牌</span><span class="chip">轻声交谈</span></div></div>
+          </article>
+        </div>
+        <p class="scene-disclaimer" data-reveal>＊ 场景图片为洗浴空间与公开报道示意图，不代表特定门店的实时环境或套餐内容；店内分区、收费与营业时间以商家当日公示为准。</p>
+      </div>
+    </section>
+
+    <!-- ============ 第一次来礼仪与清单 ============ -->
+    <section class="section etiquette-section" id="etiquette">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">不尴尬指南 · FIRST TIMER</p>
+          <h2 class="sec-title">第一次进东北澡堂，<em>记住这六句话</em></h2>
+        </div>
+        <div class="etiquette-grid">
+          <div class="rule-list" data-reveal>
+            <div class="et-rule"><span>01</span><div><h3>先冲再泡，毛巾别下水</h3><p>淋浴去净汗渍泡沫再进公共泡池；毛巾搭池边或放在更衣柜，别在水里搓洗。</p></div></div>
+            <div class="et-rule"><span>02</span><div><h3>湿区不盯人、不拍照</h3><p>男女分区裸浴区域属于高度隐私空间，手机留在更衣室或储物柜，不把镜头朝向他人。</p></div></div>
+            <div class="et-rule"><span>03</span><div><h3>手牌就是你的小管家</h3><p>开柜、消费记账、离场结账很多都靠腕上的手牌。出入水区滑倒风险高，慢走防滑。</p></div></div>
+            <div class="et-rule"><span>04</span><div><h3>搓澡有要求就直说</h3><p>力度轻一点、哪个部位避开、想用什么工具都可以提。身体不舒服不要忍到结束。</p></div></div>
+            <div class="et-rule"><span>05</span><div><h3>热乎归热乎，别硬撑</h3><p>热水和汗蒸会加速水分流失，勤喝温水；酒后、过饱或疲劳过度时不宜长时间高温浸泡。</p></div></div>
+            <div class="et-rule"><span>06</span><div><h3>团购与加项，先算明白</h3><p>门票不等于全场免费：搓澡、护理、餐饮、过夜等经常分开计价，买单前核对消费明细。</p></div></div>
+          </div>
+
+          <aside class="bath-check-card" data-reveal style="--d:.12s">
+            <div class="bcc-head">
+              <span class="bcc-seal" aria-hidden="true">浴</span>
+              <div><p>SHENYANG BATH CHECK</p><h3>入场 60 秒核对清单</h3></div>
+            </div>
+            <p class="bcc-desc">勾选状态会保存在这台设备的浏览器里，下次来接着看。</p>
+            <div class="bcc-progress"><span id="bathCheckText">已完成 0 / 6</span><i><b id="bathCheckBar"></b></i></div>
+            <ul class="bcc-list">
+              <li><label><input type="checkbox" data-bath-check value="price"><span class="bc-box" aria-hidden="true"></span><span>看清门票或团购包含哪些项目、能否过夜、超时怎么收费</span></label></li>
+              <li><label><input type="checkbox" data-bath-check value="band"><span class="bc-box" aria-hidden="true"></span><span>把手牌戴牢，贵重物品按店内提示存放</span></label></li>
+              <li><label><input type="checkbox" data-bath-check value="shower"><span class="bc-box" aria-hidden="true"></span><span>先冲淋浴再下泡池，毛巾不放进池水</span></label></li>
+              <li><label><input type="checkbox" data-bath-check value="rub"><span class="bc-box" aria-hidden="true"></span><span>搓澡前说清工具、力度和是否需要加项</span></label></li>
+              <li><label><input type="checkbox" data-bath-check value="water"><span class="bc-box" aria-hidden="true"></span><span>备好温水，泡池汗蒸量力而行，不舒服立刻出池</span></label></li>
+              <li><label><input type="checkbox" data-bath-check value="privacy"><span class="bc-box" aria-hidden="true"></span><span>湿区与更衣区不拍他人，手机只在允许的区域使用</span></label></li>
+            </ul>
+            <div class="bcc-actions">
+              <button type="button" class="bcc-reset" id="bathCheckReset">重置勾选</button>
+              <a href="street.html#food" class="bcc-next">洗完去吃点热的 →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 引言与出处 ============ -->
+    <section class="quote bath-quote">
+      <blockquote data-reveal>
+        “雪在外面落，热汽在里面升。所谓洗大澡，就是把赶路的人，重新泡回生活里。”
+        <cite>—— 盛京街巷笔记 · 洗浴篇</cite>
+      </blockquote>
+      <div class="container source-box" data-reveal>
+        <span>资料参考</span>
+        <a href="https://www.syd.com.cn/newscenter/content/2024-11/05/content_126507.html" target="_blank" rel="noopener noreferrer">沈阳网 / 沈阳晚报：《到底搓几面？沉浸式解锁沈阳搓澡的 ABCD 面》（2024-11-05）↗</a>
+        <p>文中“泡、蒸、搓、冲”传统流程、童年洗澡记忆、2024 年消费规模与客流季节、各店搓法差异等据该报道整理。健康提示仅为一般生活建议，不替代医生专业意见。</p>
+      </div>
+    </section>
+
+    <!-- ============ CTA 与翻页 ============ -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <div data-reveal>
+          <h2>热气散尽，<span class="gold">上街找一口热乎</span></h2>
+          <p>从汤泉出来，去中街、西塔或老北市接着逛；一碗热汤面、几串烤物，刚好接上沈阳的下半场。</p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d:.1s">
+          <a class="btn btn-gold" href="street.html#food">去吃沈阳味道 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="street.html">回到街巷烟火</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="页面翻页">
+      <a href="street.html"><small>← 上一页</small><b>街巷烟火</b></a>
+      <a href="snow.html"><small>下一页 →</small><b>冰雪沈阳</b></a>
+    </nav>
+  </main>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/bath.js" defer></script>
+</body>
+</html>
