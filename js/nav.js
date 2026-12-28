@@ -13,6 +13,7 @@
       key: 'palace', label: '盛京宫阙', href: 'palace.html',
       children: [
         { key: 'map', label: '沈阳地图', en: 'MAP', href: 'map.html' },
+        { key: 'traffic', label: '盛京交通', en: 'TRANSIT', href: 'map.html#traffic' },
         { key: 'gallery', label: '宫阙合集', en: 'GALLERY', href: 'gallery.html' }
       ]
     },
@@ -34,7 +35,8 @@
         { key: 'bath', label: '洗浴文化', en: 'BATHHOUSE', href: 'bath.html' }
       ]
     },
-    { key: 'snow', label: '冰雪沈阳', href: 'snow.html' }
+    { key: 'snow', label: '冰雪沈阳', href: 'snow.html' },
+    { key: 'fortune', label: '古风抽签', href: 'fortune.html' }
   ];
 
   /* 搜索索引：页面、板块、景点、味道都在这里登记 */
@@ -48,9 +50,50 @@
     { cat: '页面', title: '街巷烟火', desc: '中街、西塔、老北市，三条街吃到天亮', url: 'street.html', keys: '街巷 中街 西塔 老北市 小吃 美食 夜' },
     { cat: '页面', title: '洗浴文化', desc: '雪在外面落，热汽在里面升：泡池、搓澡、汗蒸与澡堂社交', url: 'bath.html', keys: '洗浴 洗澡 澡堂 洗大澡 泡澡 搓澡 汤泉 汗蒸 温泉 休闲' },
     { cat: '页面', title: '冰雪沈阳', desc: '北陵雪景、浑河雾凇、东陵一百零八磴', url: 'snow.html', keys: '冰雪 雪景 北陵 昭陵 浑河 雾凇 东陵 福陵 冬天' },
-    { cat: '页面', title: '沈阳地图', desc: '十一处金色热点，点开滑出图与故事', url: 'map.html', keys: '地图 热点 轮廓 位置 导览' },
+    { cat: '页面', title: '沈阳地图', desc: '真实轮廓下的十三区县：十区两县一市，点开看每个区县有什么', url: 'map.html', keys: '地图 热点 轮廓 位置 导览 真实轮廓 区县 行政区划 十三区县 十区两县一市' },
+    { cat: '页面', title: '盛京交通图', desc: '六条地铁、十五座换乘站、三站一场与环线快速路', url: 'map.html#traffic', keys: '交通 交通图 地铁 轨道 线路 1号线 2号线 3号线 4号线 9号线 10号线 换乘 沈阳站 沈阳北站 沈阳南站 桃仙机场 机场 三站一场 一环 二环 三环 四环 快速路' },
+    { cat: '区县', title: '和平区', desc: '西塔街、老北市、太原街、中山广场、南湖公园', url: 'map.html#heping', keys: '和平区 和平 西塔 老北市 太原街 中山广场 南湖公园 西塔大冷面 泥炉烤肉' },
+    { cat: '区县', title: '沈河区', desc: '沈阳故宫、张氏帅府、中街、彩电塔、五爱市场、南运河', url: 'map.html#shenhe', keys: '沈河区 沈河 故宫 帅府 中街 彩电塔 彩塔夜市 五爱市场 南运河 古城' },
+    { cat: '区县', title: '大东区', desc: '九一八历史博物馆、东塔、东中街、龙之梦、万泉公园', url: 'map.html#dadong', keys: '大东区 大东 九一八 东塔 东中街 龙之梦 万泉公园 周恩来 老工业' },
+    { cat: '区县', title: '皇姑区', desc: '北陵公园（昭陵）、新乐遗址、舍利塔、北塔、北行商圈', url: 'map.html#huanggu', keys: '皇姑区 皇姑 北陵 昭陵 新乐遗址 舍利塔 北塔 抗美援朝烈士陵园 北行 辽宁大学' },
+    { cat: '区县', title: '铁西区', desc: '中国工业博物馆、1905 文创园、红梅文创园、工人村、兴顺夜市', url: 'map.html#tiexi', keys: '铁西区 铁西 工业博物馆 1905 红梅文创园 工人村 兴顺夜市 东方鲁尔 经开区 中德园' },
+    { cat: '区县', title: '浑南区', desc: '东陵（福陵）、辽宁省博物馆、辽宁省科技馆、奥体中心、棋盘山、桃仙机场', url: 'map.html#hunnan', keys: '浑南区 浑南 东陵 福陵 辽博 辽宁省博物馆 科技馆 奥体中心 棋盘山 桃仙机场 沈阳南站' },
+    { cat: '区县', title: '于洪区', desc: '丁香湖公园、永安桥、蒲河生态廊道、沈阳西站、于洪新城', url: 'map.html#yuhong', keys: '于洪区 于洪 丁香湖 永安桥 蒲河 沈阳西站 于洪新城' },
+    { cat: '区县', title: '沈北新区', desc: '方特欢乐世界、七星海世界、沈阳怪坡、稻梦空间、沈北大学城', url: 'map.html#shenbei', keys: '沈北新区 沈北 方特 七星海世界 怪坡 稻梦空间 蒲河 大学城 七星山' },
+    { cat: '区县', title: '苏家屯区', desc: '白清寨滑雪场、马耳山、沈阳水洞、沈阳铁路陈列馆、杨城寨', url: 'map.html#sujiatun', keys: '苏家屯区 苏家屯 白清寨 滑雪场 马耳山 沈阳水洞 铁路陈列馆 杨城寨 国际展览中心 南门户' },
+    { cat: '区县', title: '辽中区', desc: '珍珠湖、蒲河国家湿地公园、花溪地温泉、辽中玫瑰、寒富苹果', url: 'map.html#liaozhong', keys: '辽中区 辽中 珍珠湖 蒲河湿地 花溪地温泉 玫瑰 寒富苹果 湿地' },
+    { cat: '区县', title: '新民市', desc: '仙子湖（沈阳西湖）、辽滨塔、三农博览园、大民屯白菜、小梁山西瓜', url: 'map.html#xinmin', keys: '新民市 新民 仙子湖 沈阳西湖 辽滨塔 三农博览园 大民屯 小梁山西瓜 县级市' },
+    { cat: '区县', title: '法库县', desc: '巴尔虎山、五龙山、财湖、獾子洞国家湿地公园、白鹤楼、法库陶瓷', url: 'map.html#faku', keys: '法库县 法库 巴尔虎山 沈阳第一峰 五龙山 财湖 獾子洞 白鹤楼 陶瓷 通用航空' },
+    { cat: '区县', title: '康平县', desc: '卧龙湖、金沙滩、万亩松林、康平博物馆、康平羊汤', url: 'map.html#kangping', keys: '康平县 康平 卧龙湖 金沙滩 万亩松林 康平博物馆 羊汤 冬捕' },
     { cat: '页面', title: '宫阙合集', desc: '六张底片：故宫、北陵、东陵、帅府、辽博、工业博物馆', url: 'gallery.html', keys: '合集 图集 六宫格 影像 灯箱 故宫 北陵 东陵 帅府 辽博' },
+    { cat: '页面', title: '古风抽签 · 盛京食签', desc: '摇一摇签筒，从二十四道沈阳风味里抽一支，决定在沈阳吃点啥', url: 'fortune.html', keys: '古风 古风抽签 抽签 食签 盛京食签 求签 摇签 签筒 签文 吃啥 吃什么 今天吃啥 今天吃什么 美食 随机 选择困难 签袋 今日签运' },
     { cat: '页面', title: '登录 · 盛京通关文牒', desc: '本地演示登录，不联网、不上传', url: 'login.html', keys: '登录 注册 账号 文牒 通行证' },
+
+    { cat: '食签', title: '老边饺子', desc: '上上签｜饺子面点：薄皮大馅，百年煸馅，一口热汤', url: 'fortune.html#lot-01', keys: '老边饺子 饺子 煸馅 中街 老字号 上上签 食签' },
+    { cat: '食签', title: '沈阳拌鸡架', desc: '大吉｜烤肉鸡架：酸甜微辣，配一瓶绿瓶老雪', url: 'fortune.html#lot-02', keys: '拌鸡架 鸡架 沈阳鸡架 老雪 老雪花 夜宵 食签' },
+    { cat: '食签', title: '西塔大冷面', desc: '上上签｜热乎汤面：荞麦现压，冰汤辣酱牛肉片', url: 'fortune.html#lot-03', keys: '西塔大冷面 冷面 西塔 朝鲜族 上上签 食签' },
+    { cat: '食签', title: '泥炉烤肉', desc: '大吉｜烤肉鸡架：炭火泥炉，苏子叶卷蒜片', url: 'fortune.html#lot-04', keys: '泥炉烤肉 烤肉 西塔 炭火 食签' },
+    { cat: '食签', title: '老四季抻面+鸡架', desc: '暖心签｜热乎汤面：鸡汤抻面配鸡架，老沈烟火', url: 'fortune.html#lot-05', keys: '老四季 抻面 鸡架 面条 鸡汤 夜宵 食签' },
+    { cat: '食签', title: '李连贵熏肉大饼', desc: '上上签｜老字号：酥饼熏肉，甜面酱配葱丝', url: 'fortune.html#lot-06', keys: '李连贵 熏肉大饼 熏肉 大饼 老字号 中街 食签' },
+    { cat: '食签', title: '锅包肉', desc: '大吉｜硬菜炖煮：金黄酥脆，老式糖醋口', url: 'fortune.html#lot-07', keys: '锅包肉 硬菜 东北菜 酸甜 鹿鸣春 食签' },
+    { cat: '食签', title: '东北铁锅炖', desc: '暖心签｜硬菜炖煮：大铁锅贴玉米饼，寒冬围坐', url: 'fortune.html#lot-08', keys: '铁锅炖 大鹅 排骨豆角 玉米饼 硬菜 食签' },
+    { cat: '食签', title: '杨家吊炉饼配鸡蛋糕', desc: '中吉｜老字号：外酥内软吊炉饼，配嫩滑鸡蛋糕', url: 'fortune.html#lot-09', keys: '杨家吊炉饼 吊炉饼 鸡蛋糕 早餐 早点 老字号 食签' },
+    { cat: '食签', title: '酸菜白肉血肠', desc: '暖心签｜硬菜炖煮：酸菜五花肉血肠，蘸韭菜花蒜泥', url: 'fortune.html#lot-10', keys: '酸菜白肉血肠 酸菜 白肉 血肠 铜火锅 暖身 食签' },
+    { cat: '食签', title: '马家烧麦', desc: '大吉｜老字号：柔皮如纸，羊肉鲜香汁满', url: 'fortune.html#lot-11', keys: '马家烧麦 烧麦 羊肉 清真 老字号 中街 食签' },
+    { cat: '食签', title: '老式羊杂汤', desc: '暖心签｜热乎汤面：奶白热汤，胡椒香菜暖脾胃', url: 'fortune.html#lot-12', keys: '羊杂汤 羊汤 烧饼 早餐 暖身 食签' },
+    { cat: '食签', title: '烤冷面', desc: '小满｜街头小吃：铁板卧蛋加肠，酸甜辣香', url: 'fortune.html#lot-13', keys: '烤冷面 夜市 街头小吃 彩电塔 兴顺 食签' },
+    { cat: '食签', title: '雪绵豆沙', desc: '上上签｜老字号：蓬松如云，豆沙绵密，白糖如雪', url: 'fortune.html#lot-14', keys: '雪绵豆沙 豆沙 甜品 东北菜 老字号 食签' },
+    { cat: '食签', title: '地三鲜', desc: '中吉｜硬菜炖煮：土豆茄子青椒，下饭神菜', url: 'fortune.html#lot-15', keys: '地三鲜 土豆 茄子 青椒 家常菜 下饭 食签' },
+    { cat: '食签', title: '溜肉段', desc: '大吉｜硬菜炖煮：外脆里嫩，蒜香芡汁浓厚', url: 'fortune.html#lot-16', keys: '溜肉段 肉段 东北菜 硬菜 下饭 食签' },
+    { cat: '食签', title: '焦溜丸子', desc: '中吉｜硬菜炖煮：外焦里软，酸甜咸香汤汁', url: 'fortune.html#lot-17', keys: '焦溜丸子 丸子 硬菜 东北菜 食签' },
+    { cat: '食签', title: '朝鲜族米肠打糕', desc: '小满｜街头小吃：米肠蘸辣酱，打糕软糯豆香', url: 'fortune.html#lot-18', keys: '米肠 打糕 朝鲜族 西塔 小吃 食签' },
+    { cat: '食签', title: '炒焖子', desc: '小满｜街头小吃：煎出焦壳，麻酱蒜水辣椒油', url: 'fortune.html#lot-19', keys: '炒焖子 焖子 夜市 麻酱 小吃 彩电塔 食签' },
+    { cat: '食签', title: '老雪配毛豆', desc: '大吉｜烤肉鸡架：冰镇老雪花配五香毛豆花生', url: 'fortune.html#lot-20', keys: '老雪 老雪花 毛豆 花生 啤酒 大排档 夜宵 食签' },
+    { cat: '食签', title: '八王寺汽水配炸串', desc: '小满｜街头小吃：桔子味汽水配炸串，童年快乐', url: 'fortune.html#lot-21', keys: '八王寺 汽水 炸串 炸鸡柳 小吃 中街 食签' },
+    { cat: '食签', title: '熏鸡架', desc: '中吉｜烤肉鸡架：红亮油润，手撕慢嚼熏香浓', url: 'fortune.html#lot-22', keys: '熏鸡架 鸡架 熟食 下酒 夜宵 食签' },
+    { cat: '食签', title: '砂锅坛肉', desc: '暖心签｜硬菜炖煮：五花肉炖酥烂，浇汤拌饭', url: 'fortune.html#lot-23', keys: '砂锅坛肉 坛肉 砂锅 拌饭 暖身 太原街 食签' },
+    { cat: '食签', title: '沈阳小串烧烤', desc: '上上签｜烤肉鸡架：炭火小串，孜然辣椒配大蒜', url: 'fortune.html#lot-24', keys: '小串 烧烤 烤串 撸串 沈阳烧烤 夜宵 食签' },
+
 
     { cat: '宫阙', title: '大政殿', desc: '八角重檐攒尖顶，殿前左右列十王亭；1636 年皇太极在此改国号为大清', url: 'palace.html#dazhengdian', keys: '大政殿 八角重檐 十王亭 皇太极 1636 大清 沈阳故宫' },
     { cat: '宫阙', title: '凤凰楼', desc: '建在四米高台上的三层楼阁，“凤楼晓日”为盛京八景之一', url: 'palace.html#fenghuanglou', keys: '凤凰楼 台上五宫 盛京八景 凤楼晓日 最高' },
@@ -76,18 +119,18 @@
 
     { cat: '地图', title: '故宫', desc: '沈河区 · 世界文化遗产｜八角重檐，十王亭分列左右', url: 'map.html#gugong', keys: '故宫 大政殿 沈河区 故宫博物院' },
     { cat: '地图', title: '北陵', desc: '皇姑区 · 世界文化遗产｜皇太极的陵寝，石象生披雪而立', url: 'map.html#beiling', keys: '北陵 昭陵 皇姑区 陵寝' },
-    { cat: '地图', title: '东陵', desc: '浑南区 · 世界文化遗产｜一百零八磴石阶直上隆恩门', url: 'map.html#dongling', keys: '东陵 福陵 浑南区 努尔哈赤' },
+    { cat: '地图', title: '东陵', desc: '浑南区 · 世界文化遗产｜一百零八磴石阶直上隆恩门', url: 'map.html#dongling', keys: '东陵 福陵 浑南区 努尔哈赤 一百零八磴' },
+    { cat: '地图', title: '棋盘山', desc: '浑南区 · 山水｜雪后的松林与湖面，是沈阳人冬天的后花园', url: 'map.html#qipanshan', keys: '棋盘山 滑雪 雪景 松林 湖 东北 浑南区' },
     { cat: '地图', title: '张氏帅府', desc: '沈河区 · 近代建筑｜青砖院落挨着罗马柱的大青楼', url: 'map.html#shuaifu', keys: '帅府 张氏帅府 大青楼 张学良 民国' },
     { cat: '地图', title: '辽宁省博物馆', desc: '浑南区 · 博物馆｜方正如印，书画藏品是镇馆之底', url: 'map.html#liaobo', keys: '辽博 辽宁省博物馆 书画 浑南' },
     { cat: '地图', title: '中国工业博物馆', desc: '铁西区 · 工业遗产｜原沈阳铸造厂改建，天车与齿轮都在原位', url: 'map.html#indmuseum', keys: '工业博物馆 铁西 铸造 工业遗产' },
     { cat: '地图', title: '1905 文创园', desc: '铁西区 · 工业遗产｜老厂房里的书店、市集与演出', url: 'map.html#cip1905', keys: '1905 文创园 铁西 市集' },
-    { cat: '地图', title: '棋盘山', desc: '浑南区 · 山水｜雪后的松林与湖面，是沈阳人冬天的后花园', url: 'map.html#qipanshan', keys: '棋盘山 滑雪 雪景 松林 湖 东北' },
-    { cat: '地图', title: '彩电塔', desc: '和平区 · 地标｜辽宁广播电视塔，老沈阳人叫它“彩电塔”', url: 'map.html#caidian', keys: '彩电塔 辽宁广播电视塔 地标 夜景 和平区' },
+    { cat: '地图', title: '彩电塔', desc: '沈河区 · 地标｜辽宁广播电视塔，塔下彩塔夜市是老沈阳的深夜食堂', url: 'map.html#caidian', keys: '彩电塔 辽宁广播电视塔 彩塔夜市 地标 夜景 沈河区' },
     { cat: '地图', title: '中街', desc: '沈河区 · 商业街｜1625 年形成的老商业街，一直热闹到今天', url: 'map.html#zhongjie', keys: '中街 商业街 沈河区' },
     { cat: '地图', title: '浑河', desc: '城市水系 · 母亲河｜冬天结冰凝霜，雾凇挂满岸边柳枝', url: 'map.html#hunhe', keys: '浑河 雾凇 母亲河 水系' }
   ];
 
-  const HOT_WORDS = ['故宫雪景', '洗浴', '共和国长子', '中街', '北陵', '鸡架', '1905', '雾凇', '大政殿'];
+  const HOT_WORDS = ['故宫雪景', '古风抽签', '洗浴', '共和国长子', '中街', '北陵', '鸡架', '1905', '雾凇', '大政殿'];
 
   const ICON = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -357,10 +400,12 @@
             <a href="${root}industry.html">工业记忆</a>
             <a href="${root}street.html">街巷烟火</a>
             <a href="${root}snow.html">冰雪沈阳</a>
+            <a href="${root}fortune.html">古风抽签</a>
           </div>
           <div class="foot-col">
             <h4>更多</h4>
             <a href="${root}map.html">沈阳地图</a>
+            <a href="${root}map.html#traffic">盛京交通图</a>
             <a href="${root}gallery.html">宫阙合集</a>
             <a href="${root}bath.html">洗浴文化</a>
             <a href="${root}login.html">登录</a>

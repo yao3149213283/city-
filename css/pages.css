@@ -112,6 +112,15 @@
 .food small { display: block; font-size: 11px; letter-spacing: .24em; color: var(--gold); }
 .food h4 { margin: 10px 0 8px; font-family: var(--serif); font-size: 1.36rem; font-weight: 700; letter-spacing: .1em; color: var(--ink); }
 .food p { font-size: 13px; line-height: 1.88; color: var(--muted); }
+.food-more {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap;
+  margin-top: 28px; padding: 22px 26px; border-radius: 16px;
+  border: 1px dashed rgba(201, 162, 39, .32);
+  background: linear-gradient(120deg, rgba(158, 43, 37, .14) 0%, rgba(201, 162, 39, .06) 100%);
+}
+.food-more p { color: var(--muted); font-size: 14.5px; line-height: 1.85; letter-spacing: .04em; }
+.food-more p b { color: var(--gold-light); font-family: var(--serif); font-weight: 700; letter-spacing: .1em; margin-right: 6px; }
+.food-more .btn { height: 46px; padding: 0 24px; font-size: 14px; flex: none; }
 
 /* ---------- 冬日清单（冰雪页） ---------- */
 .wish { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(26px, 4.4vw, 64px); align-items: center; }
@@ -264,6 +273,8 @@
   .food { padding: 20px 16px 18px; }
   .food h4 { font-size: 1.14rem; }
   .food p { font-size: 12.5px; }
+  .food-more { padding: 18px 18px; gap: 16px; }
+  .food-more .btn { width: 100%; }
   .g-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .g-card { aspect-ratio: 4 / 5.2; border-radius: 14px; }
   .g-body { padding: 14px; gap: 5px; }

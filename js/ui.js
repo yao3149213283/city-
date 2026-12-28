@@ -90,8 +90,14 @@
     const ctrl = $('.hero-ctrl');
     const poster = $('.hero-poster');
     const sources = $$('source', video);
-    let ready = false;
-    let userPaused = reduceMotion; // 开启“减少动态效果”时不自动播放
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const slowNet = !!(conn && (conn.saveData || /(^|-)(2g|slow-2g)$/.test(conn.effectiveType || '')));
+    let ready = false;       // 已有首帧，可播
+    let started = false;     // 是否已把 data-src 挂上并开始下载
+    let failed = false;
+    let loadTimer = 0;
+    let loadScheduled = false;
+    let userPaused = reduceMotion || slowNet; // 减动效 / 省流 / 2G 慢网：默认不自动加载，点播放钮再下
 
     // 封面图加载失败 → 交给 CSS 兜底
     if (poster) {
@@ -108,46 +114,82 @@
       btn.setAttribute('aria-pressed', String(!playing));
     }
     function fail() {
-      if (ready) return;
+      // 还没开始下载时，<source> 暂无 src 也可能触发一次 error，忽略即可；开始加载后的失败才算真失败
+      if (!started || ready || failed) return;
+      failed = true;
+      clearTimeout(loadTimer);
       media.classList.add('no-video');
       media.classList.toggle('no-poster', !poster || poster.classList.contains('is-missing'));
       if (ctrl) ctrl.classList.add('is-hidden');
     }
-
-    video.addEventListener('loadeddata', () => {
-      ready = true;
-      media.classList.remove('no-video');
-      media.classList.add('video-ready');
-      if (ctrl) ctrl.classList.remove('is-hidden');
-      if (userPaused) video.pause(); else play();
-      syncBtn();
-    });
-    // <source> 的 error 不冒泡，用捕获阶段监听；最后一个源失败才算视频不可用
-    if (sources.length) {
-      const last = sources[sources.length - 1];
-      last.addEventListener('error', fail);
-      // 某些浏览器直接把错误挂在 video 上
-      video.addEventListener('error', () => { if (!ready) fail(); });
-    } else {
-      video.addEventListener('error', fail);
-    }
-    // 3 秒后仍未拿到画面，按无视频处理（避免一直空白）
-    setTimeout(() => { if (!ready) fail(); }, 3500);
 
     function play() {
       const p = video.play();
       if (p && typeof p.catch === 'function') p.catch(() => { userPaused = true; syncBtn(); });
     }
 
+    // 首屏先用 130KB 的海报图把画面撑起来；页面 load 之后才把 <source data-src> 挂上真正下载视频，
+    // 这样进入网站时不会让几 MB 的视频跟 HTML/CSS/JS 抢带宽。
+    function startLoad(autoplay) {
+      if (started) {
+        if (autoplay && ready) { userPaused = false; play(); }
+        return;
+      }
+      started = true;
+      if (autoplay) userPaused = false;
+      sources.forEach((s) => { if (s.dataset.src) s.src = s.dataset.src; });
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(() => { if (!ready) fail(); }, 12000);
+      video.load();
+    }
+
+    function scheduleLoad() {
+      if (started || failed || userPaused || loadScheduled) return;
+      loadScheduled = true;
+      const kick = () => setTimeout(() => {
+        if (started || failed || userPaused) return;
+        if (document.hidden) { loadScheduled = false; return; } // 后台标签页先不加载，回到前台再起播
+        startLoad(true);
+      }, 280);
+      if (document.readyState === 'complete') kick();
+      else window.addEventListener('load', kick, { once: true });
+    }
+
+    video.addEventListener('loadeddata', () => {
+      if (failed) return;
+      clearTimeout(loadTimer);
+      ready = true;
+      media.classList.remove('no-video');
+      media.classList.add('video-ready');
+      if (ctrl) ctrl.classList.remove('is-hidden');
+      if (userPaused) video.pause(); else play();
+      syncBtn();
+      onCoverScroll();
+    });
+    // <source> 的 error 不冒泡，用捕获阶段监听；最后一个源失败才算视频不可用
+    if (sources.length) {
+      const last = sources[sources.length - 1];
+      last.addEventListener('error', fail);
+      video.addEventListener('error', () => { if (started && !ready) fail(); });
+    } else {
+      video.addEventListener('error', fail);
+    }
+
     video.addEventListener('playing', syncBtn);
     video.addEventListener('pause', syncBtn);
-    video.addEventListener('canplay', () => { if (!userPaused && ready && video.paused) play(); });
+    video.addEventListener('canplay', () => { if (ready && !userPaused && video.paused) play(); });
 
     if (btn) {
       btn.addEventListener('click', () => {
-        if (!ready) return;
-        if (video.paused) { userPaused = false; play(); }
-        else { userPaused = true; video.pause(); }
+        if (failed) return;
+        if (video.paused) {
+          if (!started) { startLoad(true); syncBtn(); return; }   // 慢网 / 省流：点一下才加载并播放
+          if (!ready) { userPaused = false; syncBtn(); return; }
+          userPaused = false; play();
+        } else {
+          userPaused = true; video.pause();
+        }
+        syncBtn();
       });
     }
 
@@ -167,7 +209,18 @@
     window.addEventListener('scroll', () => {
       if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onCoverScroll); }
     }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (ready && !video.paused) video.pause();
+      } else if (ready) {
+        if (!userPaused && video.paused) onCoverScroll();
+      } else {
+        scheduleLoad();
+      }
+    });
+
     syncBtn();
+    scheduleLoad();
   }
 
   /* ---------- 6. 首页横向年轮：进度线随滚动生长 ---------- */

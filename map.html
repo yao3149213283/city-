@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>沈阳地图｜十一处热点，一张盛京城 · 盛京沈阳</title>
-  <meta name="description" content="盛京舆图：手绘感沈阳轮廓，故宫、北陵、东陵、帅府、辽博、工业博物馆、1905 文创园、棋盘山、彩电塔、中街、浑河，点击热点滑出图与故事。">
+  <title>沈阳地图与交通图｜十三区县真实轮廓 · 六线穿城 · 盛京沈阳</title>
+  <meta name="description" content="盛京舆图：按真实行政边界绘制的沈阳全域轮廓，十区两县一市共十三个区县，点开任意区县看看那里有什么——故宫、北陵、东陵、辽博、工业博物馆、棋盘山、中街、西塔、仙子湖、卧龙湖等；另有盛京交通图：地铁 1、2、3、4、9、10 号线、15 座换乘站与“三站一场”。">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=1228h">
-  <link rel="stylesheet" href="css/pages.css?v=1228h">
-  <link rel="stylesheet" href="css/map.css?v=1228h">
+  <link rel="stylesheet" href="css/base.css?v=1228k">
+  <link rel="stylesheet" href="css/pages.css?v=1228k">
+  <link rel="stylesheet" href="css/map.css?v=1228k">
+  <link rel="stylesheet" href="css/traffic.css?v=1228k">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="map">
@@ -24,90 +25,117 @@
       <div class="hero-topshade" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="hero-tag">盛京舆图 · MAP</p>
+        <p class="hero-tag">盛京舆图 · REAL BOUNDARY</p>
         <h1 class="hero-title" data-split>沈阳地图</h1>
-        <p class="hero-sub">十一处热点，一张盛京城</p>
-        <p class="hero-lead">点一点地图上的金色圆点，右侧会滑出这一处的图与故事</p>
+        <p class="hero-sub">十三区县，一张真轮廓</p>
+        <p class="hero-lead">按真实行政边界绘制的沈阳全域地图：十区、两县、一市。点开任意区县，看看那里有什么；再往下翻，是一张六线穿城的盛京交通图</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#map">开始探索 <span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href="gallery.html">宫阙合集</a>
+          <a class="btn btn-gold" href="#map">看十三区县 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#traffic">盛京交通图 <span class="arr" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>沈阳地图</div>
-      <div class="hero-side" aria-hidden="true">SHENGJING MAP · HAND-DRAWN</div>
+      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>沈阳地图与交通图</div>
+      <div class="hero-side" aria-hidden="true">SHENGYANG · 13 DISTRICTS &amp; COUNTIES</div>
       <a class="scroll-hint" href="#map"><span>向下探索</span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- ============ 地图主体 ============ -->
+    <!-- ============ 地图主体：真实轮廓 + 十三区县 ============ -->
     <section class="map-sec" id="map">
       <div class="container">
         <div class="map-layout">
-          <!-- 左：说明 + 热点列表 -->
+          <!-- 左：说明 + 十三区县列表 -->
           <aside class="map-intro" data-reveal="left">
-            <p class="eyebrow">盛京舆图 · MAP</p>
-            <h2 class="sec-title">十一处热点，<br><em>一张城</em></h2>
-            <p>手绘的轮廓不是测绘边界，是一座城在纸上的样子。点击金色圆点，或点击下面的地名，右侧会滑出这一处的图与故事。</p>
-            <div class="map-chips" id="mapChips" aria-label="热点列表"></div>
-            <p class="map-tip"><i aria-hidden="true"></i>金色热点可点击 · 轮廓为示意，非测绘边界</p>
-            <div class="map-fact"><span>宫 · 陵 · 府 · 馆</span><span>园 · 山 · 塔</span><span>街 · 河</span></div>
+            <p class="eyebrow">盛京舆图 · REAL BOUNDARY</p>
+            <h2 class="sec-title">十三区县，<br><em>各有各的盛京</em></h2>
+            <p>这张轮廓不再手绘：按沈阳真实行政边界简化而成，十区、两县、一市，一区一色。点击地图上的区县，或点下面的名字，右侧会滑出「这里有什么」——地标、去处与代表味道。</p>
+            <div class="map-chips" id="mapChips" aria-label="区县列表"></div>
+            <p class="map-tip"><i aria-hidden="true"></i>点击区县看详情 · 轮廓据公开行政区划边界简化</p>
+            <div class="map-fact"><span>10 区</span><span>2 县</span><span>1 县级市</span><span>12,860 km²</span></div>
+            <a class="map-jump" href="#traffic"><span>盛京交通图</span><small>六条地铁 · 三站一场 · 环线快速路</small><i aria-hidden="true">↓</i></a>
           </aside>
 
-          <!-- 右：手绘地图 -->
+          <!-- 右：真实轮廓地图（SVG 由 js/map.js + js/map-data.js 生成） -->
           <div class="map-stage" data-reveal="right" style="--d:.1s">
             <div class="map-canvas" id="mapCanvas">
-              <svg class="map-svg" viewBox="0 0 900 760" role="img" aria-label="沈阳手绘示意图：轮廓为示意，非测绘边界">
-                <defs>
-                  <!-- 手绘抖动滤镜：用分形噪声轻微位移线条 -->
-                  <filter id="rough" x="-6%" y="-6%" width="112%" height="112%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>
-                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-                  </filter>
-                </defs>
+              <div class="map-frame" id="mapFrame">
+                <svg class="map-svg" id="mapSvg" viewBox="0 0 760 920" role="group" aria-label="沈阳市真实轮廓行政区划图：和平、沈河、大东、皇姑、铁西、苏家屯、浑南、沈北新区、于洪、辽中、康平、法库、新民，共十三个区县市，可逐一点击查看"></svg>
+                <div class="map-tipbox" id="mapTip" aria-hidden="true"></div>
 
-                <!-- 沈阳轮廓（示意） -->
-                <path class="map-outline" d="M 452 40 C 560 50 668 78 720 140 C 760 190 750 260 712 310 C 690 340 668 372 660 420 C 652 470 610 520 560 560 C 520 594 505 648 470 712 C 448 748 420 730 410 690 C 396 640 388 590 350 552 C 300 502 240 470 210 410 C 182 356 190 290 236 244 C 280 200 322 182 350 138 C 372 104 400 56 452 40 Z"/>
+                <!-- 指北针 -->
+                <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                  <circle cx="32" cy="36" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+                  <circle cx="32" cy="36" r="17" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
+                  <path d="M32 17 L37 36 L32 33 L27 36 Z" fill="currentColor"/>
+                  <path d="M32 55 L37 36 L32 39 L27 36 Z" fill="currentColor" opacity=".28"/>
+                  <text x="32" y="11" text-anchor="middle" font-size="9" fill="currentColor" font-family="serif">北</text>
+                </svg>
 
-                <!-- 内部区县虚线 -->
-                <path class="map-inner-line" d="M 300 250 C 350 290 380 330 360 400"/>
-                <path class="map-inner-line" d="M 360 400 C 430 382 520 392 610 352"/>
-                <path class="map-inner-line" d="M 452 122 C 462 200 440 262 452 328"/>
-                <path class="map-inner-line" d="M 430 472 C 470 520 520 560 500 640"/>
-                <path class="map-inner-line" d="M 396 246 C 380 280 340 330 300 356"/>
-
-                <!-- 山形装饰（东北角棋盘山方向） -->
-                <path class="map-mountain" d="M 596 186 l 14 -17 l 12 15 l 10 -12 l 15 16"/>
-                <path class="map-mountain" d="M 628 500 l 12 -14 l 10 12 l 9 -10 l 12 13"/>
-
-                <!-- 金色连线：把十一处热点串成一条虚线游览路径（与 js/map.js 的坐标对应） -->
-                <path class="map-route" d="M 452 328 C 436 300 414 270 396 246 M 396 246 C 450 220 560 200 648 228 M 648 228 C 640 280 620 320 598 336 M 598 336 C 560 300 530 300 505 300 M 505 300 L 488 354 M 488 354 L 468 462 M 468 462 C 510 440 560 424 606 404 M 606 404 C 548 400 474 398 408 374 M 408 374 C 380 370 340 360 300 356 M 300 356 C 316 330 332 314 350 300"/>
-
-                <!-- 浑河：从西向东南穿城而过 -->
-                <path class="map-river" d="M 210 444 C 300 464 380 432 452 426 C 524 420 600 410 682 384"/>
-                <path class="map-river-line" d="M 210 444 C 300 464 380 432 452 426 C 524 420 600 410 682 384"/>
-
-                <!-- 图面文字 -->
-                <text class="map-label map-label--big" x="58" y="128">盛京</text>
-                <text class="map-label--small hide-sm" x="60" y="154">SHENGJING　41°48′N · 123°25′E</text>
-                <text class="map-label--river" x="222" y="482" transform="rotate(8 222 482)">浑 河</text>
-                <text class="map-label--small hide-sm" x="236" y="404">铁 西</text>
-              </svg>
-
-              <!-- 指北针 -->
-              <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                <circle cx="32" cy="36" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
-                <circle cx="32" cy="36" r="17" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
-                <path d="M32 17 L37 36 L32 33 L27 36 Z" fill="currentColor"/>
-                <path d="M32 55 L37 36 L32 39 L27 36 Z" fill="currentColor" opacity=".28"/>
-                <text x="32" y="11" text-anchor="middle" font-size="9" fill="currentColor" font-family="serif">北</text>
-              </svg>
-
-              <span class="map-legend">盛京舆图 · 手绘示意 · 非测绘边界</span>
-
-              <!-- 热点按钮由 js/map.js 按 SPOTS 数据渲染到这里 -->
-              <div id="mapSpots"></div>
+                <span class="map-legend">沈阳市 · 13 个区县（市） · 据公开区划边界简化</span>
+              </div>
+            </div>
+            <div class="map-hintbar">
+              <span><i aria-hidden="true"></i>悬停看名称，点击看「这里有什么」</span>
+              <span class="map-group-legend"><em aria-hidden="true"></em>中心城区 5<em aria-hidden="true"></em>近郊城区 4<em aria-hidden="true"></em>外围区县（市）4</span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 盛京交通图 ============ -->
+    <section class="traffic-sec" id="traffic" aria-labelledby="trafficTitle">
+      <div class="container">
+        <div class="traffic-head" data-reveal>
+          <div>
+            <p class="eyebrow">盛京交通 · TRANSIT</p>
+            <h2 class="sec-title" id="trafficTitle">六线穿城，<em>三站一场</em></h2>
+          </div>
+          <p class="traffic-lead">地铁 1、2、3、4、9、10 号线织成一张网：北起蒲田路，南抵桃仙机场，西自十三号街，东到双马。三座火车站与一座国际机场都能地铁直达，一环到四环把整座城圈进一小时生活圈。</p>
+        </div>
+
+        <div class="traffic-stats" data-reveal>
+          <div class="tstat"><b>6</b><span>条地铁线路</span><small>1 / 2 / 3 / 4 / 9 / 10 号线</small></div>
+          <div class="tstat"><b>218<em>km</em></b><span>线网运营里程</span><small>截至 2026 年 6 月</small></div>
+          <div class="tstat"><b>15</b><span>座换乘站</span><small>均为两线站内换乘</small></div>
+          <div class="tstat"><b>3+1</b><span>三站一场</span><small>沈阳站 · 沈阳北站 · 沈阳南站 · 桃仙机场</small></div>
+        </div>
+
+        <div class="traffic-board" data-reveal>
+          <div class="traffic-board-head">
+            <div class="tb-title"><i class="tb-dot" aria-hidden="true"></i>盛京轨道交通示意图 <small>SHENYANG METRO · SCHEMATIC MAP</small></div>
+            <div class="tb-hint"><span class="tb-hint-mouse">悬停图例或线路可高亮 · 点击锁定</span><span class="tb-hint-touch">左右滑动看全图 · 点图例高亮线路</span></div>
+          </div>
+          <div class="traffic-scroll" tabindex="0" aria-label="盛京轨道交通示意图，可左右滑动查看">
+            <div class="traffic-map" id="trafficMap"></div>
+          </div>
+          <div class="traffic-legend" id="trafficLegend" role="group" aria-label="地铁线路图例"></div>
+          <div class="traffic-info" id="trafficInfo" aria-live="polite"></div>
+        </div>
+
+        <div class="traffic-notes" data-reveal>
+          <article class="tnote">
+            <div class="tnote-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M9 7h6"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/></svg>
+            </div>
+            <h3>三站一场 · 空铁联运</h3>
+            <p><b>沈阳站</b>（1 号线）、<b>沈阳北站</b>（2 / 4 号线）、<b>沈阳南站</b>（4 号线）与<b>桃仙国际机场</b>（2 号线）全部地铁直达——下火车、下飞机，换乘地铁就能进城。</p>
+          </article>
+          <article class="tnote">
+            <div class="tnote-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="4.5" ry="2.7"/><path d="M12 3v3M12 18v3"/></svg>
+            </div>
+            <h3>一环到四环 · 快速路网</h3>
+            <p>一环围住老城，二环串起主城，三环是绕城高速，四环继续向外辐射；<b>青年大街</b>跨过浑河直通浑南，与东西向的<b>浑南大道</b>一纵一横，撑起城市的骨架。</p>
+          </article>
+          <article class="tnote">
+            <div class="tnote-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            </div>
+            <h3>乘车小贴士</h3>
+            <p>地铁按里程计价，<b>2 元起步、最高 7 元封顶</b>；多数线路首班 5:30–6:00、末班 23:00 左右（3 号线末班 21:30）。每年 11 月至次年 3 月执行冬季时刻表，具体以沈阳地铁官网为准。</p>
+          </article>
+        </div>
+        <p class="traffic-src" data-reveal>数据截至 2026 年 6 月 30 日：6 条运营线路、218 公里、15 座换乘站（据沈阳地铁官网新闻与公开资料整理），3 号线东段（南李官—方家栏）于 2026 年 6 月 30 日开通。线路走向、站距与位置为示意画法，不作测绘依据；在建的 6 号线一期、9 号线东延与 10 号线二期未在图中绘出。</p>
       </div>
     </section>
 
@@ -133,19 +161,26 @@
 
   <!-- ============ 右侧滑出面板（默认 translateX(100%) 藏在屏外） ============ -->
   <div class="spot-backdrop" id="spotBackdrop" aria-hidden="true"></div>
-  <aside class="spot-panel" id="spotPanel" role="dialog" aria-modal="true" aria-label="地点详情" aria-hidden="true">
+  <aside class="spot-panel" id="spotPanel" role="dialog" aria-modal="true" aria-label="区县与地点详情" aria-hidden="true">
     <button class="sp-close" id="spotClose" type="button" aria-label="关闭面板">×</button>
-    <div class="sp-media">
-      <div class="media" id="spMedia" data-file="palace.jpg">
+    <div class="sp-media" id="spMedia">
+      <div class="media" id="spMediaBox" data-file="palace.jpg">
         <img id="spImg" src="" alt="">
       </div>
-      <div class="sp-no" id="spNo"><small>沈河区 · 世界文化遗产</small>01</div>
+      <div class="sp-no" id="spNo"><small>中心城区 · 市辖区</small><span id="spNoBig">01</span></div>
     </div>
     <div class="sp-body">
-      <p class="sp-meta" id="spMeta">沈河区 · 世界文化遗产</p>
-      <h3 id="spName">沈阳故宫</h3>
+      <p class="sp-meta" id="spMeta">中心城区 · 市辖区</p>
+      <h3 id="spName" tabindex="-1">和平区</h3>
+      <p class="sp-lead" id="spLead"></p>
       <p class="sp-desc" id="spDesc"></p>
+      <div class="sp-district" id="spDistrict" hidden>
+        <h4 class="sp-sub">这里有什么</h4>
+        <div class="sp-highlights" id="spHighlights"></div>
+        <p class="sp-flavor"><b>代表味道</b><span id="spFlavor"></span></p>
+      </div>
       <div class="chips" id="spTags"></div>
+      <button class="sp-region" id="spRegion" type="button" hidden>查看所在区县 →</button>
       <div class="sp-foot">
         <button class="sp-next" id="spotNext" type="button">下一处 →</button>
         <small id="spCount">01 / 11</small>
@@ -153,9 +188,11 @@
     </div>
   </aside>
 
-  <script src="js/nav.js?v=1228h" defer></script>
-  <script src="js/snow.js?v=1228h" defer></script>
-  <script src="js/ui.js?v=1228h" defer></script>
-  <script src="js/map.js?v=1228h" defer></script>
+  <script src="js/nav.js?v=1228k" defer></script>
+  <script src="js/snow.js?v=1228k" defer></script>
+  <script src="js/ui.js?v=1228k" defer></script>
+  <script src="js/map-data.js?v=1228k" defer></script>
+  <script src="js/map.js?v=1228k" defer></script>
+  <script src="js/traffic.js?v=1228k" defer></script>
 </body>
 </html>

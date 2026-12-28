@@ -1,0 +1,281 @@
+/* ==========================================================================
+   盛京交通图 traffic.css
+   地铁 1 / 2 / 3 / 4 / 9 / 10 号线示意 + 三站一场 + 环线快速路
+   依赖 base.css 的设计变量；SVG 由 js/traffic.js 按数据生成
+   ========================================================================== */
+
+.traffic-sec {
+  position: relative; overflow: hidden;
+  padding: clamp(64px, 8vw, 112px) 0 clamp(60px, 7.5vw, 104px);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(52% 46% at 86% 4%, rgba(201, 162, 39, .1) 0%, transparent 70%),
+    radial-gradient(46% 46% at 4% 88%, rgba(158, 43, 37, .16) 0%, transparent 72%),
+    linear-gradient(180deg, #0C131C 0%, var(--bg) 100%);
+}
+
+/* ---------- 标题区 ---------- */
+.traffic-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .78fr);
+  gap: clamp(18px, 4vw, 60px); align-items: end;
+}
+.traffic-head .sec-title { font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.24; }
+.traffic-head .sec-title em { font-style: normal; color: var(--gold-light); }
+.traffic-lead {
+  color: var(--muted); font-size: 15px; line-height: 2; letter-spacing: .04em;
+  padding-bottom: 6px;
+}
+
+/* ---------- 关键数字 ---------- */
+.traffic-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 48px);
+  border-block: 1px solid var(--line);
+}
+.tstat { padding: 22px clamp(14px, 1.8vw, 26px) 20px; border-left: 1px solid var(--line); }
+.tstat:first-child { border-left: 0; padding-left: 0; }
+.tstat b {
+  display: flex; align-items: baseline; gap: 6px;
+  font-family: var(--serif); font-weight: 900; font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1; letter-spacing: .02em; color: var(--gold-light);
+}
+.tstat b em { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--gold); }
+.tstat > span { display: block; margin-top: 10px; font-size: 13.5px; letter-spacing: .14em; color: var(--ink); }
+.tstat > small { display: block; margin-top: 4px; font-size: 11.5px; letter-spacing: .04em; color: var(--faint); line-height: 1.6; }
+
+/* ---------- 示意地图面板 ---------- */
+.traffic-board {
+  position: relative; margin-top: clamp(28px, 4vw, 48px);
+  border-radius: 24px; overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, .24);
+  background:
+    radial-gradient(56% 52% at 50% 42%, rgba(201, 162, 39, .075) 0%, transparent 72%),
+    linear-gradient(160deg, #101925 0%, #0C131C 58%, #0A0F17 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+.traffic-board-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 15px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.tb-title {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--ink);
+}
+.tb-title small { font-size: 10px; font-weight: 500; letter-spacing: .26em; color: var(--faint); }
+.tb-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--red-bright);
+  animation: livePulse 1.9s infinite; box-shadow: 0 0 10px rgba(196, 59, 50, .8);
+}
+.tb-hint { font-size: 11.5px; letter-spacing: .12em; color: var(--faint); white-space: nowrap; }
+.tb-hint-touch { display: none; }
+
+.traffic-scroll {
+  position: relative; overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 39, .4) transparent;
+  outline: none;
+}
+.traffic-scroll:focus-visible { box-shadow: inset 0 0 0 2px rgba(201, 162, 39, .5); }
+.traffic-scroll::-webkit-scrollbar { height: 6px; }
+.traffic-scroll::-webkit-scrollbar-thumb { background: rgba(201, 162, 39, .38); border-radius: 99px; }
+.traffic-scroll::-webkit-scrollbar-track { background: transparent; }
+.traffic-map {
+  position: relative; width: 100%; min-width: 880px;
+  background-image:
+    linear-gradient(rgba(237, 232, 223, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 232, 223, .028) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* ---------- SVG 基础 ---------- */
+/* 文字与标记不拦截鼠标，只有线路描边可悬停 */
+.tl-label, .tl-xlabel, .tl-label--sub, .tl-land, .tl-land-label, .tl-context, .tl-ring-label,
+.tl-river-label, .tl-badge, .tl-inter { pointer-events: none; }
+.tl-svg { display: block; width: 100%; height: auto; font-family: var(--sans); user-select: none; -webkit-user-select: none; }
+
+/* 底图：环线 + 浑河 + 地名片 */
+.tl-ring { fill: none; stroke: rgba(237, 232, 223, .075); stroke-width: 1.3; stroke-dasharray: 1 11; stroke-linecap: round; }
+.tl-ring-label { font-size: 10.5px; letter-spacing: .22em; fill: rgba(237, 232, 223, .26); }
+.tl-river-band { fill: none; stroke: rgba(58, 118, 170, .17); stroke-width: 30; stroke-linecap: round; }
+.tl-river-line { fill: none; stroke: rgba(110, 170, 225, .58); stroke-width: 2.4; stroke-linecap: round; }
+.tl-river-label { font-family: var(--serif); font-size: 16px; letter-spacing: .5em; fill: rgba(140, 185, 235, .76); }
+.tl-context { font-family: var(--serif); font-size: 15px; letter-spacing: .32em; fill: rgba(237, 232, 223, .26); }
+.tl-context--sm { font-family: var(--sans); font-size: 10.5px; letter-spacing: .26em; fill: rgba(237, 232, 223, .26); }
+
+/* ---------- 地铁线路 ---------- */
+.tl-line { --c: #fff; transition: opacity .32s ease; }
+.tl-line path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tl-line .tl-under { stroke: #0C131C; stroke-width: 11.5; }
+.tl-line .tl-stroke { stroke: var(--c); stroke-width: 6.4; transition: stroke-width .25s ease, filter .25s ease; pointer-events: stroke; }
+.traffic-map .tl-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.traffic-map.is-live .tl-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.15s cubic-bezier(.45, 0, .2, 1);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.traffic-map.is-focus .tl-line { opacity: .13; }
+.traffic-map.is-focus .tl-line.is-hot { opacity: 1; }
+.traffic-map.is-focus .tl-line.is-hot .tl-stroke { stroke-width: 8.2; filter: drop-shadow(0 0 7px var(--c)); }
+
+/* 站点圆点与文字 */
+.tl-dot { fill: #0D1520; stroke: var(--c); stroke-width: 2.2; }
+.tl-dot--ring { stroke-width: 2.8; }
+.tl-dot--core { fill: var(--c); stroke: none; }
+.tl-minor { fill: #0D1520; stroke: var(--c); stroke-width: 1.8; }
+.tl-label {
+  font-size: 13px; letter-spacing: .03em; fill: rgba(237, 232, 223, .84);
+  paint-order: stroke; stroke: #0C131C; stroke-width: 4px; stroke-linejoin: round;
+}
+.tl-label--term { font-size: 14.5px; font-weight: 700; fill: #F8F2E7; letter-spacing: .04em; }
+.tl-label--sub { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .16em; fill: rgba(237, 232, 223, .48); }
+
+.tl-rail rect { fill: #0D1520; stroke: rgba(201, 162, 39, .62); stroke-width: 1; }
+.tl-rail text { font-size: 10px; font-weight: 700; fill: #E7C469; }
+
+/* 淡入节奏：线路画完后站点与文字再浮现 */
+.traffic-map .tl-stop, .traffic-map .tl-label, .traffic-map .tl-badge, .traffic-map .tl-minor { opacity: 0; transition: opacity .5s ease .55s; }
+.traffic-map.is-live .tl-stop, .traffic-map.is-live .tl-label, .traffic-map.is-live .tl-badge, .traffic-map.is-live .tl-minor { opacity: 1; }
+
+/* ---------- 换乘站 ---------- */
+.tl-inter { transition: opacity .32s ease; }
+.tl-inter > * { opacity: 0; transition: opacity .5s ease .7s; }
+.traffic-map.is-live .tl-inter > * { opacity: 1; }
+.traffic-map.is-focus .tl-inter { opacity: .2; }
+.traffic-map.is-focus .tl-inter.is-hot { opacity: 1; }
+.tl-x { fill: #0B121B; stroke: #F3EEE4; stroke-width: 2.4; transition: stroke .25s ease; }
+.tl-x-core { fill: #F3EEE4; stroke: none; }
+.tl-xlabel {
+  font-size: 13.5px; font-weight: 700; letter-spacing: .03em; fill: #F7F2E7;
+  paint-order: stroke; stroke: #0C131C; stroke-width: 4.2px; stroke-linejoin: round;
+}
+.tl-inter.is-hot .tl-x { stroke: #FFFFFF; }
+.tl-inter.is-hot .tl-xlabel { fill: #FFFFFF; }
+
+/* ---------- 地标：盛京故宫 ---------- */
+.tl-land > * { opacity: 0; transition: opacity .5s ease .95s; }
+.traffic-map.is-live .tl-land > * { opacity: 1; }
+.tl-land-diamond { fill: #E9C15C; stroke: #0B121B; stroke-width: 1.4; }
+.tl-land-label {
+  font-family: var(--serif); font-size: 14px; font-weight: 700; letter-spacing: .12em; fill: #EFCE7C;
+  paint-order: stroke; stroke: #0C131C; stroke-width: 4px; stroke-linejoin: round;
+}
+
+/* ---------- 图例 ---------- */
+.traffic-legend {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 14px clamp(16px, 2vw, 24px);
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(7, 11, 17, .5);
+}
+.tl-tab {
+  --c: #fff;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px 7px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font-size: 12.5px; letter-spacing: .04em; white-space: nowrap;
+  transition: border-color .25s ease, color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.tl-tab i { flex: none; width: 16px; height: 4px; border-radius: 2px; background: var(--c); }
+.tl-tab b { font-weight: 700; color: inherit; }
+.tl-tab small { font-size: 10.5px; letter-spacing: .02em; color: var(--faint); }
+.tl-tab:hover, .tl-tab:focus-visible { border-color: var(--c); color: var(--ink); outline: none; }
+.tl-tab:focus-visible { box-shadow: 0 0 0 2px rgba(237, 232, 223, .28); }
+.tl-tab.is-active {
+  border-color: var(--c); color: #fff; background: rgba(255, 255, 255, .055);
+  box-shadow: 0 0 0 1px var(--c) inset, 0 8px 22px rgba(0, 0, 0, .35);
+}
+.tl-tab.is-active small { color: rgba(237, 232, 223, .72); }
+
+/* ---------- 选中线路信息条 ---------- */
+.traffic-info {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(14px, 2.2vw, 28px); align-items: center;
+  padding: 16px clamp(16px, 2vw, 24px) 18px;
+  border-top: 1px solid rgba(255, 255, 255, .05);
+  min-height: 88px;
+}
+.ti-line {
+  --c: var(--gold);
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 15px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--c); background: rgba(255, 255, 255, .04);
+  color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .08em;
+}
+.ti-line i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.ti-line--all { border-color: var(--gold-dim); color: var(--gold-light); }
+.ti-line--all i { background: var(--gold-light); box-shadow: 0 0 10px rgba(201, 162, 39, .7); }
+.ti-main b { display: block; font-family: var(--serif); font-weight: 900; font-size: clamp(1rem, 1.35vw, 1.18rem); letter-spacing: .05em; color: var(--ink); line-height: 1.4; }
+.ti-main b span { color: var(--gold); margin: 0 5px; font-family: var(--sans); font-weight: 500; }
+.ti-main p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.75; letter-spacing: .03em; }
+.ti-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.ti-tags span {
+  padding: 4px 11px; border-radius: 7px; border: 1px solid var(--line);
+  font-size: 11.5px; letter-spacing: .04em; color: var(--faint); white-space: nowrap;
+}
+
+/* ---------- 三张说明卡 ---------- */
+.traffic-notes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  margin-top: clamp(22px, 3vw, 34px);
+}
+.tnote {
+  position: relative; padding: 24px 24px 22px; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
+  transition: border-color .3s var(--ease), transform .3s var(--ease);
+}
+.tnote:hover { border-color: rgba(201, 162, 39, .36); transform: translateY(-3px); }
+.tnote-ic {
+  width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 16px;
+  border-radius: 12px; border: 1px solid rgba(201, 162, 39, .32);
+  background: rgba(201, 162, 39, .08); color: var(--gold-light);
+}
+.tnote-ic svg { width: 21px; height: 21px; }
+.tnote h3 { font-family: var(--serif); font-weight: 900; font-size: 1.18rem; letter-spacing: .08em; color: var(--ink); }
+.tnote p { margin-top: 10px; color: var(--muted); font-size: 13.5px; line-height: 1.95; letter-spacing: .03em; }
+.tnote p b { color: var(--gold-light); font-weight: 600; }
+
+.traffic-src {
+  margin-top: 20px; font-size: 11.5px; line-height: 1.9; letter-spacing: .06em; color: var(--faint);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1020px) {
+  .traffic-head { grid-template-columns: 1fr; align-items: start; gap: 14px; }
+  .traffic-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tstat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .tstat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .traffic-notes { grid-template-columns: 1fr; }
+  .traffic-info { grid-template-columns: 1fr; gap: 12px; align-items: start; }
+  .ti-tags { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .traffic-board { border-radius: 18px; }
+  .traffic-board-head { flex-direction: column; align-items: flex-start; gap: 7px; padding-top: 13px; padding-bottom: 13px; }
+  .tb-title { font-size: 12.5px; letter-spacing: .12em; gap: 8px; }
+  .tb-title small { font-size: 9px; letter-spacing: .16em; }
+  .tb-hint { white-space: normal; line-height: 1.6; }
+  .tb-hint-mouse { display: none; }
+  .tb-hint-touch { display: inline; }
+  .traffic-map { min-width: 820px; }
+  .traffic-legend { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+  .traffic-legend::-webkit-scrollbar { display: none; }
+  .tl-tab small { display: none; }
+  .tstat { padding: 18px 14px 16px; }
+  .tstat b { font-size: 2rem; }
+  .tnote { padding: 20px; }
+}
+
+
+/* 地图页说明区里跳到交通图的入口 */
+.map-jump {
+  display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 16px;
+  border-radius: 12px; border: 1px solid rgba(201, 162, 39, .28);
+  background: linear-gradient(120deg, rgba(201, 162, 39, .1), rgba(201, 162, 39, .02));
+  color: var(--gold-light); font-size: 13.5px; letter-spacing: .1em; transition: .3s var(--ease);
+}
+.map-jump small { font-size: 11px; letter-spacing: .06em; color: var(--faint); }
+.map-jump i { margin-left: auto; font-style: normal; transition: transform .3s var(--ease); }
+.map-jump:hover { border-color: var(--gold); background: rgba(201, 162, 39, .14); }
+.map-jump:hover i { transform: translateY(3px); }
+@media (max-width: 720px) { .map-jump small { display: none; } }

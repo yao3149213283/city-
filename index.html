@@ -7,8 +7,8 @@
   <meta name="description" content="盛京 · 沈阳 —— 一朝发祥地，两代帝王都。沈阳故宫雪景视频首屏、3D 卡片轮播、共和国长子工业记忆与盛京地图。">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=1228h">
-  <link rel="stylesheet" href="css/home.css?v=1228h">
+  <link rel="stylesheet" href="css/base.css?v=1228k">
+  <link rel="stylesheet" href="css/home.css?v=1228k">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="home">
@@ -84,12 +84,14 @@
         </div>
 
         <!-- 视频封面（可选）：没有封面也能靠兜底画面 + 视频首帧 -->
-        <img class="hero-poster" src="assets/img/hero-poster.jpg" alt="" aria-hidden="true">
+        <img class="hero-poster" src="assets/img/hero-poster.jpg?v=1228k" alt="" aria-hidden="true">
 
-        <!-- 首页背景视频：沈阳大雪 · 故宫（素材：沈阳大雪_故宫_小红书.mp4，已剪去黑边镜头、去音轨并压缩）
-             要求 muted + loop + playsinline 才能在各端自动播放；文件不存在时会自动回退到上面的兜底画面 -->
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-          <source src="assets/video/hero-snow.mp4" type="video/mp4">
+        <!-- 首页背景视频：优先加载体积更小的 AV1 WebM，Safari 等不支持时自动回退 H.264 MP4
+             省流策略：preload="none" 且不写 autoplay，先让海报图把首屏画出来，ui.js 在页面加载完后再延迟起播；
+             saveData / 2G 慢网下不自动加载，点击右下角播放钮才下载；都失败时回退上面的兜底画面 -->
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=1228k" aria-hidden="true" tabindex="-1">
+          <source data-src="assets/video/hero-snow.webm?v=1228k" type='video/webm; codecs="av01.0.04M.08"'>
+          <source data-src="assets/video/hero-snow.mp4?v=1228k" type="video/mp4">
         </video>
       </div>
 
@@ -406,9 +408,9 @@
   </main>
 
   <!-- ============ 脚本 ============ -->
-  <script src="js/nav.js?v=1228h" defer></script>
-  <script src="js/snow.js?v=1228h" defer></script>
-  <script src="js/ui.js?v=1228h" defer></script>
-  <script src="js/coverflow.js?v=1228h" defer></script>
+  <script src="js/nav.js?v=1228k" defer></script>
+  <script src="js/snow.js?v=1228k" defer></script>
+  <script src="js/ui.js?v=1228k" defer></script>
+  <script src="js/coverflow.js?v=1228k" defer></script>
 </body>
 </html>
