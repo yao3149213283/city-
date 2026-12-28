@@ -25,7 +25,15 @@
         { key: 'era', label: '长子年轮', en: 'TIMELINE', href: 'industry.html#timeline' }
       ]
     },
-    { key: 'street', label: '街巷烟火', href: 'street.html' },
+    {
+      key: 'street', label: '街巷烟火', href: 'street.html',
+      children: [
+        { key: 'zhongjie', label: '中街', en: 'ZHONGJIE', href: 'street.html#zhongjie' },
+        { key: 'xita', label: '西塔', en: 'XITA', href: 'street.html#xita' },
+        { key: 'laobeishi', label: '老北市', en: 'LAOBEISHI', href: 'street.html#laobeishi' },
+        { key: 'bath', label: '洗浴文化', en: 'BATHHOUSE', href: 'bath.html' }
+      ]
+    },
     { key: 'snow', label: '冰雪沈阳', href: 'snow.html' }
   ];
 
@@ -38,6 +46,7 @@
     { cat: '页面', title: '盛京宫阙', desc: '一宫两陵，关外一朝：大政殿、凤凰楼、文溯阁', url: 'palace.html', keys: '故宫 宫阙 一宫两陵 世界文化遗产 大政殿 凤凰楼 文溯阁' },
     { cat: '页面', title: '工业记忆', desc: '铁水冷了，厂房还热：铁西、工业博物馆、1905 文创园', url: 'industry.html', keys: '工业 铁西 东方鲁尔 博物馆 1905 长子 厂房' },
     { cat: '页面', title: '街巷烟火', desc: '中街、西塔、老北市，三条街吃到天亮', url: 'street.html', keys: '街巷 中街 西塔 老北市 小吃 美食 夜' },
+    { cat: '页面', title: '洗浴文化', desc: '雪在外面落，热汽在里面升：泡池、搓澡、汗蒸与澡堂社交', url: 'bath.html', keys: '洗浴 洗澡 澡堂 洗大澡 泡澡 搓澡 汤泉 汗蒸 温泉 休闲' },
     { cat: '页面', title: '冰雪沈阳', desc: '北陵雪景、浑河雾凇、东陵一百零八磴', url: 'snow.html', keys: '冰雪 雪景 北陵 昭陵 浑河 雾凇 东陵 福陵 冬天' },
     { cat: '页面', title: '沈阳地图', desc: '十一处金色热点，点开滑出图与故事', url: 'map.html', keys: '地图 热点 轮廓 位置 导览' },
     { cat: '页面', title: '宫阙合集', desc: '六张底片：故宫、北陵、东陵、帅府、辽博、工业博物馆', url: 'gallery.html', keys: '合集 图集 六宫格 影像 灯箱 故宫 北陵 东陵 帅府 辽博' },
@@ -55,6 +64,9 @@
     { cat: '街巷', title: '中街', desc: '1625 年形成的商业街，青石板被踩得发亮', url: 'street.html#zhongjie', keys: '中街 商业街 青石板 老字号 夜景 1625' },
     { cat: '街巷', title: '西塔', desc: '朝鲜族聚居老街区：冷面、炭火烤肉、汤饭', url: 'street.html#xita', keys: '西塔 朝鲜族 冷面 烤肉 汤饭 辣白菜' },
     { cat: '街巷', title: '老北市', desc: '皇寺钟声、庙会小吃、成串的红灯笼', url: 'street.html#laobeishi', keys: '老北市 皇寺 庙会 红灯笼 小吃 夜市' },
+    { cat: '街巷', title: '洗大澡四步流程', desc: '泡开、搓透、蒸暖、躺平：一场完整洗大澡的仪式感', url: 'bath.html#ritual', keys: '洗大澡 流程 泡澡 搓澡 汗蒸 休息大厅 仪式' },
+    { cat: '街巷', title: '搓澡门道与沟通小抄', desc: '两面还是五面、澡巾还是毛巾，一键生成搓澡沟通话术', url: 'bath.html#rub', keys: '搓澡 几面 文搓 武搓 澡巾 毛巾 三轻三重 小抄 话术' },
+    { cat: '街巷', title: '第一次洗浴礼仪清单', desc: '先冲后泡、毛巾不入池、手牌保管、湿区不拍人', url: 'bath.html#etiquette', keys: '洗浴礼仪 澡堂规矩 手牌 更衣室 隐私 新手 注意事项' },
     { cat: '味道', title: '沈阳味道', desc: '老边饺子、马家烧麦、李连贵熏肉大饼、鸡架、中街大果……', url: 'street.html#food', keys: '美食 小吃 老边饺子 马家烧麦 李连贵 鸡架 冷面 烤肉 抻面 吊炉饼 中街大果 味道' },
 
     { cat: '冰雪', title: '北陵 · 昭陵', desc: '神道石象生披雪，古松成阵，皇太极长眠于此', url: 'snow.html#beiling', keys: '北陵 昭陵 石象生 古松 雪景 皇太极 世界文化遗产' },
@@ -75,7 +87,7 @@
     { cat: '地图', title: '浑河', desc: '城市水系 · 母亲河｜冬天结冰凝霜，雾凇挂满岸边柳枝', url: 'map.html#hunhe', keys: '浑河 雾凇 母亲河 水系' }
   ];
 
-  const HOT_WORDS = ['故宫雪景', '共和国长子', '中街', '北陵', '鸡架', '1905', '雾凇', '大政殿'];
+  const HOT_WORDS = ['故宫雪景', '洗浴', '共和国长子', '中街', '北陵', '鸡架', '1905', '雾凇', '大政殿'];
 
   const ICON = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -122,6 +134,7 @@
   function isActive(key) {
     if (key === page) return true;
     if (key === 'palace' && (page === 'map' || page === 'gallery')) return true;
+    if (key === 'street' && page === 'bath') return true;
     return false;
   }
 
@@ -349,13 +362,9 @@
             <h4>更多</h4>
             <a href="${root}map.html">沈阳地图</a>
             <a href="${root}gallery.html">宫阙合集</a>
+            <a href="${root}bath.html">洗浴文化</a>
             <a href="${root}login.html">登录</a>
             <a href="${root}index.html#gate">盛京四门</a>
-          </div>
-          <div class="foot-col">
-            <h4>关于本站</h4>
-            <p>高校课程作业 · 原生 HTML / CSS / JavaScript 实现，零框架、零依赖，可离线直接打开。</p>
-            <p>图片与视频素材来源于公开网络，仅作课程学习与交流使用，版权归原作者所有。</p>
           </div>
         </div>
         <div class="foot-bottom">

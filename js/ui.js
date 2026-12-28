@@ -223,8 +223,9 @@
     }
     function move(e) {
       const flip = e.clientX > innerWidth * 0.62;
-      tx = e.clientX + (flip ? -190 : 190);
-      ty = e.clientY - 10;
+      const gap = Math.round(box.offsetWidth / 2 + 42);   // 跟着预览图实际大小留间距
+      tx = e.clientX + (flip ? -gap : gap);
+      ty = e.clientY - 8;
     }
     function hide() { visible = false; box.classList.remove('show'); }
 

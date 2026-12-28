@@ -310,10 +310,10 @@ main > .hero-cover ~ * { position: relative; z-index: 2; }
 .gate-row:hover .gate-go { background: var(--gold); border-color: var(--gold); color: #1A1203; transform: rotate(-45deg); }
 
 #gatePreview {
-  position: fixed; left: 0; top: 0; z-index: 45; width: 290px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+  position: fixed; left: 0; top: 0; z-index: 45; width: clamp(140px, 11vw, 176px); aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
   pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.86) rotate(-4deg);
   transition: opacity .35s var(--ease), transform .45s var(--ease);
-  border: 1px solid rgba(201, 162, 39, .45); box-shadow: 0 34px 70px rgba(0, 0, 0, .66); background: #101722;
+  border: 1px solid rgba(201, 162, 39, .45); box-shadow: 0 16px 36px rgba(0, 0, 0, .58); background: #101722;
 }
 #gatePreview.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
 #gatePreview .media { position: absolute; inset: 0; border-radius: 0; }

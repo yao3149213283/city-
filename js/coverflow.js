@@ -4,7 +4,8 @@
    · 鼠标 / 触摸按住左右拖拽，位移超过阈值切换上一张 / 下一张
    · 点击两侧卡片切到中间；点击正中卡片进入对应页面
    · ← → 方向键、底部圆点、两侧箭头均可切换
-   · 自动轮播（6.5s），悬停 / 聚焦 / 拖拽 / 页面隐藏 / 滚出视口时暂停
+   · 自动轮播（4.5s 一张）：鼠标停在上面也不停；只有拖拽中、页面切到后台、滚出视口时暂停；
+     手动操作（拖拽 / 点箭头、圆点、卡片 / 方向键）后短暂重置计时，再继续自动切换
    实现关键：
    · perspective 在 .stage，transform 在 .card 上由 JS 计算
    · 中间卡片正视放大，两侧卡片 rotateY + translateZ + scale + 变暗虚化
@@ -30,11 +31,11 @@
   let moved = false;
   let startX = 0, startY = 0, pointerId = null, lastX = 0;
   let autoTimer = 0;
-  let paused = false;
+  let autoKick = 0;
   let visible = true;
   let justDragged = false;
   const DRAG_THRESHOLD = 62; // 切换阈值（px）
-  const AUTO_MS = 6500;
+  const AUTO_MS = 4500;
 
   /* ---------- 生成圆点 ---------- */
   const dots = cards.map((card, i) => {
@@ -137,7 +138,8 @@
   cards.forEach((card, i) => {
     card.addEventListener('click', (e) => {
       if (justDragged) { e.preventDefault(); return; }
-      if (i !== index) { e.preventDefault(); go(i); restartAuto(); }
+      if (i !== index) { e.preventDefault(); go(i); }
+      restartAuto();   // 点中当前卡片进入页面时也先重置计时（返回后从 4.5s 重新数）
     });
     // 键盘 Tab 聚焦到两侧卡片时先切到中间；鼠标点击交给下面的 click 处理（避免点一下就直接跳走）
     card.addEventListener('focus', () => {
@@ -154,29 +156,36 @@
     else if (e.key === 'ArrowRight') { e.preventDefault(); next(); restartAuto(); }
   });
 
-  /* ---------- 自动轮播 ---------- */
+  /* ---------- 自动轮播 ----------
+     不因鼠标悬停而暂停（很多人把鼠标停在轮播上，会以为“不会自动切”）；
+     只有正在拖拽、页面在后台、或轮播滚出视口时才停。
+     手动切换后重新计时，避免刚点完立刻又被自动切走。 */
   function tick() {
-    if (paused || dragging || document.hidden || !visible) return;
+    if (dragging || document.hidden || !visible) return;
+    if (justDragged) return;
     next();
   }
   function startAuto() {
-    if (reduceMotion || autoTimer) return;
+    if (reduceMotion || autoTimer || autoKick) return;
     autoTimer = setInterval(tick, AUTO_MS);
   }
   function stopAuto() {
     if (autoTimer) { clearInterval(autoTimer); autoTimer = 0; }
+    if (autoKick) { clearTimeout(autoKick); autoKick = 0; }
   }
-  function restartAuto() { stopAuto(); if (!paused) setTimeout(startAuto, 1200); }
+  function restartAuto() {
+    stopAuto();
+    if (reduceMotion) return;
+    autoKick = setTimeout(() => { autoKick = 0; startAuto(); }, 600);
+  }
 
-  wrap.addEventListener('mouseenter', () => { paused = true; stopAuto(); });
-  wrap.addEventListener('mouseleave', () => { paused = false; startAuto(); });
-  wrap.addEventListener('focusin', () => { paused = true; stopAuto(); });
-  wrap.addEventListener('focusout', () => { paused = false; startAuto(); });
+  // 页面从后台回来 / 轮播重新滚回视口时，确保计时器在跑
   document.addEventListener('visibilitychange', () => { if (!document.hidden) startAuto(); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
+      if (visible) startAuto();
     }, { threshold: 0.15 }).observe(stage);
   }
 
