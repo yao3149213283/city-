@@ -7,12 +7,84 @@
   <meta name="description" content="盛京 · 沈阳 —— 一朝发祥地，两代帝王都。沈阳故宫雪景视频首屏、3D 卡片轮播、共和国长子工业记忆与盛京地图。">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=1228k">
-  <link rel="stylesheet" href="css/home.css?v=1228k">
+  <link rel="stylesheet" href="css/base.css?v=1228l">
+  <link rel="stylesheet" href="css/home.css?v=1228p">
+  <link rel="stylesheet" href="css/intro.css?v=1228o">
   <script>document.documentElement.classList.add('js');</script>
+  <!-- 开场动画「宫门启 · 盛京开城」：
+       系统开启「减少动态效果」时自动降级为静态定格版，地址加 ?motion=1 可强制播完整动效。
+       intro-on 期间锁滚动并先按住首屏文字入场动画；3.6s 兜底解除，避免脚本异常时首屏一直不动。 -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      /* 系统关闭了动画效果（prefers-reduced-motion）时，开场改为静态定格版；?motion=1 可强制完整动效 */
+      var calm = false;
+      try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (calm && !/[?&]motion=1(?:&|$)/.test(location.search)) d.classList.add('intro-calm');
+      d.classList.add('intro-on');
+      setTimeout(function () { d.classList.remove('intro-on'); }, 3600);
+    })();
+  </script>
 </head>
 <body data-page="home">
   <canvas id="snow-ambient" aria-hidden="true"></canvas>
+
+  <!-- ============ 开场动画：宫门启 · 盛京开城 ============
+       两扇宫门对开，门内竖排楹联「山海有情，天辽地宁；沈水之阳，我心向往」，朱印落定后开门。
+       画面与入场时序全部在 css/intro.css，节奏与跳过在 js/intro.js；纯装饰，对读屏隐藏。 -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__door intro__door--l"></div>
+    <div class="intro__door intro__door--r"></div>
+
+    <div class="intro__stage">
+      <div class="intro__decor">
+        <svg class="intro__mountains" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="inMtnFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#17222F"/><stop offset="1" stop-color="#0B1119"/>
+            </linearGradient>
+            <linearGradient id="inMtnNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0C131C"/><stop offset="1" stop-color="#060A0F"/>
+            </linearGradient>
+            <linearGradient id="inRidge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C9A227" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#E8C96A" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#C9A227" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="inRiver" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#C9A227" stop-opacity="0"/>
+              <stop offset=".28" stop-color="#E8C96A" stop-opacity=".8"/>
+              <stop offset=".72" stop-color="#E8C96A" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#C9A227" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- 远山（长白余脉） -->
+          <path d="M0 236 C86 218 150 192 232 174 C304 158 354 198 432 188 C512 178 562 122 652 106 C732 92 792 142 862 160 C932 178 992 122 1082 96 C1162 74 1232 130 1312 154 C1360 168 1402 180 1440 188 V360 H0 Z" fill="url(#inMtnFar)"/>
+          <path class="in-ridge" pathLength="1" d="M232 174 C304 158 354 198 432 188 C512 178 562 122 652 106 C732 92 792 142 862 160 C932 178 992 122 1082 96 C1162 74 1232 130 1312 154" fill="none" stroke="url(#inRidge)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- 近山 -->
+          <path d="M0 302 C120 288 202 252 302 246 C382 242 442 278 522 282 C612 286 682 234 782 228 C872 222 942 266 1042 274 C1142 282 1212 248 1302 240 C1362 236 1402 246 1440 254 V360 H0 Z" fill="url(#inMtnNear)"/>
+          <!-- 沈水（浑河）金线 -->
+          <path class="in-river" pathLength="1" d="M-24 326 C140 304 262 340 422 328 C582 316 682 338 842 328 C1002 318 1102 340 1262 326 C1342 319 1402 326 1464 318" fill="none" stroke="url(#inRiver)" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="in-river in-river--2" pathLength="1" d="M-24 344 C150 330 270 352 430 344 C600 336 700 350 860 342 C1020 334 1120 348 1280 340 C1350 336 1410 340 1464 336" fill="none" stroke="url(#inRiver)" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
+
+      <div class="intro__inner">
+        <p class="intro__kicker"><i></i>盛京 · 沈阳<i></i></p>
+        <div class="intro__couplet" role="img" aria-label="山海有情，天辽地宁；沈水之阳，我心向往">
+          <p class="intro__col intro__col--up" aria-hidden="true">
+            <span style="--i:0">山</span><span style="--i:1">海</span><span style="--i:2">有</span><span style="--i:3">情</span><span style="--i:4">天</span><span style="--i:5">辽</span><span style="--i:6">地</span><span style="--i:7">宁</span>
+          </p>
+          <p class="intro__col intro__col--down" aria-hidden="true">
+            <span style="--i:0">沈</span><span style="--i:1">水</span><span style="--i:2">之</span><span style="--i:3">阳</span><span style="--i:4">我</span><span style="--i:5">心</span><span style="--i:6">向</span><span style="--i:7">往</span>
+          </p>
+        </div>
+        <span class="intro__seal" aria-hidden="true"><span>盛</span><span>京</span></span>
+      </div>
+
+      <p class="intro__skip">轻触任意处 · 入城</p>
+    </div>
+  </div>
 
   <main id="main">
 
@@ -84,14 +156,14 @@
         </div>
 
         <!-- 视频封面（可选）：没有封面也能靠兜底画面 + 视频首帧 -->
-        <img class="hero-poster" src="assets/img/hero-poster.jpg?v=1228k" alt="" aria-hidden="true">
+        <img class="hero-poster" src="assets/img/hero-poster.jpg?v=1228l" alt="" aria-hidden="true">
 
         <!-- 首页背景视频：优先加载体积更小的 AV1 WebM，Safari 等不支持时自动回退 H.264 MP4
              省流策略：preload="none" 且不写 autoplay，先让海报图把首屏画出来，ui.js 在页面加载完后再延迟起播；
              saveData / 2G 慢网下不自动加载，点击右下角播放钮才下载；都失败时回退上面的兜底画面 -->
-        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=1228k" aria-hidden="true" tabindex="-1">
-          <source data-src="assets/video/hero-snow.webm?v=1228k" type='video/webm; codecs="av01.0.04M.08"'>
-          <source data-src="assets/video/hero-snow.mp4?v=1228k" type="video/mp4">
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=1228l" aria-hidden="true" tabindex="-1">
+          <source data-src="assets/video/hero-snow.webm?v=1228l" type='video/webm; codecs="av01.0.04M.08"'>
+          <source data-src="assets/video/hero-snow.mp4?v=1228l" type="video/mp4">
         </video>
       </div>
 
@@ -408,9 +480,10 @@
   </main>
 
   <!-- ============ 脚本 ============ -->
-  <script src="js/nav.js?v=1228k" defer></script>
-  <script src="js/snow.js?v=1228k" defer></script>
-  <script src="js/ui.js?v=1228k" defer></script>
-  <script src="js/coverflow.js?v=1228k" defer></script>
+  <script src="js/nav.js?v=1228l" defer></script>
+  <script src="js/snow.js?v=1228l" defer></script>
+  <script src="js/intro.js?v=1228o" defer></script>
+  <script src="js/ui.js?v=1228l" defer></script>
+  <script src="js/coverflow.js?v=1228l" defer></script>
 </body>
 </html>

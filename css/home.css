@@ -46,9 +46,19 @@ main > .hero-cover ~ * { position: relative; z-index: 2; }
 .hero-cover .hero-lead { animation-delay: .76s; }
 .hero-cover .hero-actions { animation-delay: .92s; }
 .hero-cover .hero-ctrl { animation-delay: 1.45s; }
-.hero-cover .scroll-hint { animation: coverUpCenter .95s var(--ease) 1.65s forwards; }
+.hero-cover .scroll-hint { opacity: 0; animation: coverUpCenter .95s var(--ease) 1.65s forwards; }
 @keyframes coverUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes coverUpCenter { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* 开场动画（css/intro.css）播放期间：先按住上面这组入场动画（定格在起始状态），
+   等宫门开始开启时由 js/intro.js 移除 html.intro-on，文字再依次浮现 */
+html.intro-on .hero-cover .hero-tag,
+html.intro-on .hero-cover .hero-sub,
+html.intro-on .hero-cover .hero-lead,
+html.intro-on .hero-cover .hero-actions,
+html.intro-on .hero-cover .hero-ctrl,
+html.intro-on .hero-cover .scroll-hint,
+html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
 
 /* 首屏压暗层：只压上下两端保证可读，中间留亮，露出宫殿的彩画与雪 */
 .hero-cover .hero-shade {
@@ -310,10 +320,10 @@ main > .hero-cover ~ * { position: relative; z-index: 2; }
 .gate-row:hover .gate-go { background: var(--gold); border-color: var(--gold); color: #1A1203; transform: rotate(-45deg); }
 
 #gatePreview {
-  position: fixed; left: 0; top: 0; z-index: 45; width: clamp(140px, 11vw, 176px); aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+  position: fixed; left: 0; top: 0; z-index: 45; width: 290px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
   pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.86) rotate(-4deg);
   transition: opacity .35s var(--ease), transform .45s var(--ease);
-  border: 1px solid rgba(201, 162, 39, .45); box-shadow: 0 16px 36px rgba(0, 0, 0, .58); background: #101722;
+  border: 1px solid rgba(201, 162, 39, .45); box-shadow: 0 34px 70px rgba(0, 0, 0, .66); background: #101722;
 }
 #gatePreview.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
 #gatePreview .media { position: absolute; inset: 0; border-radius: 0; }
