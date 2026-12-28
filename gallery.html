@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宫阙合集｜六张底片，一座盛京 · 盛京沈阳</title>
+  <meta name="description" content="宫阙合集：沈阳故宫、北陵昭陵、东陵福陵、张氏帅府、辽宁省博物馆、中国工业博物馆，六宫格图集与灯箱。">
+  <meta name="theme-color" content="#0B1017">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="gallery">
+  <canvas id="snow-ambient" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <!-- ============ 统一首屏模板 ============ -->
+    <section class="hero hero--sub">
+      <div class="hero-media" data-file="shuaifu.jpg">
+        <img class="hero-img" src="assets/img/shuaifu.jpg" alt="" onerror="this.parentNode.classList.add('is-missing')">
+      </div>
+      <div class="hero-topshade" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-tag">影像合集 · GALLERY</p>
+        <h1 class="hero-title" data-split>宫阙合集</h1>
+        <p class="hero-sub">六张底片，一座盛京</p>
+        <p class="hero-lead">宫、陵、府、馆——把一座城拆成六个取景框</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="map.html">回到地图 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="palace.html">盛京宫阙</a>
+        </div>
+      </div>
+      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>宫阙合集</div>
+      <div class="hero-side" aria-hidden="true">GALLERY · SIX FRAMES</div>
+      <a class="scroll-hint" href="#gallery"><span>向下探索</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ 六宫格 ============ -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">六宫格 · SIX FRAMES</p>
+          <h2 class="sec-title">六张底片</h2>
+          <p class="sec-desc">点开任意一格，看大图与故事。也可以按类别筛选：世界遗产，或城市记忆。</p>
+        </div>
+
+        <!-- 分类筛选（由 gallery.js 控制显示 / 隐藏） -->
+        <div class="g-filter" role="group" aria-label="按类别筛选" data-reveal>
+          <button type="button" data-filter="all" class="is-active" aria-pressed="true">全部<em>6</em></button>
+          <button type="button" data-filter="heritage" aria-pressed="false">世界遗产<em>3</em></button>
+          <button type="button" data-filter="memory" aria-pressed="false">城市记忆<em>3</em></button>
+        </div>
+
+        <div class="g-grid" id="galleryGrid">
+          <!-- 01 盛京故宫 -->
+          <button class="g-card" type="button" id="gugong" data-id="gugong" data-cat="heritage"
+            data-meta="世界文化遗产 · 沈河区" data-title="盛京故宫"
+            data-desc="八角重檐与十王亭，清入关前的皇宫，木构彩画仍是原装。雪落在黄琉璃瓦上，红墙压得更沉。"
+            data-tags="大政殿,十王亭,1636" data-img="assets/img/palace.jpg" aria-label="查看大图：盛京故宫">
+            <div class="media" data-file="palace.jpg">
+              <img src="assets/img/palace.jpg" alt="雪后的沈阳故宫大政殿" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">世界文化遗产 · 沈河区</span>
+              <span class="g-title">盛京故宫</span>
+              <span class="g-desc">八角重檐与十王亭，清入关前的皇宫，木构彩画仍是原装。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+
+          <!-- 02 北陵 -->
+          <button class="g-card" type="button" id="beiling" data-id="beiling" data-cat="heritage"
+            data-meta="石象生披雪 · 皇姑区" data-title="北陵 · 昭陵"
+            data-desc="神道两侧石兽落满雪，古松压城，皇太极与孝端文皇后长眠于此。走进去，最先安静下来的是脚步。"
+            data-tags="石象生,古松,昭陵" data-img="assets/img/beiling.jpg" aria-label="查看大图：北陵昭陵">
+            <div class="media" data-file="beiling.jpg">
+              <img src="assets/img/beiling.jpg" alt="雪后的北陵昭陵，石象生披雪" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">石象生披雪 · 皇姑区</span>
+              <span class="g-title">北陵 · 昭陵</span>
+              <span class="g-desc">神道两侧石兽落满雪，古松压城，皇太极长眠于此。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+
+          <!-- 03 东陵 -->
+          <button class="g-card" type="button" id="dongling" data-id="dongling" data-cat="heritage"
+            data-meta="一百零八磴 · 浑南区" data-title="东陵 · 福陵"
+            data-desc="台阶直上隆恩门，松林密不透光，爬到一半回头，整座城都在脚下冒白气。"
+            data-tags="福陵,一百零八磴,天柱山" data-img="assets/img/dongling.jpg" aria-label="查看大图：东陵福陵">
+            <div class="media" data-file="dongling.jpg">
+              <img src="assets/img/dongling.jpg" alt="雪后的东陵福陵，石阶与松林" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">一百零八磴 · 浑南区</span>
+              <span class="g-title">东陵 · 福陵</span>
+              <span class="g-desc">台阶直上隆恩门，松林密不透光，爬到一半回头全是白气。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+
+          <!-- 04 张氏帅府 -->
+          <button class="g-card" type="button" id="shuaifu" data-id="shuaifu" data-cat="memory"
+            data-meta="一半青砖 · 沈河区" data-title="张氏帅府"
+            data-desc="中式院落与罗马柱门廊相邻，一墙之隔就是两个时代。张学良在这里住过十几年。"
+            data-tags="大青楼,民国,张学良" data-img="assets/img/shuaifu.jpg" aria-label="查看大图：张氏帅府">
+            <div class="media" data-file="shuaifu.jpg">
+              <img src="assets/img/shuaifu.jpg" alt="张氏帅府大青楼，青砖与罗马柱" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">一半青砖 · 沈河区</span>
+              <span class="g-title">张氏帅府</span>
+              <span class="g-desc">中式院落与罗马柱门廊相邻，一墙之隔就是两个时代。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+
+          <!-- 05 辽宁省博物馆 -->
+          <button class="g-card" type="button" id="liaobo" data-id="liaobo" data-cat="memory"
+            data-meta="方正如印 · 浑南区" data-title="辽宁省博物馆"
+            data-desc="通高玻璃幕墙内是宋元真迹，夜里广场反着灯的倒影。外形方正如印，是沈阳的新客厅。"
+            data-tags="书画,宋元真迹,建筑" data-img="assets/img/liaobo.jpg" aria-label="查看大图：辽宁省博物馆">
+            <div class="media" data-file="liaobo.jpg">
+              <img src="assets/img/liaobo.jpg" alt="辽宁省博物馆新馆建筑，夜色中的玻璃幕墙" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">方正如印 · 浑南区</span>
+              <span class="g-title">辽宁省博物馆</span>
+              <span class="g-desc">通高玻璃幕墙内是宋元真迹，夜里广场反着灯的倒影。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+
+          <!-- 06 中国工业博物馆 -->
+          <button class="g-card" type="button" id="indmuseum" data-id="indmuseum" data-cat="memory"
+            data-meta="天车与齿轮 · 铁西区" data-title="中国工业博物馆"
+            data-desc="原铸造厂改建，机床与齿轮留在原位，尺度比年代更震撼。墙上工人的黑白照片，笑得很直。"
+            data-tags="铸造馆,机床馆,工业遗产" data-img="assets/img/indmuseum.jpg" aria-label="查看大图：中国工业博物馆">
+            <div class="media" data-file="indmuseum.jpg">
+              <img src="assets/img/indmuseum.jpg" alt="中国工业博物馆铸造馆，天车与齿轮" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+            </div>
+            <span class="g-shade" aria-hidden="true"></span>
+            <span class="g-body">
+              <span class="g-meta">天车与齿轮 · 铁西区</span>
+              <span class="g-title">中国工业博物馆</span>
+              <span class="g-desc">原铸造厂改建，机床与齿轮留在原位，尺度比年代更震撼。</span>
+              <span class="g-more">查看大图 →</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="stats-note" style="margin-top:22px">＊ 没有命中的卡片会被收起；点开任意一张后，可用 ← → 方向键或屏幕两侧按钮切换。</p>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <div data-reveal>
+          <h2>六张底片看完，<span class="gold">把故事放回地图</span></h2>
+          <p>在盛京舆图上点开每一处热点，看它们在城里的位置与来历。</p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d:.1s">
+          <a class="btn btn-gold" href="map.html">打开沈阳地图 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="index.html">回到首页</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="页面翻页">
+      <a href="map.html"><small>← 上一页</small><b>沈阳地图</b></a>
+      <a href="login.html"><small>下一页 →</small><b>登录 · 通关文牒</b></a>
+    </nav>
+  </main>
+
+  <!-- ============ 灯箱 ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片灯箱" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭灯箱">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">←</button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">→</button>
+    <div class="lb-inner">
+      <div class="lb-media">
+        <div class="media" id="lbMedia" data-file="palace.jpg">
+          <img id="lbImg" src="" alt="">
+        </div>
+      </div>
+      <div class="lb-info">
+        <small id="lbMeta">世界文化遗产 · 沈河区</small>
+        <h3 id="lbTitle">盛京故宫</h3>
+        <p id="lbDesc"></p>
+        <div class="chips" id="lbTags"></div>
+        <div class="lb-count"><b id="lbNum">01</b> / <span id="lbTotal">06</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</body>
+</html>

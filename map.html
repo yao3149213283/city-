@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沈阳地图｜十一处热点，一张盛京城 · 盛京沈阳</title>
+  <meta name="description" content="盛京舆图：手绘感沈阳轮廓，故宫、北陵、东陵、帅府、辽博、工业博物馆、1905 文创园、棋盘山、彩电塔、中街、浑河，点击热点滑出图与故事。">
+  <meta name="theme-color" content="#0B1017">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/map.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="map">
+  <canvas id="snow-ambient" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <!-- ============ 统一首屏模板（矮版） ============ -->
+    <section class="hero hero--short">
+      <div class="hero-media" data-file="hunhe.jpg">
+        <img class="hero-img" src="assets/img/hunhe.jpg" alt="" onerror="this.parentNode.classList.add('is-missing')">
+      </div>
+      <div class="hero-topshade" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-tag">盛京舆图 · MAP</p>
+        <h1 class="hero-title" data-split>沈阳地图</h1>
+        <p class="hero-sub">十一处热点，一张盛京城</p>
+        <p class="hero-lead">点一点地图上的金色圆点，右侧会滑出这一处的图与故事</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#map">开始探索 <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="gallery.html">宫阙合集</a>
+        </div>
+      </div>
+      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>沈阳地图</div>
+      <div class="hero-side" aria-hidden="true">SHENGJING MAP · HAND-DRAWN</div>
+      <a class="scroll-hint" href="#map"><span>向下探索</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ 地图主体 ============ -->
+    <section class="map-sec" id="map">
+      <div class="container">
+        <div class="map-layout">
+          <!-- 左：说明 + 热点列表 -->
+          <aside class="map-intro" data-reveal="left">
+            <p class="eyebrow">盛京舆图 · MAP</p>
+            <h2 class="sec-title">十一处热点，<br><em>一张城</em></h2>
+            <p>手绘的轮廓不是测绘边界，是一座城在纸上的样子。点击金色圆点，或点击下面的地名，右侧会滑出这一处的图与故事。</p>
+            <div class="map-chips" id="mapChips" aria-label="热点列表"></div>
+            <p class="map-tip"><i aria-hidden="true"></i>金色热点可点击 · 轮廓为示意，非测绘边界</p>
+            <div class="map-fact"><span>宫 · 陵 · 府 · 馆</span><span>园 · 山 · 塔</span><span>街 · 河</span></div>
+          </aside>
+
+          <!-- 右：手绘地图 -->
+          <div class="map-stage" data-reveal="right" style="--d:.1s">
+            <div class="map-canvas" id="mapCanvas">
+              <svg class="map-svg" viewBox="0 0 900 760" role="img" aria-label="沈阳手绘示意图：轮廓为示意，非测绘边界">
+                <defs>
+                  <!-- 手绘抖动滤镜：用分形噪声轻微位移线条 -->
+                  <filter id="rough" x="-6%" y="-6%" width="112%" height="112%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                </defs>
+
+                <!-- 沈阳轮廓（示意） -->
+                <path class="map-outline" d="M 452 40 C 560 50 668 78 720 140 C 760 190 750 260 712 310 C 690 340 668 372 660 420 C 652 470 610 520 560 560 C 520 594 505 648 470 712 C 448 748 420 730 410 690 C 396 640 388 590 350 552 C 300 502 240 470 210 410 C 182 356 190 290 236 244 C 280 200 322 182 350 138 C 372 104 400 56 452 40 Z"/>
+
+                <!-- 内部区县虚线 -->
+                <path class="map-inner-line" d="M 300 250 C 350 290 380 330 360 400"/>
+                <path class="map-inner-line" d="M 360 400 C 430 382 520 392 610 352"/>
+                <path class="map-inner-line" d="M 452 122 C 462 200 440 262 452 328"/>
+                <path class="map-inner-line" d="M 430 472 C 470 520 520 560 500 640"/>
+                <path class="map-inner-line" d="M 396 246 C 380 280 340 330 300 356"/>
+
+                <!-- 山形装饰（东北角棋盘山方向） -->
+                <path class="map-mountain" d="M 596 186 l 14 -17 l 12 15 l 10 -12 l 15 16"/>
+                <path class="map-mountain" d="M 628 500 l 12 -14 l 10 12 l 9 -10 l 12 13"/>
+
+                <!-- 金色连线：把十一处热点串成一条虚线游览路径（与 js/map.js 的坐标对应） -->
+                <path class="map-route" d="M 452 328 C 436 300 414 270 396 246 M 396 246 C 450 220 560 200 648 228 M 648 228 C 640 280 620 320 598 336 M 598 336 C 560 300 530 300 505 300 M 505 300 L 488 354 M 488 354 L 468 462 M 468 462 C 510 440 560 424 606 404 M 606 404 C 548 400 474 398 408 374 M 408 374 C 380 370 340 360 300 356 M 300 356 C 316 330 332 314 350 300"/>
+
+                <!-- 浑河：从西向东南穿城而过 -->
+                <path class="map-river" d="M 210 444 C 300 464 380 432 452 426 C 524 420 600 410 682 384"/>
+                <path class="map-river-line" d="M 210 444 C 300 464 380 432 452 426 C 524 420 600 410 682 384"/>
+
+                <!-- 图面文字 -->
+                <text class="map-label map-label--big" x="58" y="128">盛京</text>
+                <text class="map-label--small hide-sm" x="60" y="154">SHENGJING　41°48′N · 123°25′E</text>
+                <text class="map-label--river" x="222" y="482" transform="rotate(8 222 482)">浑 河</text>
+                <text class="map-label--small hide-sm" x="236" y="404">铁 西</text>
+              </svg>
+
+              <!-- 指北针 -->
+              <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle cx="32" cy="36" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+                <circle cx="32" cy="36" r="17" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
+                <path d="M32 17 L37 36 L32 33 L27 36 Z" fill="currentColor"/>
+                <path d="M32 55 L37 36 L32 39 L27 36 Z" fill="currentColor" opacity=".28"/>
+                <text x="32" y="11" text-anchor="middle" font-size="9" fill="currentColor" font-family="serif">北</text>
+              </svg>
+
+              <span class="map-legend">盛京舆图 · 手绘示意 · 非测绘边界</span>
+
+              <!-- 热点按钮由 js/map.js 按 SPOTS 数据渲染到这里 -->
+              <div id="mapSpots"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <div data-reveal>
+          <h2>看完地图，<span class="gold">去底片里走走</span></h2>
+          <p>六张底片，宫、陵、府、馆——把一座城拆成六个取景框。</p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d:.1s">
+          <a class="btn btn-gold" href="gallery.html">进入宫阙合集 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="index.html">回到首页</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="页面翻页">
+      <a href="snow.html"><small>← 上一页</small><b>冰雪沈阳</b></a>
+      <a href="gallery.html"><small>下一页 →</small><b>宫阙合集</b></a>
+    </nav>
+  </main>
+
+  <!-- ============ 右侧滑出面板（默认 translateX(100%) 藏在屏外） ============ -->
+  <div class="spot-backdrop" id="spotBackdrop" aria-hidden="true"></div>
+  <aside class="spot-panel" id="spotPanel" role="dialog" aria-modal="true" aria-label="地点详情" aria-hidden="true">
+    <button class="sp-close" id="spotClose" type="button" aria-label="关闭面板">×</button>
+    <div class="sp-media">
+      <div class="media" id="spMedia" data-file="palace.jpg">
+        <img id="spImg" src="" alt="">
+      </div>
+      <div class="sp-no" id="spNo"><small>沈河区 · 世界文化遗产</small>01</div>
+    </div>
+    <div class="sp-body">
+      <p class="sp-meta" id="spMeta">沈河区 · 世界文化遗产</p>
+      <h3 id="spName">沈阳故宫</h3>
+      <p class="sp-desc" id="spDesc"></p>
+      <div class="chips" id="spTags"></div>
+      <div class="sp-foot">
+        <button class="sp-next" id="spotNext" type="button">下一处 →</button>
+        <small id="spCount">01 / 11</small>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/map.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录｜领取一张盛京通关文牒 · 盛京沈阳</title>
+  <meta name="description" content="登录盛京沈阳：本地演示登录，领取一张只存于本机浏览器的盛京通关文牒。">
+  <meta name="theme-color" content="#0B1017">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="login" data-footer="false">
+  <canvas id="snow-ambient" aria-hidden="true"></canvas>
+
+  <main id="main" class="auth">
+    <!-- 左：视觉 -->
+    <div class="auth-visual">
+      <div class="media" data-file="login.jpg">
+        <img src="assets/img/login.jpg" alt="雪后的沈阳故宫红墙与金色屋檐" onerror="this.parentNode.classList.add('is-missing')">
+      </div>
+      <div class="auth-copy">
+        <p class="eyebrow">盛京 · 通关文牒</p>
+        <h1>入城之前，<br>先留个名字。</h1>
+        <p>“一朝发祥地，两代帝王都。”这里是盛京沈阳——登录之后，这座城的雪、宫墙与炉火，都替你留着。</p>
+        <div class="hero-rule" style="justify-content:flex-start;margin-top:24px" aria-hidden="true"><span></span><i></i><span></span></div>
+      </div>
+    </div>
+
+    <!-- 右：表单 / 已登录态 -->
+    <div class="auth-panel">
+      <div class="auth-form" id="authForm">
+        <div class="auth-main">
+          <p class="eyebrow">LOGIN · 通行文牒</p>
+          <h2>登录盛京</h2>
+          <p class="auth-sub">输入一个昵称和不少于 6 位的密码，就能领取一张只属于这台设备的“盛京通关文牒”。</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginName">昵称</label>
+              <div class="field-control">
+                <input id="loginName" name="name" type="text" placeholder="例如：盛京客" maxlength="12" autocomplete="nickname" required aria-describedby="nameMsg">
+              </div>
+              <span class="field-msg" id="nameMsg" aria-live="polite"></span>
+            </div>
+
+            <div class="field has-toggle">
+              <label for="loginPass">密码</label>
+              <div class="field-control">
+                <input id="loginPass" name="password" type="password" placeholder="不少于 6 位" minlength="6" autocomplete="current-password" required aria-describedby="passMsg">
+                <button class="field-toggle" id="passToggle" type="button" aria-label="显示密码">显示</button>
+              </div>
+              <span class="field-msg" id="passMsg" aria-live="polite"></span>
+            </div>
+
+            <div class="auth-row">
+              <label class="check"><input type="checkbox" id="rememberMe"><i aria-hidden="true">✓</i>记住我的昵称</label>
+              <span>本地演示 · 无需注册</span>
+            </div>
+
+            <button class="btn btn-gold btn-block" id="loginSubmit" type="submit">
+              <span>入城 · 登录</span><span class="arr" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="auth-hint">演示说明：本站为纯静态站点，没有后端。账号信息只写入本机浏览器的 localStorage，不会上传到任何服务器；任意 2–12 位昵称 + 不少于 6 位密码即可体验登录、显示昵称与退出。</p>
+          <p class="auth-alt"><a href="index.html">以游客身份继续浏览 →</a></p>
+        </div>
+
+        <!-- 已登录：显示“通行文牒” -->
+        <div class="auth-welcome" aria-live="polite">
+          <div class="welcome-card">
+            <span class="seal" aria-hidden="true">盛京</span>
+            <h3>欢迎回来，<span id="welcomeName">盛京客</span></h3>
+            <p>你的通关文牒领取于 <b id="welcomeDate">——</b>。此牒只存于本机浏览器，随时可以收回。</p>
+            <div class="welcome-actions">
+              <a class="btn btn-gold" id="welcomeHome" href="index.html">回到首页 <span class="arr" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="map.html">打开地图</a>
+              <button class="btn btn-ghost" id="logoutBtn" type="button">退出登录</button>
+            </div>
+          </div>
+          <p class="auth-hint">退出后，导航栏右侧会重新显示“登录”，你可以换一个昵称再进来。</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/snow.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/login.js" defer></script>
+</body>
+</html>
