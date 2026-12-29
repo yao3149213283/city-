@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css?v=1229l">
   <link rel="stylesheet" href="css/fortune-tw.css?v=1229l">
-  <link rel="stylesheet" href="css/fortune.css?v=1229l">
+  <link rel="stylesheet" href="css/fortune.css?v=1229m">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="fortune" class="fortune-page antialiased">
@@ -138,48 +138,68 @@
     </footer>
   </main>
 
-  <!-- 抽签结果弹窗 -->
+  <!-- 抽签结果弹窗（双面翻牌：正面签面 · 背面美食） -->
   <div id="resultModal" class="sj-modal fixed inset-0 z-[140] hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resName" aria-hidden="true">
-    <div class="fortune-card w-full max-w-md rounded-2xl p-6 sm:p-8 text-center animate-modal max-h-[92vh] overflow-y-auto">
+    <div class="fortune-card w-full max-w-md rounded-2xl p-5 sm:p-7 text-center animate-modal max-h-[94vh] overflow-y-auto flex flex-col gap-4">
       <button id="closeResultBtn" type="button" aria-label="关闭"
-        class="sj-x absolute top-4 right-5 text-amber-200/60 hover:text-amber-100 text-2xl leading-none z-10">&times;</button>
+        class="sj-x absolute top-4 right-5 text-amber-200/60 hover:text-amber-100 text-2xl leading-none z-20">&times;</button>
 
       <!-- 签号与运势 -->
-      <div class="flex items-center justify-center gap-2.5 mb-3">
+      <div class="flex items-center justify-center gap-2.5">
         <span id="resBadge" class="seal-stamp px-2.5 py-0.5 text-xs">上上签</span>
         <span id="resNumber" class="text-xs sm:text-sm tracking-[0.2em] text-[#dfbe79]">第壹签</span>
       </div>
 
-      <!-- 分类 -->
-      <div id="resCategory" class="text-[11px] tracking-[0.22em] text-amber-200/60 mb-1">老字号</div>
-
-      <!-- 美食名称 -->
-      <h2 id="resName" class="dj-title text-3xl sm:text-4xl font-black title-gradient py-1 mb-4">老边饺子</h2>
-
-      <!-- 细金分割线 -->
-      <div class="flex items-center justify-center gap-2 my-3 opacity-60" aria-hidden="true">
-        <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-300"></span>
-        <span class="text-amber-300 text-xs">❖</span>
-        <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-300"></span>
-      </div>
-
-      <!-- 古风四句签诗 -->
-      <div id="resPoem" class="text-sm sm:text-base leading-8 tracking-[0.14em] text-[#f4e6cb] my-4 space-y-1 font-medium"></div>
-
-      <!-- 推荐吃法与去处 -->
-      <div class="mt-5 space-y-2.5 text-left bg-[#180a0a]/60 border border-amber-500/20 rounded-xl p-4 text-xs sm:text-sm">
-        <div class="flex items-start gap-2">
-          <span class="text-amber-400 shrink-0">【食法】</span>
-          <span id="resTip" class="text-[#e3d2b3] leading-relaxed"></span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="text-amber-400 shrink-0">【去处】</span>
-          <span id="resPlace" class="text-[#e3d2b3] leading-relaxed"></span>
+      <!-- 翻牌区：正面签文 · 背面美食 -->
+      <div id="flipScene" class="flip-scene" role="button" tabindex="0" aria-pressed="false"
+        aria-label="点击翻面，查看签文对应的美食照片">
+        <div id="flipCard" class="flip-card">
+          <!-- 正面 · 签面 -->
+          <div class="flip-face flip-front">
+            <div class="flip-corner flip-corner-tl" aria-hidden="true"></div>
+            <div class="flip-corner flip-corner-tr" aria-hidden="true"></div>
+            <div class="flip-corner flip-corner-bl" aria-hidden="true"></div>
+            <div class="flip-corner flip-corner-br" aria-hidden="true"></div>
+            <div id="resCategory" class="text-[11px] tracking-[0.3em] text-amber-200/60 mt-7">老字号</div>
+            <h2 id="resName" class="dj-title text-3xl sm:text-4xl font-black title-gradient py-1 mt-2 px-4">老边饺子</h2>
+            <div class="flex items-center justify-center gap-2 my-4 opacity-60" aria-hidden="true">
+              <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-amber-300"></span>
+              <span class="text-amber-300 text-xs">❖</span>
+              <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-amber-300"></span>
+            </div>
+            <div id="resPoem" class="text-sm sm:text-base leading-8 tracking-[0.16em] text-[#f4e6cb] space-y-1 font-medium flex-1"></div>
+            <div class="flip-hint" aria-hidden="true">
+              <span class="flip-hint-icon">⟳</span>
+              <span>点击翻面 · 看看这道美味</span>
+            </div>
+          </div>
+          <!-- 背面 · 食面 -->
+          <div class="flip-face flip-back">
+            <div class="flip-photo-wrap">
+              <img id="resPhoto" class="flip-photo" src="" alt="" loading="lazy" draggable="false">
+              <div class="flip-photo-shade" aria-hidden="true"></div>
+              <span id="resBackLevel" class="seal-stamp flip-photo-seal px-2 py-0.5 text-[11px]">上上签</span>
+              <div class="flip-photo-name">
+                <span id="resBackCategory" class="text-[10px] tracking-[0.24em] text-amber-200/70 mb-0.5">老字号</span>
+                <span id="resBackName" class="dj-title text-2xl sm:text-[1.7rem] font-black title-gradient leading-tight px-3">老边饺子</span>
+              </div>
+            </div>
+            <div class="flip-info text-left">
+              <div class="flip-info-row">
+                <span class="text-amber-400 shrink-0">【食法】</span>
+                <span id="resTip" class="text-[#e3d2b3] leading-relaxed"></span>
+              </div>
+              <div class="flip-info-row">
+                <span class="text-amber-400 shrink-0">【去处】</span>
+                <span id="resPlace" class="text-[#e3d2b3] leading-relaxed"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- 底部按钮 -->
-      <div class="flex items-center justify-center gap-3 mt-6">
+      <div class="flex items-center justify-center gap-3">
         <button id="redrawBtn" type="button" class="btn-primary-gold flex-1 py-2.5 rounded-full text-sm font-bold tracking-wider">再摇一签</button>
         <button id="copyResultBtn" type="button" class="btn-secondary-gold flex-1 py-2.5 rounded-full text-sm tracking-wider">收下此签</button>
       </div>
@@ -234,6 +254,6 @@
   <script src="js/snow.js?v=1229l" defer></script>
   <script src="js/ui.js?v=1229l" defer></script>
   <script src="js/motion-buttons.js?v=1229l" defer></script>
-  <script src="js/fortune.js?v=1229l" defer></script>
+  <script src="js/fortune.js?v=1229m" defer></script>
 </body>
 </html>
