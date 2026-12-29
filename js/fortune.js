@@ -344,7 +344,28 @@
     }
   }
 
-  /* ---------- 6. 抽签结果 ---------- */
+  /* ---------- 6. 抽签结果（双面翻牌：正面签文 · 背面美食） ---------- */
+  function foodImgOf(fortune) {
+    return 'assets/img/food/food-' + pad(fortune.id) + '.jpg';
+  }
+
+  function resetFlip() {
+    const scene = $('#flipScene');
+    if (!scene) return;
+    scene.classList.remove('is-flipped');
+    scene.setAttribute('aria-pressed', 'false');
+    scene.setAttribute('aria-label', '点击翻面，查看签文对应的美食照片');
+  }
+
+  function toggleFlip() {
+    const scene = $('#flipScene');
+    if (!scene) return;
+    const flipped = scene.classList.toggle('is-flipped');
+    scene.setAttribute('aria-pressed', String(flipped));
+    scene.setAttribute('aria-label', flipped ? '点击翻回签文正面' : '点击翻面，查看签文对应的美食照片');
+    playBambooClick(0, flipped ? 1.25 : 1.05);
+  }
+
   function openResultModal(fortune, save) {
     currentFortune = fortune;
     $('#resBadge').textContent = fortune.level;
@@ -352,11 +373,26 @@
     $('#resCategory').textContent = fortune.category;
     const nameEl = $('#resName');
     nameEl.textContent = fortune.name;
-    nameEl.className = 'dj-title text-3xl sm:text-4xl font-black title-gradient py-1 mb-4' +
+    nameEl.className = 'dj-title text-3xl sm:text-4xl font-black title-gradient py-1 mt-2 px-4' +
       (fortune.name.length >= 9 ? ' is-xlong' : fortune.name.length >= 7 ? ' is-long' : '');
     $('#resPoem').innerHTML = fortune.poem.map((line) => `<p>${esc(line)}</p>`).join('');
     $('#resTip').textContent = fortune.tip;
     $('#resPlace').textContent = fortune.place;
+
+    // 背面（食面）：美食照片 + 简介
+    const photo = $('#resPhoto');
+    if (photo) {
+      photo.src = foodImgOf(fortune);
+      photo.alt = fortune.name + ' 实景照片';
+    }
+    $('#resBackName').textContent = fortune.name;
+    $('#resBackName').className = 'dj-title text-2xl sm:text-[1.7rem] font-black title-gradient leading-tight px-3' +
+      (fortune.name.length >= 9 ? ' is-xlong' : fortune.name.length >= 7 ? ' is-long' : '');
+    $('#resBackCategory').textContent = fortune.category;
+    const backLevel = $('#resBackLevel');
+    if (backLevel) backLevel.textContent = fortune.level;
+
+    resetFlip();
     const copyBtn = $('#copyResultBtn');
     if (copyBtn) copyBtn.textContent = '收下此签';
     if (save) saveToHistory(fortune);
@@ -517,6 +553,19 @@
   drawBtn.addEventListener('click', triggerDraw);
   $('#redrawBtn').addEventListener('click', triggerDraw);
   $('#copyResultBtn').addEventListener('click', copyCurrentFortune);
+
+  // 翻牌：点击 / 键盘（Enter、Space）翻面
+  const flipScene = $('#flipScene');
+  if (flipScene) {
+    flipScene.addEventListener('click', toggleFlip);
+    flipScene.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFlip();
+      }
+    });
+  }
 
   soundToggle.addEventListener('click', () => {
     soundEnabled = !soundEnabled;

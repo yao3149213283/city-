@@ -4,3 +4,4 @@
 # 生成素材用的中间产物（原始图/缓存/脚本），站点运行时不引用
 .workbuddy/
 
+searched-images/
