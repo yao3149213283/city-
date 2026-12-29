@@ -346,7 +346,8 @@
       coverRaf = requestAnimationFrame(stepCover);
     }
     function updateCover(y) {
-      if (!cover || reduceMotion) return;
+      /* 桌面首页的滚动进度由 js/hero-collage.js 按收缩进度写 --cover-p；手机竖屏走非钉住回退（.collage-hero 没挂 is-armed）时，这里照常写进度，首屏照样有分层视差 */
+      if (!cover || reduceMotion || cover.closest('.collage-hero.is-armed')) return;
       coverTarget = Math.max(0, Math.min(1, y / innerHeight));
       if (!coverInit) { coverInit = true; coverCur = coverTarget; paintCover(); return; }
       if (!coverRaf) coverRaf = requestAnimationFrame(stepCover);

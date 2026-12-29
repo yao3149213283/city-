@@ -2,7 +2,7 @@
    snow.js —— 全站落雪粒子（Canvas）
    四层：
    1) #snow-ambient  固定全屏的细雪，所有页面都有
-   2) #snow-wall     可选：页面存在该画布时叠加更大的失焦雪片（当前首页已随红墙移除）
+   2) #snow-wall     可选：首页首屏「晚霞里的金色光尘」——更大、更慢、失焦的暖金光斑（比背景更快上浮，做前景视差）
    3) #snow-cursor   鼠标跟随：光标划过的地方撒下一串小雪花，边飘边融（仅桌面鼠标，自动创建画布）
    4) #snow-pointer  雪花形鼠标指针：系统指针隐藏，改由一张实拍雪晶图跟随鼠标（仅桌面）
    细节：远处雪用离屏径向渐变贴图，鼠标尾迹与指针用照片级雪晶贴图；
@@ -19,18 +19,19 @@
   let enabled = savedPref !== 'off';
   const scenes = [];
 
-  /* 生成一张柔和的雪花贴图（白、边缘虚化） */
-  function makeSprite(size, blur) {
+  /* 生成一张柔和的粒子贴图（默认白色雪花；可传 rgb 做暖金色光尘，边缘虚化） */
+  function makeSprite(size, blur, rgb) {
+    const col = rgb || '255,255,255';
     const c = document.createElement('canvas');
     c.width = c.height = size;
     const g = c.getContext('2d');
     const r = size / 2;
     const grad = g.createRadialGradient(r, r, 0, r, r, r);
     const inner = Math.max(0, 0.42 - blur * 0.12);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(inner, 'rgba(255,255,255,.92)');
-    grad.addColorStop(0.72, 'rgba(255,255,255,.32)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    grad.addColorStop(0, 'rgba(' + col + ',1)');
+    grad.addColorStop(inner, 'rgba(' + col + ',.92)');
+    grad.addColorStop(0.72, 'rgba(' + col + ',.32)');
+    grad.addColorStop(1, 'rgba(' + col + ',0)');
     g.fillStyle = grad;
     g.beginPath();
     g.arc(r, r, r, 0, Math.PI * 2);
@@ -41,7 +42,7 @@
   /* 一个雪景：canvas + 粒子数组 + resize/绘制逻辑 */
   function createScene(canvas, opts) {
     const ctx = canvas.getContext('2d');
-    const sprite = makeSprite(64, opts.blur || 0);
+    const sprite = makeSprite(64, opts.blur || 0, opts.rgb);
     let w = 0, h = 0, dpr = 1;
     let flakes = [];
     let raf = 0;
@@ -355,12 +356,12 @@
 
     const wall = document.getElementById('snow-wall');
     if (wall) {
-      // 红墙上的大雪花：半透明、更慢、更大，像镜头前的失焦雪片
+      // 首屏晚霞里的金色光尘（wall 画布）：暖金色、半透明、更慢、更大，像镜头前的失焦金粉
       createScene(wall, {
         area: 9500, min: 9, max: 24,
-        rMin: 2.6, rMax: 6.2, scale: 3.6, blur: 3,
-        vMin: 0.28, vMax: 0.72, drift: 0.32, sway: 30,
-        aMin: 0.1, aMax: 0.34, twinkle: true
+        rMin: 2.4, rMax: 5.8, scale: 3.6, blur: 3,
+        vMin: 0.26, vMax: 0.68, drift: 0.32, sway: 30,
+        aMin: 0.12, aMax: 0.4, twinkle: true, rgb: '255, 214, 150'
       });
     }
 

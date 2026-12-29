@@ -1,12 +1,13 @@
 /* ==========================================================================
-   era-scroll.js —— 首页「长子年轮」横向滚动时间画廊
-   · 桌面端（宽 ≥ 900、高 ≥ 560、未开启减少动效、Motion 可用）：
-     section 被撑高，内部 .era-sticky 钉住一屏；Motion.scroll() 追踪竖向滚动进度，
-     .era-track 随进度横向左移；每张卡片按与当前焦点的距离缩放 / 提亮，
-     底部年份进度线与计数同步；点击年份平滑跳到对应卡片。
-   · 手机 / 减动效 / 矮屏 / 无 Motion：不加 .era--pin，退回原生横向滑动（CSS scroll-snap）。
-   · 卡片悬停：参考 React Bits TiltedCard / SpotlightCard —— 指针倾角、图内视差、
-     径向高光与内描边（CSS 变量驱动，纯 transform / opacity）。
+   era-scroll.js —— 首页「长子年轮」全屏横向滑动章节（NatGeo「Into the Amazon」式）
+   · 桌面端（宽 ≥ 960、高 ≥ 560、未开启减少动效、Motion 可用）：
+     section 被撑高，内部 .era2-stage 钉住一屏；Motion.scroll() 追踪竖向滚动进度，
+     .era2-track 随进度横向左移（每滚 0.9 屏 → 推进 1 屏）；每个 panel 逐帧写入
+     --off（相对视口的偏移，单位 = 屏宽）与 --enter（0→1 进场进度）：
+     背景图 / 巨型年份 / 文案做视差，文案 .era2-anim 依次上浮浮现；
+     左侧章节轨、右上计数、底部年代导航与进度线同步，点击年份平滑跳到对应章节。
+   · 手机 / 窄屏 / 减动效 / 矮屏 / 无 Motion：不加 .is-pinned，退回原生横向滑动
+     （CSS scroll-snap）；仍按 scrollLeft 写 --off / --enter，视差与进场照常。
    ========================================================================== */
 (function () {
   'use strict';
@@ -16,122 +17,162 @@
   const track = document.getElementById('eraTrack');
   if (!section || !viewport || !track) return;
 
-  const cards = Array.from(track.querySelectorAll('.era-card'));
-  if (!cards.length) return;
-  const frames = cards.map((c) => c.querySelector('.era-frame'));
-  const jumpBtns = Array.from(section.querySelectorAll('[data-jump]'));
+  const panels = Array.from(track.querySelectorAll('.era2-panel'));
+  const N = panels.length;
+  if (N < 2) return;
+
+  const imgs = Array.from(track.querySelectorAll('.era2-bg img'));
+  const jumps = Array.from(section.querySelectorAll('.era2-jump[data-jump]'));
+  const railLabel = document.getElementById('eraRailLabel');
+  const railFill = document.getElementById('eraRailFill');
+  const ticks = Array.from(section.querySelectorAll('#eraRailTicks i'));
+  const countNow = document.getElementById('eraCountNow');
   const bar = document.getElementById('eraBar');
-  const curLabel = section.querySelector('.era-cur');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canHover = window.matchMedia('(any-pointer: fine)').matches;
   const M = window.Motion;
-  const hasMotionScroll = !!(M && typeof M.scroll === 'function');
+  const hasScroll = !!(M && typeof M.scroll === 'function');
+
+  const SCROLL_PER_PANEL = 0.9;   // 竖向滚过 0.9 屏 → 横向推进 1 屏
+  const ENTER_FROM = 0.92;        // --off 到 0.92 屏时文案开始进场
+  const ENTER_SPAN = 0.6;         // 再推进 0.6 屏文案全部到位
+  const SPRING_PULSE = { type: 'spring', stiffness: 420, damping: 18, mass: 0.6 };
 
   let pinned = false;
-  let travel = 0;
-  let activeIdx = -1;
+  let panelW = 0;
+  let travel = 0;       // 横向总行程（px）
+  let scrollPx = 0;     // 钉住时竖向滚动总长（px）
   let cleanupScroll = null;
+  let activeIdx = -1;
   let layoutRaf = 0;
   let fallbackRaf = 0;
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  const pad2 = (n) => String(n).padStart(2, '0');
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+  const sectionTop = () => section.getBoundingClientRect().top + window.scrollY;
 
-  function setActive(i, bounce) {
-    i = Math.max(0, Math.min(cards.length - 1, i));
+  /* ---------- 当前章节：左侧章节轨 / 右上计数 / 底部年代导航 ---------- */
+  function setActive(i, pulse) {
+    i = Math.max(0, Math.min(N - 1, i));
     if (i === activeIdx) return;
+    const prev = activeIdx;
     activeIdx = i;
-    cards.forEach((c, k) => c.classList.toggle('is-active', k === i));
-    jumpBtns.forEach((b, k) => {
-      b.classList.toggle('is-active', k === i);
-      if (k === i) b.setAttribute('aria-current', 'step');
+
+    panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
+
+    const label = panels[i].getAttribute('data-rail') || '';
+    if (railLabel && label && railLabel.textContent !== label) {
+      railLabel.textContent = label;
+      if (pulse && prev >= 0 && !reduceMotion && M && typeof M.animate === 'function') {
+        M.animate(railLabel, { opacity: [0, 1], y: [8, 0] }, { duration: 0.38, ease: [0.16, 1, 0.3, 1] });
+      }
+    }
+
+    ticks.forEach((t, k) => {
+      t.classList.toggle('is-on', k === i);
+      t.classList.toggle('is-past', k < i);
+    });
+
+    if (countNow) {
+      countNow.textContent = pad2(i + 1);
+      if (pulse && prev >= 0 && !reduceMotion && M && typeof M.animate === 'function') {
+        M.animate(countNow, { scale: [1.24, 1] }, SPRING_PULSE);
+      }
+    }
+
+    const isScene = panels[i].classList.contains('era2-scene');
+    const sceneIdx = i - 1;
+    section.classList.toggle('is-scenes', isScene && sceneIdx >= 0 && sceneIdx < jumps.length);
+    jumps.forEach((b, k) => {
+      const on = isScene && k === sceneIdx;
+      b.classList.toggle('is-active', on);
+      if (on) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
     });
-    if (curLabel) curLabel.textContent = pad2(i + 1);
-    // 参考 Motion：卡片切换时让计数轻弹一下（克制的弹簧）
-    if (bounce && !reduceMotion && M && typeof M.animate === 'function' && curLabel) {
-      M.animate(curLabel, { scale: [1.22, 1] }, { type: 'spring', stiffness: 420, damping: 18, mass: 0.6 });
-    }
   }
 
-  /* ---------- 钉住模式：竖向进度 → 横向移动 ---------- */
+  /* ---------- 进度 → 横向位移 + 视差 + 进场 ---------- */
   function applyProgress(p) {
     p = clamp01(p);
-    if (!pinned || travel <= 0) return;
-    const x = p * travel;
-    track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
-    const pos = p * (cards.length - 1);
-    for (let i = 0; i < cards.length; i++) {
-      const near = Math.max(0, 1 - Math.abs(i - pos) * 1.05);
-      cards[i].style.setProperty('--near', near.toFixed(3));
+    const pos = p * (N - 1);
+
+    if (pinned) {
+      track.style.transform = 'translate3d(' + (-(pos * panelW)).toFixed(2) + 'px,0,0)';
     }
-    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+
+    if (!reduceMotion) {
+      for (let i = 0; i < N; i++) {
+        const off = i - pos;
+        panels[i].style.setProperty('--off', off.toFixed(4));
+        panels[i].style.setProperty('--enter', clamp01((ENTER_FROM - off) / ENTER_SPAN).toFixed(4));
+      }
+    }
+
+    const prog = pos / (N - 1);
+    if (railFill) railFill.style.transform = 'scaleY(' + prog.toFixed(4) + ')';
+    if (bar) bar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
+
     setActive(Math.round(pos), true);
   }
 
   function measureProgress() {
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    return travel > 0 ? (window.scrollY - top) / travel : 0;
+    return scrollPx > 0 ? clamp01((window.scrollY - sectionTop()) / scrollPx) : 0;
   }
 
-  function unbindScroll() {
-    if (cleanupScroll) {
-      try { cleanupScroll(); } catch (e) { /* ignore */ }
-      cleanupScroll = null;
-    }
+  /* ---------- 钉住一屏：竖向滚动 → 横向推进 ---------- */
+  function measure() {
+    panelW = viewport.clientWidth || window.innerWidth || 1;
+    const total = track.scrollWidth || panelW * N;
+    travel = Math.max(0, total - panelW);
+    scrollPx = Math.round(travel * SCROLL_PER_PANEL);
+    section.style.setProperty('--era2-scroll', scrollPx + 'px');
   }
 
   function enterPin() {
-    if (pinned) return;
     pinned = true;
-    section.classList.add('era--pin');
-    activeIdx = -1; // 让首次 applyProgress 正确刷新激活态
-    // 先让浏览器应用 .era--pin 布局（track 宽度由卡片尺寸决定）
-    travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    if (travel <= 0) { exitPin(); return; }
-    section.style.setProperty('--era-travel', travel + 'px');
+    section.classList.add('is-pinned');
+    // 钉住后整条轨道在 overflow:hidden 的舞台里平移，浏览器不会主动加载 lazy 图：统一改 eager
+    imgs.forEach((img) => { if (img.loading !== 'eager') img.loading = 'eager'; });
+    measure();
+    if (travel <= 0 || scrollPx <= 0) { exitPin(); return; }
 
-    if (hasMotionScroll) {
+    if (hasScroll) {
       try {
         cleanupScroll = M.scroll(
-          (progress) => applyProgress(progress),
+          (progress) => { if (pinned) applyProgress(progress); },
           { target: section, offset: ['start start', 'end end'] }
         );
       } catch (e) {
         cleanupScroll = null;
       }
     }
-    if (!cleanupScroll) {
-      // Motion 不可用或注册失败：退回原生横向滑动，不劫持竖向滚动
-      exitPin();
-      return;
-    }
+    if (!cleanupScroll) { exitPin(); return; }
+
+    activeIdx = -1; // 强制刷新一次激活态（不触发弹跳）
     applyProgress(measureProgress());
   }
 
   function exitPin() {
-    if (!pinned) {
-      section.classList.remove('era--pin');
-      return;
-    }
     pinned = false;
-    unbindScroll();
-    section.classList.remove('era--pin');
-    section.style.removeProperty('--era-travel');
+    if (cleanupScroll) {
+      try { cleanupScroll(); } catch (e) { /* ignore */ }
+      cleanupScroll = null;
+    }
+    section.classList.remove('is-pinned');
+    section.style.removeProperty('--era2-scroll');
     track.style.transform = '';
-    for (let i = 0; i < cards.length; i++) cards[i].style.removeProperty('--near');
+    panels.forEach((p) => {
+      p.style.removeProperty('--off');
+      p.style.removeProperty('--enter');
+    });
     activeIdx = -1;
-    syncFallback();
   }
 
-  /* ---------- 原生横向滑动（手机 / 减动效 / 矮屏 / 无 Motion） ---------- */
+  /* ---------- 原生横向滑动（手机 / 窄屏 / 减动效 / 无 Motion） ---------- */
   function syncFallback() {
     if (pinned) return;
     const max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    const p = max > 0 ? clamp01(viewport.scrollLeft / max) : 0;
-    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    setActive(Math.round(p * (cards.length - 1)), false);
+    applyProgress(max > 0 ? clamp01(viewport.scrollLeft / max) : 0);
   }
 
   function onFallbackScroll() {
@@ -143,29 +184,30 @@
   }
   viewport.addEventListener('scroll', onFallbackScroll, { passive: true });
 
-  /* ---------- 布局：决定钉住还是原生滑动，并量出横向行程 ---------- */
-  function layout() {
-    const canPin = !reduceMotion && hasMotionScroll && window.innerWidth >= 900 && window.innerHeight >= 560;
-    if (canPin) {
-      // 重新量一次（窗口尺寸变化后卡片宽高会变）
-      measureAndPin();
-    } else {
-      exitPin();
-      syncFallback();
-    }
+  /* ---------- 布局：决定钉住还是原生横滑 ---------- */
+  function canPinNow() {
+    return !reduceMotion && hasScroll && window.innerWidth >= 960 && window.innerHeight >= 560;
   }
 
-  function measureAndPin() {
-    if (pinned) {
-      // 已钉住时更新行程，不需要重绑
-      const next = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      if (next <= 0) { exitPin(); return; }
-      travel = next;
-      section.style.setProperty('--era-travel', travel + 'px');
-      applyProgress(measureProgress());
-      return;
+  function layout() {
+    if (canPinNow()) {
+      if (!pinned) {
+        enterPin();
+      } else {
+        // 已钉住：窗口尺寸变化后重新量行程，并按当前滚动位置刷新进度
+        measure();
+        if (travel <= 0 || scrollPx <= 0) { exitPin(); syncFallback(); return; }
+        applyProgress(measureProgress());
+      }
+    } else {
+      if (pinned) {
+        const keep = Math.max(0, activeIdx);
+        exitPin();
+        // 从钉住切回原生横滑时，尽量停在原来那一屏
+        if (keep > 0) viewport.scrollLeft = keep * (viewport.clientWidth || 1);
+      }
+      syncFallback();
     }
-    enterPin();
   }
 
   function scheduleLayout() {
@@ -176,52 +218,30 @@
     });
   }
   window.addEventListener('resize', scheduleLayout);
+  window.addEventListener('orientationchange', scheduleLayout);
+  window.addEventListener('load', scheduleLayout);
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(scheduleLayout).catch(() => {});
+  }
 
-  /* ---------- 年份跳转 ---------- */
-  function jumpTo(i) {
-    const card = cards[i];
-    if (!card) return;
+  /* ---------- 底部年代跳转 ---------- */
+  function jumpTo(panelIdx) {
+    if (panelIdx < 0 || panelIdx >= N) return;
     const behavior = reduceMotion ? 'auto' : 'smooth';
     if (pinned) {
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      const target = top + (i / (cards.length - 1)) * travel + 1;
+      const target = sectionTop() + (panelIdx / (N - 1)) * scrollPx + 1;
       window.scrollTo({ top: target, behavior });
     } else {
-      const vr = viewport.getBoundingClientRect();
-      const cr = card.getBoundingClientRect();
-      const left = viewport.scrollLeft + (cr.left - vr.left) - (viewport.clientWidth - cr.width) / 2;
-      viewport.scrollTo({ left, behavior });
+      viewport.scrollTo({ left: panels[panelIdx].offsetLeft, behavior });
     }
   }
-  jumpBtns.forEach((b, i) => {
-    b.addEventListener('click', () => jumpTo(i));
-  });
 
-  /* ---------- 悬停倾角 / 光斑（React Bits TiltedCard / SpotlightCard 思路） ---------- */
-  if (canHover && !reduceMotion) {
-    frames.forEach((frame) => {
-      if (!frame) return;
-      frame.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        const r = frame.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
-        const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
-        frame.classList.add('is-tilting');
-        frame.style.setProperty('--px', nx.toFixed(3));
-        frame.style.setProperty('--py', ny.toFixed(3));
-        frame.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
-        frame.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
-      });
-      frame.addEventListener('pointerleave', () => {
-        frame.classList.remove('is-tilting');
-        frame.style.setProperty('--px', '0');
-        frame.style.setProperty('--py', '0');
-        frame.style.setProperty('--gx', '50%');
-        frame.style.setProperty('--gy', '50%');
-      });
+  jumps.forEach((b) => {
+    b.addEventListener('click', () => {
+      const k = parseInt(b.getAttribute('data-jump'), 10);
+      if (!isNaN(k)) jumpTo(k + 1);
     });
-  }
+  });
 
   /* ---------- 启动 ---------- */
   layout();

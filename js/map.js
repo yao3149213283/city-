@@ -1,19 +1,26 @@
 /* ==========================================================================
-   map.js —— 盛京舆图：真实轮廓 + 十三区县 + 这里有什么
-   底图：js/map-data.js（window.SJ_MAP_DATA，按 DataV 公开行政区划 GeoJSON 投影简化）
+   map.js —— 盛京地形图：地貌晕渲底图 + 十三区县 + 彩色图钉 + 这里有什么
+   底图：assets/map/shenyang-hillshade.jpg（自绘晕渲，见 .workbuddy/terrain/）
+         + js/terrain-data.js（window.SJ_TERRAIN：区县边界、河流、水体）
+         + js/map-data.js（window.SJ_MAP_DATA：区县简称、分组、配色、序号）
    文案：DISTRICTS（13 个区县市的介绍、亮点、味道）与 SPOTS（11 处地标的详细页）
-   交互：点击区县 / 左侧列表 → 右侧面板；区县面板里的地标可继续点开细看；
+   交互：Leaflet 地图；点击区县 / 图钉 / 左侧列表 → 右侧面板并飞过去；
         支持 Esc、←/→ 切换、#shenhe / #gugong 深链
    ========================================================================== */
 (function () {
   'use strict';
 
   const mapData = window.SJ_MAP_DATA;
+  const terrain = window.SJ_TERRAIN;
   const canvas = document.getElementById('mapCanvas');
   const mapFrame = document.getElementById('mapFrame');
-  const svg = document.getElementById('mapSvg');
+  const mapEl = document.getElementById('terrainMap');
   const panel = document.getElementById('spotPanel');
-  if (!mapData || !canvas || !svg || !panel) return;
+  if (!mapData || !canvas || !mapEl || !panel) return;
+  if (!window.L || !terrain) {
+    mapEl.innerHTML = '<p style="padding:40px 24px;text-align:center;color:#6C6652;font-size:13px;letter-spacing:.06em">地形数据未能加载，请刷新页面重试。</p>';
+    return;
+  }
 
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
@@ -296,6 +303,57 @@
     }
   ];
 
+  /* 十一处地标的经纬度（WGS84，街区级近似） */
+  const SPOT_LL = {
+    gugong: [41.7968, 123.4556],
+    shuaifu: [41.7906, 123.4536],
+    beiling: [41.8388, 123.4229],
+    dongling: [41.7998, 123.5898],
+    liaobo: [41.6788, 123.4625],
+    indmuseum: [41.8042, 123.3312],
+    cip1905: [41.8068, 123.3448],
+    qipanshan: [41.9315, 123.6085],
+    caidian: [41.7808, 123.4332],
+    zhongjie: [41.7972, 123.4615],
+    hunhe: [41.7495, 123.4470]
+  };
+  /* 图钉：按类别给颜色与白色小图标。蓝色=山水/水，赭棕=古迹，墨绿=工业 */
+  const SPOT_STYLE = {
+    '世界文化遗产': { c: '#8A5A34', k: 'temple' },
+    '近代建筑': { c: '#8A5A34', k: 'temple' },
+    '博物馆': { c: '#8A5A34', k: 'temple' },
+    '商业街': { c: '#8A5A34', k: 'temple' },
+    '城市地标': { c: '#A07C33', k: 'tower' },
+    '工业遗产': { c: '#3E6B4A', k: 'factory' },
+    '山水': { c: '#41689B', k: 'mountain' },
+    '母亲河': { c: '#2C7BB0', k: 'waves' }
+  };
+  const PIN_ICON = {
+    temple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 5l9 5.5M5.5 10.5V19M18.5 10.5V19M3 19.5h18M9.5 19.5v-4.5h5v4.5"/></svg>',
+    tower: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 8.5 9h7L12 3ZM12 9v11M8 20h8M9 15h6"/></svg>',
+    factory: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10.5l5 3v-3l5 3v-3l8 4.5V20ZM3 20h18M7 16.5v.5M11 16.5v.5M15 16.5v.5"/></svg>',
+    mountain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19 9 8l4.2 6.5L15 12l6.5 7ZM9 8l2 3.2"/></svg>',
+    waves: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5c2.4 0 2.4 2 4.8 2s2.4-2 4.7-2 2.4 2 4.8 2 2.4-2 4.7-2M2.5 15c2.4 0 2.4 2 4.8 2s2.4-2 4.7-2 2.4 2 4.8 2 2.4-2 4.7-2"/></svg>'
+  };
+  /* 中心城区里挨得近的几处图钉，远景先藏起来（放大后出现） */
+  const MINOR_SPOTS = { shuaifu: 1, zhongjie: 1, caidian: 1, liaobo: 1, cip1905: 1 };
+  /* 河名标注：文字、经度、纬度、CSS 旋转角、大小类 */
+  const RIVER_LABELS = [
+    ['浑河', 123.5097, 41.7634, -41.9, 'rlbl--lg'],
+    ['浑河', 123.1161, 41.6341, -34.4, 'rlbl--lg'],
+    ['辽河', 123.2457, 42.1805, -50.7, 'rlbl--lg'],
+    ['辽河', 122.8631, 41.8987, -68.8, 'rlbl--lg'],
+    ['蒲河', 123.5127, 41.9800, 52.4, 'rlbl--sm'],
+    ['柳河', 122.5364, 42.3182, 45.3, 'rlbl--sm'],
+    ['绕阳河', 122.4413, 42.1218, 28.3, 'rlbl--sm'],
+    ['秀水河', 123.0459, 42.2524, -12.8, 'rlbl--sm'],
+    ['养息牧河', 122.7856, 42.2165, -60.4, 'rlbl--sm'],
+    ['招苏台河', 123.7371, 42.9461, -10.9, 'rlbl--sm'],
+    ['太子河', 123.2051, 41.2631, 75.8, 'rlbl--sm']
+  ];
+  /* 主要河流（线更粗、更蓝） */
+  const MAJOR_RIVERS = new Set(['辽河', '浑河', '太子河', '绕阳河', '蒲河', '柳河', '秀水河', '养息牧河', '招苏台河', '东辽河', '西辽河', '大辽河', '北沙河', '细河', '二道河', '亮子河']);
+
   /* ---------- 3. DOM 引用 ---------- */
   const chipsBox = $('#mapChips');
   const backdrop = $('#spotBackdrop');
@@ -327,19 +385,166 @@
   let selectedDistrictId = null;   // 地图 / 左侧列表中高亮的区县
   let hoverId = null;
 
-  /* ---------- 4. 渲染地图与列表 ---------- */
-  function renderMap() {
-    let shapes = '';
-    let labels = '';
-    ORDERED.forEach((d) => {
-      const g = GEO_BY_ADCODE[d.adcode];
-      const [x0, y0, vw, vh] = mapData.viewBox;
-      const labelCls = g.group === '中心城区' ? 'is-small' : g.group === '近郊城区' ? 'is-mid' : 'is-big';
-      shapes += `<path class="district" data-id="${d.id}" d="${g.d}" fill="${g.color}" fill-opacity=".86" stroke="#E3C06E" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" tabindex="0" role="button" aria-label="${esc(g.name)}，${esc(d.tagline)}，点击查看这里有什么"/>`;
-      labels += `<text class="district-label ${labelCls}" data-id="${d.id}" x="${g.label[0]}" y="${g.label[1]}">${esc(g.short)}</text>`;
+  /* ---------- 4. 地形图渲染（Leaflet + 浅色晕渲） ---------- */
+  const districtLayers = {};     // id -> L.polygon
+  const labelNodes = {};         // id -> 区县名 DOM
+  const spotMarkers = [];        // { mk: L.marker, s: SPOTS[i] }
+  const riverLines = [];         // { line: L.polyline, rank }
+  let map = null;
+  let userMoved = false;         // 用户拖过 / 点开过详情后，窗口缩放不再强制回到全域视野
+
+  /* 区县样式：一区一色浅晕染 + 较粗的灰褐边界，让十三块拼图一眼分得清 */
+  function districtStyle(d, state) {
+    const c = GEO_BY_ADCODE[d.adcode].color;
+    if (state === 'active') return { color: '#7A5E0E', weight: 2.6, opacity: 1, fillColor: c, fillOpacity: 0.44 };
+    if (state === 'hover') return { color: '#2E2A1B', weight: 2.3, opacity: 1, fillColor: c, fillOpacity: 0.4 };
+    return { color: '#4E4835', weight: 1.3, opacity: 0.82, fillColor: c, fillOpacity: 0.22 };
+  }
+  /* 初始视野：沈阳全域（区县边界实际范围 + 一点留白） */
+  const OVERVIEW = L.latLngBounds([[41.17, 122.38], [43.07, 123.86]]);
+
+  /* 多边形数据是 [lon,lat] 环套环（MultiPolygon），转成 Leaflet 的 [lat,lon] */
+  function toLatLngRings(polys) {
+    return polys.map((rings) => rings.map((ring) => ring.map((pt) => [pt[1], pt[0]])));
+  }
+
+  function initTerrainMap() {
+    map = L.map(mapEl, {
+      zoomControl: false, attributionControl: false,
+      minZoom: 8, maxZoom: 13, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 150,
+      maxBounds: L.latLngBounds(terrain.bounds).pad(0.02), maxBoundsViscosity: 0.92,
+      scrollWheelZoom: false
     });
-    svg.setAttribute('viewBox', mapData.viewBox.join(' '));
-    svg.innerHTML = shapes + labels;
+    [['terrainBase', 210], ['terrainWater', 320], ['terrainRiver', 330], ['terrainDist', 350], ['terrainRLabel', 420], ['terrainDLabel', 430]].forEach(([name, z]) => {
+      map.createPane(name).style.zIndex = String(z);
+    });
+
+    /* 1) 晕渲底图 */
+    const base = L.imageOverlay('assets/map/shenyang-hillshade.jpg', terrain.bounds, { pane: 'terrainBase', interactive: false, alt: '沈阳地貌晕渲底图' }).addTo(map);
+    const loading = document.getElementById('terrainLoading');
+    const hideLoading = () => { if (loading) loading.classList.add('is-done'); };
+    base.on('load', hideLoading);
+    base.on('error', () => { if (loading) { const s = loading.querySelector('span'); if (s) s.textContent = '底图加载失败，请刷新重试'; } });
+    setTimeout(hideLoading, 8000);
+
+    /* 2) 水体面（水库、湖泊） */
+    terrain.waters.forEach((ring) => {
+      L.polygon(ring.map((pt) => [pt[1], pt[0]]), {
+        pane: 'terrainWater', interactive: false, color: '#5E93BF', weight: 0.6, opacity: 0.5, fillColor: '#8FBBDE', fillOpacity: 0.82
+      }).addTo(map);
+    });
+
+    /* 3) 河流线 */
+    terrain.rivers.forEach((r) => {
+      const rank = r.n ? (MAJOR_RIVERS.has(r.n) ? 2 : 1) : 0;
+      const line = L.polyline(r.p.map((pt) => [pt[1], pt[0]]), {
+        pane: 'terrainRiver', interactive: false, lineCap: 'round', lineJoin: 'round',
+        color: rank === 2 ? '#3A7FB6' : rank === 1 ? '#6A99C1' : '#7FA6C4', opacity: rank === 2 ? 0.94 : rank === 1 ? 0.58 : 0.4, weight: 1
+      }).addTo(map);
+      riverLines.push({ line, rank });
+    });
+
+    /* 4) 区县面（细灰褐边界 + 悬停/选中金色晕染） */
+    const geoByAdcode = {};
+    terrain.districts.forEach((g) => { geoByAdcode[g.adcode] = g; });
+    ORDERED.forEach((d) => {
+      const geo = geoByAdcode[d.adcode];
+      if (!geo || !geo.polys || !geo.polys.length) return;
+      const layer = L.polygon(toLatLngRings(geo.polys), Object.assign({ pane: 'terrainDist', lineJoin: 'round' }, districtStyle(d, 'base'))).addTo(map);
+      layer.on('click', () => openDistrict(d.id));
+      layer.on('mouseover', (e) => { if (!panelOpen) showTip(e.originalEvent, d.id); });
+      layer.on('mousemove', (e) => { if (!panelOpen) showTip(e.originalEvent, d.id); });
+      layer.on('mouseout', hideTip);
+      districtLayers[d.id] = layer;
+    });
+
+    /* 5) 区县名 */
+    const idByAdcode = {};
+    ORDERED.forEach((d) => { idByAdcode[d.adcode] = d.id; });
+    terrain.districts.forEach((geo) => {
+      const id = idByAdcode[geo.adcode];
+      if (!id) return;
+      const g = GEO_BY_ADCODE[geo.adcode];
+      const sz = g.group === '中心城区' ? 'sm' : g.group === '近郊城区' ? 'md' : 'lg';
+      const mk = L.marker([geo.center[1], geo.center[0]], {
+        pane: 'terrainDLabel', keyboard: false,
+        icon: L.divIcon({
+          className: `dlabel-wrap dlabel-wrap--${sz}`,
+          html: `<span class="dlabel dlabel--${sz}">${esc(g.short)}</span>`,
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        })
+      }).addTo(map);
+      mk.on('click', () => openDistrict(id));
+      mk.on('mouseover', (e) => { if (!panelOpen) showTip(e.originalEvent, id); });
+      mk.on('mousemove', (e) => { if (!panelOpen) showTip(e.originalEvent, id); });
+      mk.on('mouseout', hideTip);
+      const el = mk.getElement();
+      labelNodes[id] = el ? el.querySelector('.dlabel') : null;
+    });
+
+    /* 6) 河名 */
+    RIVER_LABELS.forEach(([text, lon, lat, rot, cls]) => {
+      L.marker([lat, lon], {
+        pane: 'terrainRLabel', interactive: false, keyboard: false,
+        icon: L.divIcon({
+          className: 'rlbl-wrap' + (cls === 'rlbl--sm' ? ' rlbl-wrap--minor' : ''),
+          html: `<span class="rlbl ${cls}" style="--rot:${rot}deg">${esc(text)}</span>`,
+          iconSize: [0, 0], iconAnchor: [0, 0]
+        })
+      }).addTo(map);
+    });
+
+    /* 7) 地标图钉 */
+    SPOTS.forEach((s, i) => {
+      const ll = SPOT_LL[s.id];
+      if (!ll) return;
+      const st = SPOT_STYLE[s.cat] || SPOT_STYLE['城市地标'];
+      const mk = L.marker(ll, {
+        keyboard: false, riseOnHover: true, zIndexOffset: 100,
+        icon: L.divIcon({
+          className: 'tmarker-wrap' + (MINOR_SPOTS[s.id] ? ' tmarker-wrap--minor' : ''),
+          html: `<button type="button" class="tmarker" style="--mc:${st.c}" aria-label="${esc(s.name)}（${esc(s.district)} · ${esc(s.cat)}），点击查看详情"><span class="tmarker__pin">${PIN_ICON[st.k] || PIN_ICON.temple}</span></button>`,
+          iconSize: [34, 42], iconAnchor: [17, 40]
+        })
+      }).addTo(map);
+      mk.on('click', () => openSpot(i));
+      mk.bindTooltip(`<b>${esc(s.name)}</b><small>${esc(s.district)} · ${esc(s.cat)}</small>`, { direction: 'top', offset: [0, -40], opacity: 1, className: 'terrain-tip' });
+      spotMarkers.push({ mk, s });
+    });
+
+    /* 8) 随缩放变粗的河与显隐层级 */
+    const sizeRivers = () => {
+      const k = Math.max(0.5, Math.min(2.7, 0.55 + Math.max(0, map.getZoom() - 9) * 0.62));
+      riverLines.forEach(({ line, rank }) => {
+        line.setStyle({ weight: Math.round((rank === 2 ? 2.0 : rank === 1 ? 1.05 : 0.65) * k * 10) / 10 });
+      });
+    };
+    const syncZoom = () => {
+      const z = map.getZoom();
+      mapEl.classList.toggle('z-far', z < 10.4);
+      mapEl.classList.toggle('z-mid', z >= 10.4 && z < 11.2);
+      mapEl.classList.toggle('z-near', z >= 11.2);
+    };
+    map.on('zoomend', () => { sizeRivers(); syncZoom(); });
+    sizeRivers();
+
+    /* 9) 滚轮：点一下地图才启用，移出后关闭，免得抢页面滚动 */
+    map.on('click', () => map.scrollWheelZoom.enable());
+    map.on('mouseout', () => map.scrollWheelZoom.disable());
+
+    map.fitBounds(OVERVIEW, { padding: [4, 4], animate: false });
+    syncZoom();
+    /* 容器尺寸变化（首次字体加载、窗口缩放、手机旋转）时：没被用户动过就重新铺满全域 */
+    const refit = () => {
+      try { map.invalidateSize(); } catch (e) { /* ignore */ }
+      if (!userMoved && !panelOpen) {
+        try { map.fitBounds(OVERVIEW, { padding: [4, 4], animate: false }); } catch (e) { /* ignore */ }
+      }
+    };
+    map.on('dragstart', () => { userMoved = true; });
+    setTimeout(refit, 120);
+    setTimeout(refit, 700);
+    if (window.ResizeObserver) new ResizeObserver(refit).observe(mapEl);
   }
 
   function renderChips() {
@@ -357,23 +562,38 @@
       el.classList.toggle('is-active', on);
       el.setAttribute('aria-pressed', String(on));
     });
-    $$('.district', svg).forEach((el) => {
-      const on = el.dataset.id === selectedDistrictId;
-      el.classList.toggle('is-active', on);
-      el.setAttribute('aria-pressed', String(on));
+    ORDERED.forEach((d) => {
+      const layer = districtLayers[d.id];
+      const on = d.id === selectedDistrictId;
+      if (layer) {
+        layer.setStyle(districtStyle(d, on ? 'active' : (d.id === hoverId ? 'hover' : 'base')));
+        if (on) layer.bringToFront();
+      }
+      const lab = labelNodes[d.id];
+      if (lab) lab.classList.toggle('is-active', on);
     });
-    $$('.district-label', svg).forEach((el) => el.classList.toggle('is-active', el.dataset.id === selectedDistrictId));
+    const curSpotId = currentMode === 'spot' && currentSpotIndex >= 0 && SPOTS[currentSpotIndex] ? SPOTS[currentSpotIndex].id : null;
+    spotMarkers.forEach(({ mk, s }) => {
+      const el = mk.getElement();
+      const t = el ? el.querySelector('.tmarker') : null;
+      if (t) t.classList.toggle('is-active', s.id === curSpotId);
+      mk.setZIndexOffset(s.id === curSpotId ? 600 : 100);
+    });
   }
 
   function setHover(id) {
     if (hoverId === id) return;
+    const prev = hoverId;
     hoverId = id;
-    $$('.district', svg).forEach((el) => el.classList.toggle('is-hover', el.dataset.id === id));
+    if (prev && prev !== selectedDistrictId && districtLayers[prev]) districtLayers[prev].setStyle(districtStyle(DISTRICT_BY_ID[prev], 'base'));
+    if (prev && labelNodes[prev]) labelNodes[prev].classList.remove('is-hover');
+    if (id && id !== selectedDistrictId && districtLayers[id]) districtLayers[id].setStyle(districtStyle(DISTRICT_BY_ID[id], 'hover'));
+    if (id && labelNodes[id]) labelNodes[id].classList.add('is-hover');
   }
 
   function showTip(e, id) {
     const d = DISTRICT_BY_ID[id];
-    if (!d || !tip) return;
+    if (!d || !tip || !e) return;
     const g = GEO_BY_ADCODE[d.adcode];
     tip.innerHTML = `<b>${esc(d.name)}</b><small>${esc(d.tagline)}</small>`;
     const rect = mapFrame.getBoundingClientRect();
@@ -495,12 +715,17 @@
     const wasOpen = panelOpen;
     selectedDistrictId = id;
     currentDistrictId = id;
+    userMoved = true;
     openPanel();
     fillDistrict(d);
     updateActiveUI();
     hideTip();
     animateBody();
     setHash(id);
+    /* 地图飞到被点开的区县（跟 NatGeo 故事列表一样，点了就飞过去） */
+    if (map && districtLayers[id]) {
+      try { map.flyToBounds(districtLayers[id].getBounds(), { padding: [34, 34], maxZoom: 11.25, duration: 0.9 }); } catch (e) { /* ignore */ }
+    }
     if (!wasOpen) setTimeout(() => { try { closeBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 60);
     else { try { spName.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     if (opts.fromHash) scrollMapIntoView();
@@ -513,12 +738,18 @@
     const wasOpen = panelOpen;
     selectedDistrictId = s.districtId || null;
     currentDistrictId = s.districtId || null;
+    userMoved = true;
     openPanel();
     fillSpot(i);
     updateActiveUI();
     hideTip();
     animateBody();
     setHash(s.id);
+    /* 地图飞到图钉处 */
+    const ll = SPOT_LL[s.id];
+    if (map && ll) {
+      try { map.flyTo(ll, Math.max(map.getZoom(), 11.5), { duration: 0.9 }); } catch (e) { /* ignore */ }
+    }
     if (!wasOpen) setTimeout(() => { try { closeBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 60);
     else { try { spName.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     if (opts.fromHash) scrollMapIntoView();
@@ -562,30 +793,7 @@
     }
   }
 
-  /* ---------- 6. 事件绑定 ---------- */
-  function onPointerMove(e) {
-    if (e.pointerType === 'touch') return;
-    const el = e.target && e.target.closest ? e.target.closest('[data-id]') : null;
-    if (!el || !svg.contains(el) || !DISTRICT_BY_ID[el.dataset.id]) { hideTip(); return; }
-    const id = el.dataset.id;
-    setHover(id);
-    if (panelOpen) { if (tip) tip.classList.remove('show'); return; }
-    showTip(e, id);
-  }
-  svg.addEventListener('pointermove', onPointerMove);
-  svg.addEventListener('pointerleave', hideTip);
-  svg.addEventListener('click', (e) => {
-    const el = e.target && e.target.closest ? e.target.closest('[data-id]') : null;
-    if (el && svg.contains(el) && DISTRICT_BY_ID[el.dataset.id]) openDistrict(el.dataset.id);
-  });
-  svg.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const el = e.target && e.target.closest ? e.target.closest('.district') : null;
-    if (!el) return;
-    e.preventDefault();
-    openDistrict(el.dataset.id);
-  });
-
+  /* ---------- 6. 事件绑定（地图交互在 initTerrainMap 里挂到 Leaflet 图层上） ---------- */
   chipsBox.addEventListener('click', (e) => {
     const btn = e.target.closest('.map-chip');
     if (btn && DISTRICT_BY_ID[btn.dataset.id]) openDistrict(btn.dataset.id);
@@ -642,7 +850,7 @@
   window.addEventListener('hashchange', openFromHash);
 
   /* ---------- 8. 启动 ---------- */
-  renderMap();
+  initTerrainMap();
   renderChips();
   updateActiveUI();
   openFromHash();

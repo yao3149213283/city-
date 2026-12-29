@@ -7,9 +7,9 @@
   <meta name="description" content="盛京 · 沈阳 —— 一朝发祥地，两代帝王都。沈阳故宫雪景视频首屏、3D 卡片轮播、共和国长子工业记忆与盛京地图。">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=1229d">
-  <link rel="stylesheet" href="css/home.css?v=1229d">
-  <link rel="stylesheet" href="css/intro.css?v=1229d">
+  <link rel="stylesheet" href="css/base.css?v=1229l">
+  <link rel="stylesheet" href="css/home.css?v=1230w">
+  <link rel="stylesheet" href="css/intro.css?v=1229l">
   <script>document.documentElement.classList.add('js');</script>
   <!-- 开场动画「盛京 · 启幕」：
        系统开启「减少动态效果」时自动降级为静态定格版，地址加 ?motion=1 可强制播完整动效。
@@ -57,11 +57,45 @@
 
   <main id="main">
 
-    <!-- ============ 首页首屏：整屏视频封面（雪落沈阳故宫，铺满到边） ============ -->
-    <section class="hero hero-home hero-cover" id="top" aria-label="盛京 · 沈阳">
-      <!-- 背景视频：素材已放入 assets/video/hero-snow.mp4，封面在 assets/img/hero-poster.jpg -->
-      <div class="hero-media hero-media--video" id="heroMedia" data-file="hero-snow.mp4">
-        <!-- 无视频时的兜底画面：冬夜、金色圆月、宫阙 · 厂房 · 电视塔剪影（纯 SVG，可离线） -->
+    <!-- ============ 首页首屏：Collage Shrink Hero（整屏画面收缩成圆角卡片） ============
+         滚动转场参考 sereinwealth.com：首屏钉住约 2.6 屏，整屏天际线画面像取景框一样缓动收缩成
+         55vw×40vh 圆角卡片，文案层屏幕固定并快速淡出；暖褐底幕上的大号宋体引言与四张卫星照片
+         按景深错峰浮现，随后卡片与照片 1:1 随滚动上移退场，露出「长子宣言」。
+         编排在 js/hero-collage.js；指针视差与 Motion 呼吸 / 浮动在 js/hero-sky.js；
+         减少动态效果时退回普通一屏首屏 + 正文自然上滚。 -->
+    <div class="collage-hero" id="collageHero" data-shrink="0.72" data-delay="0" data-arrive="0.72" data-hold="0.04" data-head="0.1" data-release="0.85" data-zoom="1.22" data-satpar="120" data-ease="out" style="height:261vh;">
+      <div class="collage-hero__sticky">
+        <div class="collage-hero__stage">
+          <div class="collage-hero__plane">
+            <div class="collage-hero__backdrop" aria-hidden="true">
+              <span class="collage-hero__backdrop-photo"></span>
+            </div>
+            <div class="collage-hero__satellites" aria-hidden="true">
+              <figure class="collage-hero__sat" data-depth="1.4"><img src="assets/img/collage/palace-eave.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.8"><img src="assets/img/collage/caidian-night.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.9"><img src="assets/img/collage/church-snow.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="1.1"><img src="assets/img/collage/phoenix-tower.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.95"><img src="assets/img/collage/hunhe-sunset.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.72"><img src="assets/img/collage/shenyang-clock.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.82"><img src="assets/img/collage/civic-plaza.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="collage-hero__sat" data-depth="0.68"><img src="assets/img/collage/hunhe-bench.jpg?v=1229l" alt="" loading="lazy" decoding="async"></figure>
+            </div>
+          </div>
+          <div class="collage-hero__backdrop-content">
+            <p class="collage-hero__eyebrow">SHENYANG · 一宫两陵 · 百年工业</p>
+            <h2 class="collage-hero__headline">有四百年城事，<br>静静替你<em>守着</em>时光。</h2>
+          </div>
+          <!-- 退场阶段在照片之间浮现的收束文案，补上中下部的留白 -->
+          <div class="collage-hero__exit-note">
+            <span class="collage-hero__exit-rule" aria-hidden="true"></span>
+            <p class="collage-hero__exit-kicker">盛京 · 时光层叠</p>
+            <h3 class="collage-hero__exit-title">宫阙与高炉，同在一片晚霞里</h3>
+            <p class="collage-hero__exit-desc">四百年城事未曾远去，它正沿着浑河，缓缓流向明天。</p>
+          </div>
+          <div class="collage-hero__endproxy" aria-hidden="true"></div>
+          <section class="hero hero-home hero-cover hero-sky" id="top" aria-label="盛京 · 沈阳">
+            <div class="hero-media" id="heroMedia">
+        <!-- 图片加载失败时的兜底画面：冬夜、金色圆月、宫阙 · 厂房 · 电视塔剪影（纯 SVG，可离线） -->
         <div class="hero-fallback" aria-hidden="true">
           <span class="fallback-moon"></span>
           <svg class="fallback-skyline" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" focusable="false">
@@ -124,26 +158,49 @@
           </svg>
         </div>
 
-        <!-- 视频封面（可选）：没有封面也能靠兜底画面 + 视频首帧 -->
-        <img class="hero-poster" src="assets/img/hero-poster.jpg?v=1229d" alt="" aria-hidden="true">
+        <!-- ① 晚霞天空底幕：整幅 AI 晚霞云层（无楼体、色调对齐原天空）。静止时与③剪影合成就是完整画面；
+             滚动时只由③剪影下沉，底幕保持静止，不再有任何整屏淡入淡出 / 图层切换，避免滚动时闪黑 -->
+        <img class="hero-sky-back" id="heroSkyBack" src="assets/img/hero-sky-ai.webp?v=1230v"
+             srcset="assets/img/hero-sky-ai-1280.webp?v=1230v 1280w, assets/img/hero-sky-ai.webp?v=1230v 1920w"
+             sizes="100vw" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
 
-        <!-- 首页背景视频：优先加载体积更小的 AV1 WebM，Safari 等不支持时自动回退 H.264 MP4
-             省流策略：preload="none" 且不写 autoplay，先让海报图把首屏画出来，ui.js 在页面加载完后再延迟起播；
-             saveData / 2G 慢网下不自动加载，点击右下角播放钮才下载；都失败时回退上面的兜底画面 -->
-        <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg?v=1229d" aria-hidden="true" tabindex="-1">
-          <source data-src="assets/video/hero-snow.webm?v=1229d" type='video/webm; codecs="av01.0.04M.08"'>
-          <source data-src="assets/video/hero-snow.mp4?v=1229d" type="video/mp4">
-        </video>
+        <!-- 压暗层放在「底片之上、标题之下」：只压天空 / 楼群底片，不再把金色的「盛京」一起压暗 -->
+        <div class="hero-topshade" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <!-- ② 「盛京」夹层：夹在晚霞底幕（①）与城市前景剪影（③）之间，
+             楼群 / 电视塔 / 故宫屋脊会从字面上方压过去，字像嵌进天际线里（而不是浮在照片上）。
+             位置由 js/hero-sky.js 按 .hero-title-spacer 占位块对齐（--tl-y / --tl-h）。 -->
+        <div class="hero-title-layer">
+          <div class="hero-title-wrap">
+            <span class="hero-title-glow" aria-hidden="true"></span>
+            <h1 class="hero-title hero-title--brush" data-split>盛京</h1>
+          </div>
+        </div>
+
+        <!-- ③ 城市前景剪影：绿幕蒙版抠出的实心楼群（天空透明、楼体逐像素原样），与①同一套 transform；滚动时只有它向下滑出 -->
+        <img class="hero-sky-fg" id="heroSkyFg" src="assets/img/hero-skyline-fg.webp?v=1230v"
+             srcset="assets/img/hero-skyline-fg-1280.webp?v=1230v 1280w, assets/img/hero-skyline-fg.webp?v=1230v 1920w"
+             sizes="100vw" alt="" aria-hidden="true" decoding="async">
+
+        <!-- 晚霞光晕 / 云雾：在图片之上、文字之下，随指针与滚动反向漂移 -->
+        <span class="hero-haze" aria-hidden="true"></span>
+        <span class="hero-sun" aria-hidden="true"></span>
       </div>
 
-      <div class="hero-topshade" aria-hidden="true"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <!-- 近景失焦大雪片：js/snow.js 的 wall 画布，随滚动比背景更快上浮，形成前景视差 -->
+      <!-- 屏幕固定层：整屏大小不随取景框收缩回流，只被裁切并快速淡出 -->
+      <div class="collage-hero__viewportlock">
+      <!-- 晚霞里的金色光尘：js/snow.js 的 wall 画布（暖金色），随滚动比背景更快上浮，形成前景视差 -->
       <canvas id="snow-wall" aria-hidden="true"></canvas>
+      <!-- 底部 / 四角轻晕影：只压边角，给滚动提示与正文衔接留过渡，不碰画面主体与标题 -->
+      <div class="hero-footshade" aria-hidden="true"></div>
 
       <div class="hero-content">
+        <!-- 文案柔光暗底：垫在副标题 / 说明 / 按钮身后，避免高亮楼群抢字（随文案一起淡出） -->
+        <div class="hero-copy-shade" aria-hidden="true"></div>
         <p class="hero-tag">一朝发祥地 · 两代帝王都</p>
-        <h1 class="hero-title" data-split>盛京</h1>
+        <!-- 「盛京」已移入 .hero-title-layer（夹在底片与楼群剪影之间），这里留同高占位块撑住排版 -->
+        <div class="hero-title-spacer" aria-hidden="true"></div>
         <p class="hero-sub">一宫两陵，百年工业，半城烟火</p>
         <p class="hero-lead">浑河之北，故宫之南，一座把宫殿与高炉装进同一条街的城市</p>
         <div class="hero-actions">
@@ -152,27 +209,30 @@
         </div>
       </div>
 
-      <!-- 右下角：状态 + 播放/暂停（没有视频时由 ui.js 自动隐藏） -->
-      <div class="hero-ctrl">
-        <span class="vlabel"><i aria-hidden="true"></i>此刻 · 雪落沈阳故宫</span>
-        <button class="vbtn" id="videoToggle" type="button" aria-label="暂停背景视频" aria-pressed="false">
-          <svg class="vi vi-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="5.5" width="3.4" height="13" rx="1"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1"/></svg>
-          <svg class="vi vi-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.3-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7Z"/></svg>
-        </button>
+      <!-- 右下角：静态小字（首屏已改为黄昏天际线照片，不再有视频按钮） -->
+      <div class="hero-ctrl hero-ctrl--still">
+        <span class="vlabel"><i aria-hidden="true"></i>此刻 · 晚霞落盛京</span>
       </div>
 
-      <!-- 首屏唯一引导：向下滑动，正文自下而上盖住视频 -->
+      <!-- 首屏唯一引导：向下滑动，展开整屏收缩转场 -->
       <a class="scroll-hint" href="#manifesto"><span>向下滑动</span><i aria-hidden="true"></i></a>
-    </section>
+      </div>
+
+      <!-- 卡片落定后才浮现的小按钮（参考 sereinwealth.com 的 Meet Our Team） -->
+      <a class="btn collage-hero__btn" href="#manifesto">走进盛京 <span class="arr" aria-hidden="true">→</span></a>
+          </section>
+        </div>
+      </div>
+    </div>
 
     <!-- ============ 共和国长子：威严与分量 ============ -->
     <section class="manifest" id="manifesto">
       <div class="container">
         <div class="manifest-grid">
-          <div class="manifest-copy" data-reveal="left">
+          <div class="manifest-copy mc-copy">
             <p class="eyebrow">共和国长子 · THE ELDEST SON</p>
-            <h2 class="sec-title"><span>国之重器，</span><span class="gold">长子担当。</span></h2>
-            <p class="manifest-lead">
+            <h2 class="sec-title mc-title"><span>国之重器，</span><span class="gold">长子担当。</span></h2>
+            <p class="manifest-lead mc-lead">
               新中国成立之初，沈阳被称作<strong>“共和国的装备部”</strong>。<strong>“一五”时期 156 项国家重点工程，有 6 项落在这里</strong>；第一台普通车床、第一架喷气式歼击机，都从这片厂区驶向全国。铁西的烟囱曾与故宫的飞檐同框——这是这座城市独有的天际线，也是“共和国长子”四个字的分量。
             </p>
             <div class="manifest-points">
@@ -187,8 +247,8 @@
             </div>
           </div>
 
-          <figure class="manifest-figure" data-reveal="right" style="--d:.1s">
-            <span class="mf-year" aria-hidden="true">1956</span>
+          <figure class="manifest-figure mc-figure">
+            <span class="mf-year" aria-hidden="true" data-year="1956">1956</span>
             <!-- 齿轮装饰：用 dasharray 在圆环上“切”出齿牙 -->
             <svg class="mf-gear" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
               <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="11" stroke-dasharray="9 8.8"/>
@@ -252,231 +312,329 @@
       </div>
     </div>
 
-    <!-- ============ 盛京四门：3D coverflow 轮播 ============ -->
-    <section class="section cf-sec" id="gate">
-      <div class="container">
-        <div class="sec-head center" data-reveal>
-          <p class="eyebrow">盛京四门 · COVERFLOW</p>
+    <!-- ============ 盛京四门：一张「沈阳」底片 → 切成五份 → 翻面出五景 → 扇形堆叠 ============
+         参考 redomedia.co「Where are you in your journey?」的翻面 + 扇形卡片效果。
+         一开始五张卡严丝合缝拼成一张黑底「沈阳」字体封面；向下滚动时切开成五张、逐张翻面露出实拍照片，
+         最后收拢成扇形堆叠。桌面端由 js/gate-deck.js 钉住一屏并映射滚动进度；
+         手机 / 窄屏 / 减动效 / 无 Motion 时直接显示五张实拍照片，退回原生横向滑动。 -->
+    <section class="gate-deck" id="gate" aria-label="盛京五景 · 五张底片">
+      <div class="gate-sticky">
+        <div class="container gate-head" data-reveal>
+          <p class="eyebrow">盛京四门 · FIVE FRAMES</p>
           <h2 class="sec-title">五张底片，<em>一座城</em></h2>
-          <p class="sec-desc">从宫墙到高炉，从灯笼到雪松。按住卡片左右拖拽，或点击两侧卡片切换；点击正中卡片，进入对应的篇章。</p>
+          <p class="sec-desc">一张黑底「沈阳」，切成五份，转动卡片翻出五张城市照片；悬停或点击任意一张，进入对应的篇章。</p>
         </div>
 
-        <div class="coverflow" data-reveal="zoom">
-          <div class="stage" id="coverflowStage" tabindex="0" role="region" aria-roledescription="轮播" aria-label="盛京五景卡片轮播：可左右拖拽、点击两侧卡片或按方向键切换">
-            <a class="card" href="palace.html" aria-label="盛京故宫：点击进入盛京宫阙">
-              <div class="media card-media" data-file="palace.jpg">
-                <img class="card-img" src="assets/img/palace.jpg" alt="雪后的沈阳故宫，红墙金瓦" draggable="false" onerror="this.parentNode.classList.add('is-missing')">
-              </div>
-              <div class="card-shade"></div>
-              <span class="card-tag">景点 · 世界文化遗产</span>
-              <div class="card-body">
-                <span class="card-no">01 / PALACE</span>
-                <h3 class="card-title">盛京故宫</h3>
-                <p class="card-sub">大政殿的八角重檐，雪落无声</p>
-                <span class="card-go">点击进入</span>
-              </div>
-            </a>
-
-            <a class="card" href="gallery.html#shuaifu" aria-label="张氏帅府：点击进入宫阙合集">
-              <div class="media card-media" data-file="shuaifu.jpg">
-                <img class="card-img" src="assets/img/shuaifu.jpg" alt="张氏帅府大青楼，青砖与罗马柱" draggable="false" onerror="this.parentNode.classList.add('is-missing')">
-              </div>
-              <div class="card-shade"></div>
-              <span class="card-tag">近代 · 民国建筑</span>
-              <div class="card-body">
-                <span class="card-no">02 / MANSION</span>
-                <h3 class="card-title">张氏帅府</h3>
-                <p class="card-sub">青砖一半，罗马柱一半</p>
-                <span class="card-go">点击进入</span>
-              </div>
-            </a>
-
-            <a class="card" href="industry.html#museum" aria-label="中国工业博物馆：点击进入工业记忆">
-              <div class="media card-media" data-file="indmuseum.jpg">
-                <img class="card-img" src="assets/img/indmuseum.jpg" alt="中国工业博物馆铸造馆内景，天车与齿轮" draggable="false" onerror="this.parentNode.classList.add('is-missing')">
-              </div>
-              <div class="card-shade"></div>
-              <span class="card-tag">工业 · 共和国长子</span>
-              <div class="card-body">
-                <span class="card-no">03 / INDUSTRY</span>
-                <h3 class="card-title">中国工业博物馆</h3>
-                <p class="card-sub">天车横跨，铁水曾烫</p>
-                <span class="card-go">点击进入</span>
+        <div class="deck-viewport" id="deckViewport">
+          <div class="deck" id="deck">
+            <a class="deck-card" href="gallery.html#shuaifu" data-i="0" aria-label="张氏帅府：点击进入宫阙合集" style="--slice:0;">
+              <div class="deck-hover">
+                <div class="deck-inner">
+                  <div class="deck-face deck-cover">
+                  <div class="cover-art" aria-hidden="true">
+                    <span class="cover-eyebrow">SHENGJING · SHENYANG</span>
+                    <span class="cover-est">EST. 1625</span>
+                    <span class="cover-en">SHENYANG</span>
+                    <span class="cover-word">沈阳</span>
+                    <span class="cover-tagline">一朝发祥地 · 两代帝王都</span>
+                    <span class="cover-seal">盛</span>
+                    <span class="cover-frame"></span>
+                  </div>
+                  </div>
+                  <div class="deck-face deck-front">
+                    <div class="media deck-photo" data-file="shuaifu.jpg">
+                      <img src="assets/img/shuaifu.jpg?v=1229l" alt="张氏帅府大青楼，青砖与罗马柱" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                    </div>
+                    <span class="deck-front-veil" aria-hidden="true"></span>
+                    <div class="deck-front-copy">
+                      <span class="deck-no">01 / MANSION</span>
+                      <h3>张氏帅府</h3>
+                      <p>青砖一半，罗马柱一半</p>
+                      <span class="deck-go">点击进入 <i aria-hidden="true">→</i></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </a>
 
-            <a class="card" href="street.html#zhongjie" aria-label="中街夜：点击进入街巷烟火">
-              <div class="media card-media" data-file="zhongjie.jpg">
-                <img class="card-img" src="assets/img/zhongjie.jpg" alt="夜色里的沈阳中街，灯笼与老字号招牌" draggable="false" onerror="this.parentNode.classList.add('is-missing')">
-              </div>
-              <div class="card-shade"></div>
-              <span class="card-tag">美食 · 四百年市井</span>
-              <div class="card-body">
-                <span class="card-no">04 / STREET</span>
-                <h3 class="card-title">中街夜</h3>
-                <p class="card-sub">灯笼没灭过，青石板没干过</p>
-                <span class="card-go">点击进入</span>
+            <a class="deck-card" href="industry.html#museum" data-i="1" aria-label="中国工业博物馆：点击进入工业记忆" style="--slice:1;">
+              <div class="deck-hover">
+                <div class="deck-inner">
+                  <div class="deck-face deck-cover">
+                  <div class="cover-art" aria-hidden="true">
+                    <span class="cover-eyebrow">SHENGJING · SHENYANG</span>
+                    <span class="cover-est">EST. 1625</span>
+                    <span class="cover-en">SHENYANG</span>
+                    <span class="cover-word">沈阳</span>
+                    <span class="cover-tagline">一朝发祥地 · 两代帝王都</span>
+                    <span class="cover-seal">盛</span>
+                    <span class="cover-frame"></span>
+                  </div>
+                  </div>
+                  <div class="deck-face deck-front">
+                    <div class="media deck-photo" data-file="indmuseum.jpg">
+                      <img src="assets/img/indmuseum.jpg?v=1229l" alt="中国工业博物馆铸造馆内景，天车与齿轮" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                    </div>
+                    <span class="deck-front-veil" aria-hidden="true"></span>
+                    <div class="deck-front-copy">
+                      <span class="deck-no">02 / INDUSTRY</span>
+                      <h3>中国工业博物馆</h3>
+                      <p>天车横跨，铁水曾烫</p>
+                      <span class="deck-go">点击进入 <i aria-hidden="true">→</i></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </a>
 
-            <a class="card" href="snow.html#beiling" aria-label="北陵雪：点击进入冰雪沈阳">
-              <div class="media card-media" data-file="beiling.jpg">
-                <img class="card-img" src="assets/img/beiling.jpg" alt="雪后的北陵昭陵，石象生与古松" draggable="false" onerror="this.parentNode.classList.add('is-missing')">
+            <a class="deck-card" href="palace.html" data-i="2" aria-label="盛京故宫：点击进入盛京宫阙" style="--slice:2;">
+              <div class="deck-hover">
+                <div class="deck-inner">
+                  <div class="deck-face deck-cover">
+                  <div class="cover-art" aria-hidden="true">
+                    <span class="cover-eyebrow">SHENGJING · SHENYANG</span>
+                    <span class="cover-est">EST. 1625</span>
+                    <span class="cover-en">SHENYANG</span>
+                    <span class="cover-word">沈阳</span>
+                    <span class="cover-tagline">一朝发祥地 · 两代帝王都</span>
+                    <span class="cover-seal">盛</span>
+                    <span class="cover-frame"></span>
+                  </div>
+                  </div>
+                  <div class="deck-face deck-front">
+                    <div class="media deck-photo" data-file="palace.jpg">
+                      <img src="assets/img/palace.jpg?v=1229l" alt="雪后的沈阳故宫，红墙金瓦" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                    </div>
+                    <span class="deck-front-veil" aria-hidden="true"></span>
+                    <div class="deck-front-copy">
+                      <span class="deck-no">03 / PALACE</span>
+                      <h3>盛京故宫</h3>
+                      <p>大政殿的八角重檐，雪落无声</p>
+                      <span class="deck-go">点击进入 <i aria-hidden="true">→</i></span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="card-shade"></div>
-              <span class="card-tag">雪景 · 世界文化遗产</span>
-              <div class="card-body">
-                <span class="card-no">05 / SNOW</span>
-                <h3 class="card-title">北陵雪</h3>
-                <p class="card-sub">石象生披雪，古松压城</p>
-                <span class="card-go">点击进入</span>
+            </a>
+
+            <a class="deck-card" href="street.html#zhongjie" data-i="3" aria-label="中街夜：点击进入街巷烟火" style="--slice:3;">
+              <div class="deck-hover">
+                <div class="deck-inner">
+                  <div class="deck-face deck-cover">
+                  <div class="cover-art" aria-hidden="true">
+                    <span class="cover-eyebrow">SHENGJING · SHENYANG</span>
+                    <span class="cover-est">EST. 1625</span>
+                    <span class="cover-en">SHENYANG</span>
+                    <span class="cover-word">沈阳</span>
+                    <span class="cover-tagline">一朝发祥地 · 两代帝王都</span>
+                    <span class="cover-seal">盛</span>
+                    <span class="cover-frame"></span>
+                  </div>
+                  </div>
+                  <div class="deck-face deck-front">
+                    <div class="media deck-photo" data-file="zhongjie.jpg">
+                      <img src="assets/img/zhongjie.jpg?v=1229l" alt="夜色里的沈阳中街，灯笼与老字号招牌" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                    </div>
+                    <span class="deck-front-veil" aria-hidden="true"></span>
+                    <div class="deck-front-copy">
+                      <span class="deck-no">04 / STREET</span>
+                      <h3>中街夜</h3>
+                      <p>灯笼没灭过，青石板没干过</p>
+                      <span class="deck-go">点击进入 <i aria-hidden="true">→</i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="deck-card" href="snow.html#beiling" data-i="4" aria-label="北陵雪：点击进入冰雪沈阳" style="--slice:4;">
+              <div class="deck-hover">
+                <div class="deck-inner">
+                  <div class="deck-face deck-cover">
+                  <div class="cover-art" aria-hidden="true">
+                    <span class="cover-eyebrow">SHENGJING · SHENYANG</span>
+                    <span class="cover-est">EST. 1625</span>
+                    <span class="cover-en">SHENYANG</span>
+                    <span class="cover-word">沈阳</span>
+                    <span class="cover-tagline">一朝发祥地 · 两代帝王都</span>
+                    <span class="cover-seal">盛</span>
+                    <span class="cover-frame"></span>
+                  </div>
+                  </div>
+                  <div class="deck-face deck-front">
+                    <div class="media deck-photo" data-file="beiling.jpg">
+                      <img src="assets/img/beiling.jpg?v=1229l" alt="雪后的北陵昭陵，石象生与古松" draggable="false" loading="lazy" onerror="this.parentNode.classList.add('is-missing')">
+                    </div>
+                    <span class="deck-front-veil" aria-hidden="true"></span>
+                    <div class="deck-front-copy">
+                      <span class="deck-no">05 / SNOW</span>
+                      <h3>北陵雪</h3>
+                      <p>石象生披雪，古松压城</p>
+                      <span class="deck-go">点击进入 <i aria-hidden="true">→</i></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </a>
           </div>
+        </div>
 
-          <button class="cf-arrow cf-arrow--prev" type="button" aria-label="上一张">←</button>
-          <button class="cf-arrow cf-arrow--next" type="button" aria-label="下一张">→</button>
-
-          <div class="cf-foot">
-            <div class="cf-dots" aria-label="轮播指示点"></div>
-            <div class="cf-count"><b class="cf-num">01</b> / 05</div>
+        <div class="container gate-foot">
+          <div class="gate-rail" aria-hidden="true"><i id="deckBar"></i></div>
+          <div class="gate-foot-row">
+            <p class="gate-hint" aria-hidden="true">
+              <span class="gate-hint-pin">向下滚动 · 切开底片，翻出五景</span>
+              <span class="gate-hint-swipe">左右滑动 · 点击卡片进入</span>
+            </p>
           </div>
-          <p class="cf-hint">← 按住卡片左右拖拽，或点击两侧卡片切换 →</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 长子年轮：横向滚动时间画廊 ============
-         桌面端由 js/era-scroll.js 把「竖向滚动」映射为「横向胶片」：
-         section 被撑高，内部 .era-sticky 钉住一屏，.era-track 依滚动进度左移；
-         手机 / 减动效 / 矮屏退回原生横向滑动（scroll-snap），不劫持滚动。 -->
-    <section class="era" id="era" aria-label="长子年轮 · 一座城的筋骨">
-      <div class="era-sticky">
-        <div class="container era-head">
-          <div class="era-heading" data-reveal>
-            <p class="eyebrow">长子年轮 · MILESTONES</p>
-            <h2 class="sec-title">一座城的<em>筋骨</em></h2>
+    <!-- ============ 长子年轮：全屏横向滑动章节（NatGeo「Into the Amazon」式） ============
+         竖向滚动驱动 8 个全屏画面横向推进：章节封面 → 六段城史（1625 / 1636 / 1953 / 1955 / 1956 / 2003）
+         → 下一章「四门导览」大标题屏。每屏有巨型年份数字与视差，文字随章节切换浮现。
+         桌面端由 js/era-scroll.js 钉住一屏（Motion.scroll 驱动）；手机 / 减动效 / 矮屏 / 无 Motion
+         退回原生横向滑动（scroll-snap）。 -->
+    <section class="era2 era2--cover" id="era" aria-label="长子年轮 · 一座城的筋骨">
+      <div class="era2-stage" id="eraStage">
+        <div class="era2-viewport" id="eraViewport">
+          <div class="era2-track" id="eraTrack">
+
+            <!-- 00 章节封面 -->
+            <article class="era2-panel era2-cover" data-panel="cover" data-rail="长子年轮">
+              <span class="era2-cover-word" aria-hidden="true">MILESTONES</span>
+              <div class="era2-cover-inner">
+                <p class="eyebrow era2-anim">长子年轮 · MILESTONES</p>
+                <h2 class="era2-cover-title era2-anim">一座城的<em>筋骨</em></h2>
+                <p class="era2-cover-desc era2-anim">从盛京到沈阳，名字换了，骨头没换：要么不做，要做就做到最好。</p>
+                <p class="era2-cover-meta era2-anim"><b>1625</b><i aria-hidden="true"></i><b>2003</b><span>六段城史 · 一座城的年轮</span></p>
+                <p class="era2-scrollhint era2-anim"><span>向下滚动</span><i aria-hidden="true"></i><span>横看城史</span></p>
+              </div>
+            </article>
+
+        <article class="era2-panel era2-scene" data-era="0" data-side="left" data-rail="1625 盛京肇建">
+          <figure class="era2-bg">
+            <img src="assets/img/palace.jpg?v=1229l" alt="沈阳故宫大政殿雪景" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">1625</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>01</b><i aria-hidden="true"></i>1625</p>
+            <h3 class="era2-title era2-anim">盛京肇建</h3>
+            <p class="era2-text era2-anim">努尔哈赤迁都沈阳，筑宫殿、定都城，盛京由此起笔。</p>
+            <p class="era2-meta era2-anim">SHENGJING FOUNDED　·　都城</p>
           </div>
-          <div class="era-side" data-reveal style="--d:.08s">
-            <p class="era-desc">从盛京到沈阳，名字换了，骨头没换：要么不做，要做就做到最好。</p>
-            <p class="era-hint" aria-hidden="true">
-              <span class="era-cur">01</span><span class="era-total"> / 06</span><i></i>
-              <span class="era-hint-pin">向下滚动 · 横看城史</span>
-              <span class="era-hint-swipe">左右滑动 · 看六段城史</span>
-            </p>
+        </article>
+
+        <article class="era2-panel era2-scene" data-era="1" data-side="right" data-rail="1636 大清定名">
+          <figure class="era2-bg">
+            <img src="assets/img/fenghuanglou.jpg?v=1229l" alt="沈阳故宫凤凰楼" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">1636</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>02</b><i aria-hidden="true"></i>1636</p>
+            <h3 class="era2-title era2-anim">大清定名</h3>
+            <p class="era2-text era2-anim">皇太极在盛京称帝，改国号为大清，沈阳成为一朝发祥地。</p>
+            <p class="era2-meta era2-anim">QING DYNASTY NAMED　·　王朝</p>
+          </div>
+        </article>
+
+        <article class="era2-panel era2-scene" data-era="2" data-side="left" data-rail="1953 一五落子">
+          <figure class="era2-bg">
+            <img src="assets/img/tiexi.jpg?v=1229l" alt="铁西老厂房与天车" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">1953</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>03</b><i aria-hidden="true"></i>1953</p>
+            <h3 class="era2-title era2-anim">一五落子</h3>
+            <p class="era2-text era2-anim">“一五”计划启动，156 项重点工程有 6 项布局沈阳，铁西成为装备制造重镇。</p>
+            <p class="era2-meta era2-anim">FIRST FIVE-YEAR PLAN　·　工业</p>
+          </div>
+        </article>
+
+        <article class="era2-panel era2-scene" data-era="3" data-side="right" data-rail="1955 第一台车床">
+          <figure class="era2-bg">
+            <img src="assets/img/indmuseum.jpg?v=1229l" alt="沈阳工业博物馆内的老机床" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">1955</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>04</b><i aria-hidden="true"></i>1955</p>
+            <h3 class="era2-title era2-anim">第一台车床</h3>
+            <p class="era2-text era2-anim">新中国第一台普通车床在沈阳第一机床厂试制成功。</p>
+            <p class="era2-meta era2-anim">FIRST LATHE　·　制造</p>
+          </div>
+        </article>
+
+        <article class="era2-panel era2-scene" data-era="4" data-side="left" data-rail="1956 歼-5 首飞">
+          <figure class="era2-bg">
+            <img src="assets/img/j5.jpg?v=1229l" alt="1956 年国产第一架喷气式歼击机歼-5" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">1956</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>05</b><i aria-hidden="true"></i>1956</p>
+            <h3 class="era2-title era2-anim">歼-5 首飞</h3>
+            <p class="era2-text era2-anim">国产第一架喷气式歼击机歼-5 在沈阳飞上蓝天。</p>
+            <p class="era2-meta era2-anim">J-5 FIRST FLIGHT　·　航空</p>
+          </div>
+        </article>
+
+        <article class="era2-panel era2-scene" data-era="5" data-side="right" data-rail="2003 东北振兴">
+          <figure class="era2-bg">
+            <img src="assets/img/hunhe.jpg?v=1229l" alt="浑河两岸的现代沈阳天际线" loading="lazy" decoding="async">
+          </figure>
+          <span class="era2-scrim" aria-hidden="true"></span>
+          <span class="era2-bigyear" aria-hidden="true">2003</span>
+          <div class="era2-copy">
+            <p class="era2-kicker era2-anim"><b>06</b><i aria-hidden="true"></i>2003</p>
+            <h3 class="era2-title era2-anim">东北振兴</h3>
+            <p class="era2-text era2-anim">振兴东北老工业基地战略启动，老厂房在转型中长出新的年轮。</p>
+            <p class="era2-meta era2-anim">NORTHEAST REVITALIZATION　·　振兴</p>
+          </div>
+        </article>
+
+            <!-- 07 下一章：四门导览（章节标题屏） -->
+            <article class="era2-panel era2-next" data-panel="next" data-rail="下一章 四门导览" aria-label="下一章：四门导览">
+              <div class="era2-clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="era2-next-inner">
+                <p class="era2-next-kicker era2-anim">下一章 · NEXT CHAPTER</p>
+                <h2 class="era2-next-big era2-anim">FOUR GATES</h2>
+                <p class="era2-next-sub era2-anim"><b>四门导览</b>　从宫墙走到高炉，再走进烟火。</p>
+                <p class="era2-next-desc era2-anim">四个篇章，四条进入盛京的路。宫阙、工业、街巷、冰雪 —— 选一扇门，走进去。</p>
+                <a class="era2-next-btn era2-anim" href="#gates"><span>进入下一章 · 四门导览</span><i aria-hidden="true">→</i></a>
+              </div>
+            </article>
+
           </div>
         </div>
 
-        <div class="era-viewport" id="eraViewport">
-          <div class="era-track" id="eraTrack">
-            <article class="era-card" data-era="0">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/palace.jpg?v=1229d" alt="沈阳故宫大政殿雪景" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">01 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">1625</span>
-                  <h3>盛京肇建</h3>
-                  <p>努尔哈赤迁都沈阳，筑宫殿、定都城，盛京由此起笔。</p>
-                </div>
-              </div>
-            </article>
+        <!-- 左侧竖向章节轨（NatGeo 式章节定位） -->
+        <aside class="era2-rail" aria-hidden="true">
+          <span class="era2-rail-label" id="eraRailLabel">长子年轮</span>
+          <span class="era2-rail-line"><i id="eraRailFill"></i></span>
+          <span class="era2-rail-ticks" id="eraRailTicks">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </aside>
 
-            <article class="era-card" data-era="1">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/fenghuanglou.jpg?v=1229d" alt="沈阳故宫凤凰楼" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">02 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">1636</span>
-                  <h3>大清定名</h3>
-                  <p>皇太极在盛京称帝，改国号为大清，沈阳成为一朝发祥地。</p>
-                </div>
-              </div>
-            </article>
+        <!-- 右上角章节计数 -->
+        <p class="era2-count" aria-hidden="true"><b id="eraCountNow">01</b><span> / 08</span></p>
 
-            <article class="era-card" data-era="2">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/tiexi.jpg?v=1229d" alt="铁西老厂房与天车" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">03 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">1953</span>
-                  <h3>一五落子</h3>
-                  <p>“一五”计划启动，156 项重点工程有 6 项布局沈阳，铁西成为装备制造重镇。</p>
-                </div>
-              </div>
-            </article>
-
-            <article class="era-card" data-era="3">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/indmuseum.jpg?v=1229d" alt="沈阳工业博物馆内的老机床" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">04 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">1955</span>
-                  <h3>第一台车床</h3>
-                  <p>新中国第一台普通车床在沈阳第一机床厂试制成功。</p>
-                </div>
-              </div>
-            </article>
-
-            <article class="era-card" data-era="4">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/j5.jpg?v=1229d" alt="1956 年国产第一架喷气式歼击机歼-5" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">05 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">1956</span>
-                  <h3>歼-5 首飞</h3>
-                  <p>国产第一架喷气式歼击机歼-5 在沈阳飞上蓝天。</p>
-                </div>
-              </div>
-            </article>
-
-            <article class="era-card" data-era="5">
-              <div class="era-frame">
-                <figure class="era-photo">
-                  <img src="assets/img/hunhe.jpg?v=1229d" alt="浑河两岸的现代沈阳天际线" loading="lazy" decoding="async">
-                </figure>
-                <span class="era-veil" aria-hidden="true"></span>
-                <span class="era-glare" aria-hidden="true"></span>
-                <span class="era-no" aria-hidden="true">06 / 06</span>
-                <div class="era-copy">
-                  <span class="era-year">2003</span>
-                  <h3>东北振兴</h3>
-                  <p>振兴东北老工业基地战略启动，老厂房在转型中长出新的年轮。</p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="era-foot">
-          <div class="container era-foot-inner">
-            <div class="era-rail" aria-hidden="true"><i id="eraBar"></i></div>
-            <ol class="era-years" aria-label="年代导航">
-              <li><button type="button" class="era-jump is-active" data-jump="0" aria-current="step" aria-label="跳到 1625 年：盛京肇建"><b>1625</b><span>盛京肇建</span></button></li>
-              <li><button type="button" class="era-jump" data-jump="1" aria-label="跳到 1636 年：大清定名"><b>1636</b><span>大清定名</span></button></li>
-              <li><button type="button" class="era-jump" data-jump="2" aria-label="跳到 1953 年：一五落子"><b>1953</b><span>一五落子</span></button></li>
-              <li><button type="button" class="era-jump" data-jump="3" aria-label="跳到 1955 年：第一台车床"><b>1955</b><span>第一台车床</span></button></li>
-              <li><button type="button" class="era-jump" data-jump="4" aria-label="跳到 1956 年：歼-5 首飞"><b>1956</b><span>歼-5 首飞</span></button></li>
-              <li><button type="button" class="era-jump" data-jump="5" aria-label="跳到 2003 年：东北振兴"><b>2003</b><span>东北振兴</span></button></li>
+        <!-- 底部年代导航（仅六段城史时显示） -->
+        <div class="era2-bottom">
+          <div class="container era2-bottom-inner">
+            <div class="era2-progress" aria-hidden="true"><i id="eraBar"></i></div>
+            <ol class="era2-years" aria-label="年代导航">
+              <li><button type="button" class="era2-jump is-active" data-jump="0" aria-current="step" aria-label="跳到 1625 年：盛京肇建"><b>1625</b><span>盛京肇建</span></button></li>
+              <li><button type="button" class="era2-jump" data-jump="1" aria-label="跳到 1636 年：大清定名"><b>1636</b><span>大清定名</span></button></li>
+              <li><button type="button" class="era2-jump" data-jump="2" aria-label="跳到 1953 年：一五落子"><b>1953</b><span>一五落子</span></button></li>
+              <li><button type="button" class="era2-jump" data-jump="3" aria-label="跳到 1955 年：第一台车床"><b>1955</b><span>第一台车床</span></button></li>
+              <li><button type="button" class="era2-jump" data-jump="4" aria-label="跳到 1956 年：歼-5 首飞"><b>1956</b><span>歼-5 首飞</span></button></li>
+              <li><button type="button" class="era2-jump" data-jump="5" aria-label="跳到 2003 年：东北振兴"><b>2003</b><span>东北振兴</span></button></li>
             </ol>
           </div>
         </div>
@@ -542,13 +700,16 @@
   </main>
 
   <!-- ============ 脚本 ============ -->
-  <script src="js/nav.js?v=1229d" defer></script>
-  <script src="js/snow.js?v=1229d" defer></script>
-  <script src="js/vendor/motion.min.js?v=1229d" defer></script>
-  <script src="js/intro.js?v=1229d" defer></script>
-  <script src="js/ui.js?v=1229d" defer></script>
-  <script src="js/era-scroll.js?v=1229d" defer></script>
-  <script src="js/motion-buttons.js?v=1229d" defer></script>
-  <script src="js/coverflow.js?v=1229d" defer></script>
+  <script src="js/nav.js?v=1229l" defer></script>
+  <script src="js/snow.js?v=1229l" defer></script>
+  <script src="js/vendor/motion.min.js?v=1229l" defer></script>
+  <script src="js/intro.js?v=1229l" defer></script>
+  <script src="js/ui.js?v=1229n" defer></script>
+  <script src="js/era-scroll.js?v=1229l" defer></script>
+  <script src="js/motion-buttons.js?v=1229l" defer></script>
+  <script src="js/gate-deck.js?v=1229l" defer></script>
+  <script src="js/manifest-reveal.js?v=1229l" defer></script>
+  <script src="js/hero-sky.js?v=1229n" defer></script>
+  <script src="js/hero-collage.js?v=1229n" defer></script>
 </body>
 </html>

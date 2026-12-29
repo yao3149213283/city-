@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>沈阳地图与交通图｜十三区县真实轮廓 · 六线穿城 · 盛京沈阳</title>
-  <meta name="description" content="盛京舆图：按真实行政边界绘制的沈阳全域轮廓，十区两县一市共十三个区县，点开任意区县看看那里有什么——故宫、北陵、东陵、辽博、工业博物馆、棋盘山、中街、西塔、仙子湖、卧龙湖等；另有盛京交通图：地铁 1、2、3、4、9、10 号线、15 座换乘站与“三站一场”。">
+  <title>沈阳地形图与交通图｜十三区县地貌晕渲 · 六线穿城 · 盛京沈阳</title>
+  <meta name="description" content="盛京舆图：用真实高程数据晕渲的沈阳地形图——东边丘陵、西边辽河平原，浑河自东向西穿城；叠上十区两县一市共十三个区县的行政边界与彩色图钉，点开任意区县看看那里有什么。另有盛京交通图：地铁 1、2、3、4、9、10 号线、15 座换乘站与“三站一场”。">
   <meta name="theme-color" content="#0B1017">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=1229d">
-  <link rel="stylesheet" href="css/pages.css?v=1229d">
-  <link rel="stylesheet" href="css/map.css?v=1229d">
-  <link rel="stylesheet" href="css/traffic.css?v=1229d">
+  <link rel="stylesheet" href="js/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/base.css?v=1229l">
+  <link rel="stylesheet" href="css/pages.css?v=1229l">
+  <link rel="stylesheet" href="css/map.css?v=1229l">
+  <link rel="stylesheet" href="css/traffic.css?v=1229l">
+  <link rel="stylesheet" href="css/terrain.css?v=1229l">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="map">
@@ -25,16 +27,16 @@
       <div class="hero-topshade" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="hero-tag">盛京舆图 · REAL BOUNDARY</p>
-        <h1 class="hero-title" data-split>沈阳地图</h1>
-        <p class="hero-sub">十三区县，一张真轮廓</p>
-        <p class="hero-lead">按真实行政边界绘制的沈阳全域地图：十区、两县、一市。点开任意区县，看看那里有什么；再往下翻，是一张六线穿城的盛京交通图</p>
+        <p class="hero-tag">盛京舆图 · SHADED RELIEF</p>
+        <h1 class="hero-title" data-split>沈阳地形图</h1>
+        <p class="hero-sub">十三区县，一张会起伏的地图</p>
+        <p class="hero-lead">按真实高程晕渲的沈阳：东边是辽东丘陵，西边是辽河冲积平原；浑河自东向西穿城，辽河沿西北界南流。点开任意区县，看看那里有什么</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#map">看十三区县 <span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href="#traffic">盛京交通图 <span class="arr" aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>沈阳地图与交通图</div>
+      <div class="hero-breadcrumb"><a href="index.html">首页</a><i>/</i><a href="palace.html">盛京宫阙</a><i>/</i>沈阳地形图与交通图</div>
       <div class="hero-side" aria-hidden="true">SHENGYANG · 13 DISTRICTS &amp; COUNTIES</div>
       <a class="scroll-hint" href="#map"><span>向下探索</span><i aria-hidden="true"></i></a>
     </section>
@@ -45,20 +47,22 @@
         <div class="map-layout">
           <!-- 左：说明 + 十三区县列表 -->
           <aside class="map-intro" data-reveal="left">
-            <p class="eyebrow">盛京舆图 · REAL BOUNDARY</p>
-            <h2 class="sec-title">十三区县，<br><em>各有各的盛京</em></h2>
-            <p>这张轮廓不再手绘：按沈阳真实行政边界简化而成，十区、两县、一市，一区一色。点击地图上的区县，或点下面的名字，右侧会滑出「这里有什么」——地标、去处与代表味道。</p>
+            <p class="eyebrow">盛京舆图 · SHADED RELIEF</p>
+            <h2 class="sec-title">十三区县，<br><em>一张会起伏的盛京</em></h2>
+            <p>这张图不再手绘：底图由真实高程数据按西北方向的光晕渲而成，东边的丘陵被光影勾出褶皱，西边的平原平缓如纸。蓝色是浑河、辽河与蒲河，灰褐细线是十区、两县、一市的行政边界。点开任意区县、彩色图钉或左侧名字，右侧会滑出「这里有什么」。</p>
             <div class="map-chips" id="mapChips" aria-label="区县列表"></div>
-            <p class="map-tip"><i aria-hidden="true"></i>点击区县看详情 · 轮廓据公开行政区划边界简化</p>
-            <div class="map-fact"><span>10 区</span><span>2 县</span><span>1 县级市</span><span>12,860 km²</span></div>
+            <p class="map-tip"><i aria-hidden="true"></i>拖动平移 · 点一下地图后滚轮缩放 · 点击区县或图钉看详情</p>
+            <div class="map-fact"><span>10 区</span><span>2 县</span><span>1 县级市</span><span>12,860 km²</span><span>最高峰 447.2 m</span></div>
             <a class="map-jump" href="#traffic"><span>盛京交通图</span><small>六条地铁 · 三站一场 · 环线快速路</small><i aria-hidden="true">↓</i></a>
           </aside>
 
-          <!-- 右：真实轮廓地图（SVG 由 js/map.js + js/map-data.js 生成） -->
+          <!-- 右：地貌晕渲地形图（Leaflet + 自绘晕渲底图；数据见 js/terrain-data.js） -->
           <div class="map-stage" data-reveal="right" style="--d:.1s">
-            <div class="map-canvas" id="mapCanvas">
+            <div class="map-canvas terrain-canvas" id="mapCanvas">
               <div class="map-frame" id="mapFrame">
-                <svg class="map-svg" id="mapSvg" viewBox="0 0 760 920" role="group" aria-label="沈阳市真实轮廓行政区划图：和平、沈河、大东、皇姑、铁西、苏家屯、浑南、沈北新区、于洪、辽中、康平、法库、新民，共十三个区县市，可逐一点击查看"></svg>
+                <div class="terrain-map" id="terrainMap" role="application"
+                     aria-label="沈阳地貌晕渲地形图：东边是丘陵、西边是平原，浑河与辽河穿行其间；可拖动平移、缩放，点击区县或彩色图钉查看详情"></div>
+                <div class="terrain-loading" id="terrainLoading"><i aria-hidden="true"></i><span>地形晕渲加载中…</span></div>
                 <div class="map-tipbox" id="mapTip" aria-hidden="true"></div>
 
                 <!-- 指北针 -->
@@ -70,11 +74,19 @@
                   <text x="32" y="11" text-anchor="middle" font-size="9" fill="currentColor" font-family="serif">北</text>
                 </svg>
 
-                <span class="map-legend">沈阳市 · 13 个区县（市） · 据公开区划边界简化</span>
+                <!-- 图钉色键 -->
+                <div class="terrain-key" aria-hidden="true">
+                  <span><i style="background:#41689B"></i>山水</span>
+                  <span><i style="background:#8A5A34"></i>古迹</span>
+                  <span><i style="background:#3E6B4A"></i>工业</span>
+                  <span><i style="background:#2C7BB0"></i>水系</span>
+                </div>
+
+                <span class="map-legend">地貌晕渲：AWS Terrain Tiles ｜ 河流 © OpenStreetMap ｜ 区县界：DataV.GeoAtlas</span>
               </div>
             </div>
             <div class="map-hintbar">
-              <span><i aria-hidden="true"></i>悬停看名称，点击看「这里有什么」</span>
+              <span><i aria-hidden="true"></i>拖动平移 · 点一下地图后滚轮缩放 · 点击区县或图钉看「这里有什么」</span>
               <span class="map-group-legend"><em aria-hidden="true"></em>中心城区 5<em aria-hidden="true"></em>近郊城区 4<em aria-hidden="true"></em>外围区县（市）4</span>
             </div>
           </div>
@@ -188,12 +200,14 @@
     </div>
   </aside>
 
-  <script src="js/nav.js?v=1229d" defer></script>
-  <script src="js/snow.js?v=1229d" defer></script>
-  <script src="js/ui.js?v=1229d" defer></script>
-  <script src="js/motion-buttons.js?v=1229d" defer></script>
-  <script src="js/map-data.js?v=1229d" defer></script>
-  <script src="js/map.js?v=1229d" defer></script>
-  <script src="js/traffic.js?v=1229d" defer></script>
+  <script src="js/nav.js?v=1229l" defer></script>
+  <script src="js/snow.js?v=1229l" defer></script>
+  <script src="js/ui.js?v=1229l" defer></script>
+  <script src="js/motion-buttons.js?v=1229l" defer></script>
+  <script src="js/vendor/leaflet.js?v=1229l.9.4" defer></script>
+  <script src="js/map-data.js?v=1229l" defer></script>
+  <script src="js/terrain-data.js?v=1229l" defer></script>
+  <script src="js/map.js?v=1229l" defer></script>
+  <script src="js/traffic.js?v=1229l" defer></script>
 </body>
 </html>
