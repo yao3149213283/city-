@@ -193,16 +193,16 @@
       });
     }
 
-    // 首页首屏是 sticky 整屏封面：滚过一屏后正文已把它盖住，暂停视频省电省解码；滚回顶部再继续
+    // 首页首屏是 sticky 整屏封面：被正文盖住大半后暂停视频省电省解码；滚回首屏再继续
     let scrollTicking = false;
     function onCoverScroll() {
       scrollTicking = false;
       if (!ready) return;
       const y = window.scrollY || window.pageYOffset || 0;
       const vh = window.innerHeight;
-      if (y > vh * 0.86) {
+      if (y > vh * 0.72) {
         if (!video.paused) video.pause();
-      } else if (y < vh * 0.78 && !userPaused && video.paused) {
+      } else if (y < vh * 0.62 && !userPaused && video.paused) {
         play();
       }
     }
@@ -331,6 +331,26 @@
     const cover = $('.hero-cover');
     const parallaxEls = $$('[data-parallax]');
     let ticking = false;
+    // 首屏视差进度带一点阻尼：滚动目标 --cover-p 0→1，逐帧逼近，松手后余势收尾更顺滑
+    let coverCur = 0, coverTarget = 0, coverRaf = 0, coverInit = false;
+    function paintCover() {
+      cover.style.setProperty('--cover-p', coverCur.toFixed(3));
+      cover.classList.toggle('is-past', coverCur > 0.34);
+    }
+    function stepCover() {
+      coverRaf = 0;
+      const diff = coverTarget - coverCur;
+      if (Math.abs(diff) < 0.0015) { coverCur = coverTarget; paintCover(); return; }
+      coverCur += diff * 0.16;
+      paintCover();
+      coverRaf = requestAnimationFrame(stepCover);
+    }
+    function updateCover(y) {
+      if (!cover || reduceMotion) return;
+      coverTarget = Math.max(0, Math.min(1, y / innerHeight));
+      if (!coverInit) { coverInit = true; coverCur = coverTarget; paintCover(); return; }
+      if (!coverRaf) coverRaf = requestAnimationFrame(stepCover);
+    }
 
     function frame() {
       ticking = false;
@@ -340,11 +360,8 @@
       if (nav) nav.classList.toggle('scrolled', y > 36);
       if (toTop) toTop.classList.toggle('show', y > 640);
 
-      // 整屏首页：滚动进度 0→1 写进 --cover-p，CSS 据此淡出文字、推近视频
-      if (cover && !reduceMotion) {
-        const p = Math.max(0, Math.min(1, y / (innerHeight * 0.75)));
-        cover.style.setProperty('--cover-p', p.toFixed(3));
-      }
+      // 整屏首页：滚动进度 0→1 写进 --cover-p（阻尼逼近），CSS 据此驱动分层视差、文案上浮淡出
+      updateCover(y);
 
       if (!reduceMotion) {
         // 首屏图片：随滚动轻微下移并放大，形成视差

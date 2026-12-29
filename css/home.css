@@ -20,11 +20,36 @@ main > .hero-cover ~ * { position: relative; z-index: 2; }
   scroll-margin-top: calc(-1 * (var(--nav-h) + 14px)); /* 抵消全局 scroll-padding-top，锚点直达时贴顶 */
 }
 
+/* 首屏分层视差（js/ui.js 把滚动进度 0→1 带阻尼写进 --cover-p）：
+   远景视频/海报下沉缓推、中景雪雾浮现、前景文案上浮淡出、近景大雪花更快上浮，
+   最后正文 .manifest 圆角纸片盖上；只用 transform / opacity，GPU 合成，不触发布局。 */
+.hero-cover .hero-media {
+  transform: translate3d(0, calc(var(--cover-p) * 7vh), 0) scale(calc(1.05 + var(--cover-p) * .11));
+  transform-origin: 50% 46%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.hero-cover::after {
+  content: ""; position: absolute; inset: -6% -4%; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(46% 40% at 26% 72%, rgba(237, 232, 223, .14) 0%, rgba(237, 232, 223, .05) 44%, transparent 74%),
+    radial-gradient(42% 36% at 76% 36%, rgba(232, 201, 106, .11) 0%, rgba(232, 201, 106, .035) 46%, transparent 76%);
+  opacity: calc(var(--cover-p) * .9);
+  transform: translate3d(0, calc(var(--cover-p) * 3vh), 0);
+  will-change: transform, opacity;
+}
+.hero-cover #snow-wall {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
+  opacity: calc(.72 + var(--cover-p) * .28);
+  transform: translate3d(0, calc(var(--cover-p) * -11vh), 0);
+  will-change: transform, opacity;
+}
+
 /* 首屏文字：视觉居中，底部给滚动提示留位置 */
 .hero-home.hero-cover .hero-content {
   padding: calc(var(--nav-h) + 8px) 0 clamp(92px, 13vh, 118px);
-  opacity: calc(1 - var(--cover-p) * 1.35);
-  transform: translate3d(0, calc(var(--cover-p) * -48px), 0) scale(calc(1 - var(--cover-p) * .04));
+  opacity: calc(1 - var(--cover-p) * 1.3);
+  transform: translate3d(0, calc(var(--cover-p) * -72px), 0) scale(calc(1 - var(--cover-p) * .035));
   will-change: opacity, transform;
 }
 .hero-cover .hero-tag { gap: 0; font-size: clamp(11px, 1.5vh, 13.5px); letter-spacing: .5em; text-indent: .5em;
@@ -81,13 +106,12 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
   box-shadow: 0 0 100px 28px rgba(232, 201, 106, .26); opacity: .92; }
 .fallback-skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 52%; opacity: .96; }
 
-/* 视频铺满整屏：object-fit: cover 到边；随滚动进度缓缓推近（1.02 → 1.12） */
+/* 视频铺满整屏：object-fit: cover 到边；位移与推近统一由外层 .hero-media 做（海报与视频同一套变换，交叉淡入不跳） */
 .hero-poster { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
-  filter: saturate(.98) contrast(1.04) brightness(.9); transform: scale(calc(1.03 + var(--cover-p, 0) * .07)); will-change: transform; }
+  filter: saturate(.98) contrast(1.04) brightness(.9); }
 .hero-poster.is-missing { display: none; }
 .hero-video { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
-  opacity: 0; transition: opacity 1.4s ease; filter: saturate(.98) contrast(1.05) brightness(.9);
-  transform: scale(calc(1.02 + var(--cover-p, 0) * .1)); will-change: transform; }
+  opacity: 0; transition: opacity 1.4s ease; filter: saturate(.98) contrast(1.05) brightness(.9); }
 .hero-media--video.video-ready .hero-video { opacity: 1; }
 .hero-media--video.no-video .hero-video { display: none; }
 /* 视频与封面都还没放进来时，在首屏顶部居中给出明确提示（不遮挡“向下探索”） */
@@ -101,7 +125,11 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
 .hero-ctrl {
   position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(18px, 3.4vh, 32px); z-index: 6;
   display: flex; align-items: center; gap: 14px;
+  transition: opacity .45s var(--ease), visibility .45s;
 }
+/* 开始滚动后，右下角状态与底部“向下滑动”先于文案退场（!important 覆盖入场动画的 forwards 值） */
+.hero-cover.is-past .hero-ctrl,
+.hero-cover.is-past .scroll-hint { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 .vlabel { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .18em; color: rgba(237, 232, 223, .72); text-shadow: 0 1px 10px rgba(0, 0, 0, .65); }
 .vlabel i { width: 6px; height: 6px; border-radius: 50%; background: var(--red-bright); animation: livePulse 1.8s infinite; }
 .hero-ctrl.paused .vlabel i { background: var(--steel); animation: none; box-shadow: none; }
@@ -121,7 +149,7 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
 .hero-cover .scroll-hint {
   bottom: clamp(16px, 3vh, 28px); gap: 10px;
   color: rgba(237, 232, 223, .76); font-size: 11.5px; letter-spacing: .34em; text-indent: .34em;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, .7);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .7); transition: opacity .45s var(--ease), visibility .45s, color .3s;
 }
 .hero-cover .scroll-hint i {
   width: 22px; height: 34px; border: 1px solid rgba(237, 232, 223, .46); border-radius: 12px;
@@ -277,25 +305,189 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
 .cf-count b { color: var(--gold-light); font-size: 22px; font-weight: 900; }
 .cf-hint { margin-top: 6px; text-align: center; font-size: 13px; letter-spacing: .2em; color: var(--faint); }
 
-/* ---------- 长子年轮（横向时间轴） ---------- */
-.era { position: relative; background: var(--bg-2); border-block: 1px solid var(--line); overflow: hidden; }
-.era-line { position: relative; margin-top: 12px; }
-.era-line::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: var(--line); }
-.era-line::after {
-  content: ""; position: absolute; left: 0; top: 9px; height: 1px; width: var(--era, 0%);
+/* ---------- 长子年轮：横向滚动时间画廊 ----------
+   桌面端（js/era-scroll.js 加 .era--pin）：section 被撑高，.era-sticky 钉住一屏，
+   竖向滚动进度由 Motion scroll() 追踪并写入 .era-track 的 translateX；
+   手机 / 减动效 / 矮屏不加 .era--pin，退回原生横向滑动（scroll-snap）。 */
+.era {
+  position: relative; overflow-x: clip; overflow-y: visible;
+  background:
+    radial-gradient(60% 70% at 88% 4%, rgba(201, 162, 39, .08) 0%, transparent 62%),
+    radial-gradient(50% 60% at 4% 96%, rgba(158, 43, 37, .16) 0%, transparent 68%),
+    linear-gradient(180deg, #0B1017 0%, #0D141D 46%, #0A0F16 100%);
+  border-block: 1px solid var(--line);
+}
+.era-sticky {
+  position: relative; display: flex; flex-direction: column;
+  padding: clamp(64px, 9vw, 110px) 0 clamp(42px, 6vw, 72px);
+}
+.era--pin { --era-card-w: min(clamp(480px, 54vw, 760px), calc((100svh - 250px) * 1.6)); height: calc(100svh + var(--era-travel, 0px)); }
+.era--pin > .era-sticky {
+  position: sticky; top: 0; height: 100svh;
+  padding: calc(var(--nav-h) + clamp(12px, 2.2vh, 24px)) 0 clamp(12px, 2.4vh, 24px);
+  overflow: hidden;
+}
+
+/* 标题区：左标题、右说明与计数 */
+.era-head { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(20px, 4vw, 64px); flex: none; }
+.era-heading { min-width: 0; }
+.era-heading .eyebrow { margin-bottom: 12px; }
+.era-heading .sec-title { margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.8rem); white-space: nowrap; }
+.era-side { flex: 0 1 430px; text-align: right; padding-bottom: 4px; }
+.era-side .era-desc { margin: 0; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.9; letter-spacing: .04em; color: var(--muted); }
+.era-hint { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; font-family: var(--sans); font-size: 11.5px; letter-spacing: .2em; color: var(--faint); }
+.era-hint .era-cur { display: inline-block; min-width: 1.6em; text-align: right; font-family: var(--serif); font-weight: 900; font-size: 1.05rem; letter-spacing: .04em; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+.era-hint .era-total { letter-spacing: .12em; }
+.era-hint i { width: 22px; height: 1px; background: var(--line); margin-inline: 4px; }
+.era-hint-pin { display: none; }
+.era-hint-swipe { display: inline; }
+.era--pin .era-hint-pin { display: inline; }
+.era--pin .era-hint-swipe { display: none; }
+
+/* 横向胶片 */
+.era-viewport { position: relative; margin-top: clamp(18px, 3vh, 30px); }
+.era--pin .era-viewport { flex: 1 1 auto; min-height: 0; margin-top: clamp(10px, 2vh, 20px); overflow: hidden; display: flex; align-items: center; }
+.era-track {
+  --era-gap: clamp(16px, 2.2vw, 30px);
+  --era-edge: max(clamp(20px, 5vw, 84px), calc((100vw - var(--container)) / 2));
+  display: flex; gap: var(--era-gap); width: max-content;
+  padding-inline: var(--era-edge);
+}
+.era--pin .era-track { --era-edge: max(20px, calc((100vw - var(--era-card-w)) / 2)); will-change: transform; }
+
+.era-card { flex: 0 0 auto; position: relative; aspect-ratio: 16 / 10; width: min(78vw, 560px); }
+.era--pin .era-card {
+  width: var(--era-card-w);
+  --near: 0;
+  opacity: calc(.5 + var(--near) * .5);
+  transform: scale(calc(.93 + var(--near) * .07));
+  transform-origin: 50% 55%;
+  will-change: transform, opacity;
+}
+/* 未钉住（手机 / 减动效 / 矮屏）：原生横向滑动 */
+.era:not(.era--pin) .era-viewport {
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-block: 6px 14px;
+}
+.era:not(.era--pin) .era-viewport::-webkit-scrollbar { display: none; }
+.era:not(.era--pin) .era-card { scroll-snap-align: center; }
+
+/* 卡片本体：React Bits TiltedCard / SpotlightCard 思路——指针倾角、图内视差、径向光斑与内描边 */
+.era-frame {
+  position: absolute; inset: 0; overflow: hidden; border-radius: clamp(16px, 1.8vw, 24px);
+  border: 1px solid rgba(237, 232, 223, .14); background: #0E141D;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55);
+  transform: perspective(1100px) rotateX(calc(var(--py, 0) * -3deg)) rotateY(calc(var(--px, 0) * 4deg));
+  transform-style: preserve-3d;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s;
+  will-change: transform;
+}
+.era-card.is-active .era-frame {
+  border-color: rgba(201, 162, 39, .5);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .68), 0 0 0 1px rgba(201, 162, 39, .16), 0 0 70px rgba(201, 162, 39, .1);
+}
+.era-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.era-photo { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.era-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
+  transform: scale(1.09) translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -9px), 0);
+  transition: transform .7s var(--ease), filter .7s var(--ease);
+  filter: saturate(.92) contrast(1.04) brightness(.84);
+  will-change: transform;
+}
+.era-frame:hover .era-photo img { filter: saturate(1) contrast(1.05) brightness(.92); }
+.era-veil {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 12, .34) 0%, rgba(5, 8, 12, 0) 30%, rgba(5, 8, 12, .46) 60%, rgba(5, 8, 12, .94) 100%),
+    linear-gradient(90deg, rgba(5, 8, 12, .5) 0%, rgba(5, 8, 12, .08) 46%, transparent 68%);
+}
+.era-glare {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+  transition: opacity .4s var(--ease);
+  background: radial-gradient(58% 58% at var(--gx, 50%) var(--gy, 50%), rgba(255, 246, 224, .22) 0%, rgba(255, 246, 224, .07) 36%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.era-frame:hover .era-glare { opacity: 1; }
+.era-no {
+  position: absolute; top: clamp(14px, 1.6vw, 22px); left: clamp(14px, 1.6vw, 22px); z-index: 3;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(237, 232, 223, .24);
+  background: rgba(8, 12, 18, .42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-family: var(--sans); font-size: 11px; letter-spacing: .2em; color: rgba(237, 232, 223, .86);
+}
+.era-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: clamp(20px, 2.4vw, 34px); }
+.era-year {
+  display: block; font-family: var(--serif); font-weight: 900;
+  font-size: clamp(2.6rem, 4.4vw, 4rem); line-height: .95; letter-spacing: .02em;
+  color: #F2D88A; text-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+}
+.era-copy h3 { margin: 12px 0 6px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 1.8vw, 1.65rem); letter-spacing: .12em; color: var(--ink); }
+.era-copy p { margin: 0; max-width: 34em; font-size: clamp(12.5px, 1vw, 14.5px); line-height: 1.85; letter-spacing: .03em; color: rgba(237, 232, 223, .82); }
+
+/* 底部：进度线 + 六个年代跳转 */
+.era-foot { flex: none; margin-top: clamp(14px, 2.4vh, 24px); }
+.era-foot-inner { position: relative; }
+.era-rail { position: relative; height: 1px; background: rgba(237, 232, 223, .14); overflow: hidden; }
+.era-rail i {
+  position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, var(--red-bright), var(--gold) 60%, var(--gold-light));
-  box-shadow: 0 0 14px rgba(201, 162, 39, .65); transition: width .18s linear;
+  box-shadow: 0 0 12px rgba(201, 162, 39, .45); will-change: transform;
 }
-.era-list { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 2vw, 30px); }
-.era-item { position: relative; padding-top: 38px; }
-.era-item::before {
-  content: ""; position: absolute; left: 0; top: 4px; width: 11px; height: 11px; border-radius: 50%;
-  background: var(--bg-2); border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(201, 162, 39, .12); transition: .45s var(--ease);
+.era-years { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+.era-jump { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 2px 0; background: none; border: 0; text-align: left; cursor: pointer; }
+.era-jump b { font-family: var(--serif); font-weight: 900; font-size: clamp(1rem, 1.25vw, 1.2rem); letter-spacing: .06em; color: rgba(237, 232, 223, .58); transition: color .3s; }
+.era-jump span { font-size: 11px; letter-spacing: .12em; color: var(--faint); transition: color .3s; }
+.era-jump:hover b, .era-jump:hover span { color: var(--ink); }
+.era-jump.is-active b { color: var(--gold-light); }
+.era-jump.is-active span { color: rgba(237, 232, 223, .86); }
+.era-jump:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+@media (min-width: 861px) {
+  .era:not(.era--pin) .era-card { width: min(560px, 52vw); }
 }
-.era-item.in::before { background: var(--gold); box-shadow: 0 0 0 4px rgba(201, 162, 39, .22), 0 0 20px rgba(201, 162, 39, .8); }
-.era-year { font-family: var(--serif); font-weight: 900; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1; color: var(--gold-light); }
-.era-item h3 { margin: 12px 0 8px; font-family: var(--serif); font-size: 1.14rem; font-weight: 700; letter-spacing: .1em; color: var(--ink); }
-.era-item p { font-size: 13px; line-height: 1.9; color: var(--muted); }
+@media (max-width: 860px) {
+  .era-sticky { padding: clamp(56px, 11vw, 84px) 0 clamp(38px, 8vw, 56px); }
+  .era-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .era-heading { flex: none; }
+  .era-heading .sec-title { white-space: normal; }
+  .era-side { flex: 0 0 auto; text-align: left; padding-bottom: 0; max-width: 520px; }
+  .era-side .era-desc { font-size: 14px; line-height: 1.85; }
+  .era-hint { margin-top: 10px; }
+  .era-viewport { margin-top: 20px; }
+  .era-card { width: min(82vw, 560px); }
+  .era-copy { padding: 20px; }
+  .era-year { font-size: 2.5rem; }
+  .era-copy p { font-size: 13px; }
+  .era-years { gap: 4px; margin-top: 10px; }
+  .era-jump b { font-size: .95rem; }
+  .era-jump span { font-size: 10px; letter-spacing: .04em; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .era-card { width: min(84vw, 420px); aspect-ratio: 4 / 3; }
+}
+@media (max-width: 480px) {
+  .era-jump span { display: none; }
+}
+@media (max-height: 690px) and (min-width: 861px) {
+  .era--pin > .era-sticky { padding-top: calc(var(--nav-h) + 8px); padding-bottom: 8px; }
+  .era-heading .eyebrow { margin-bottom: 6px; }
+  .era-heading .sec-title { font-size: clamp(1.9rem, 3vw, 2.7rem); }
+  .era-side .era-desc { font-size: 13px; line-height: 1.7; }
+  .era-hint { margin-top: 6px; }
+  .era--pin .era-viewport { margin-top: 6px; }
+  .era--pin { --era-card-w: min(clamp(420px, 50vw, 640px), calc((100svh - 215px) * 1.6)); }
+  .era-foot { margin-top: 6px; }
+  .era-years { margin-top: 8px; }
+  .era-jump span { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .era-frame { transform: none !important; transition: none; }
+  .era-photo img, .era-glare, .era-jump b, .era-jump span { transition: none !important; }
+  .era-photo img { transform: scale(1.06); }
+}
 
 /* ---------- 四门导览 + 鼠标跟随预览 ---------- */
 .gates { position: relative; overflow: hidden; background: var(--bg); }  /* 必须有不透明底色，否则会透出下面 sticky 的首屏 */
@@ -353,8 +545,6 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
   .stat:nth-child(3) { padding-left: 0; }
   .stat:nth-child(3)::before, .stat:nth-child(1)::before { display: none; }
   .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .era-list { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
-  .era-line::before, .era-line::after { display: none; }
   .gate-row { grid-template-columns: 84px 1fr 1fr 48px; }
 }
 @media (max-width: 860px) {
@@ -396,17 +586,6 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
   .cf-count { display: none; }
   .cf-hint { font-size: 12px; letter-spacing: .1em; padding: 0 10px; line-height: 1.8; }
 
-  /* 年轮改为纵向时间轴，进度线向下生长 */
-  .era-list { grid-template-columns: 1fr; gap: 0; }
-  .era-line::before, .era-line::after {
-    display: block; left: 5px; right: auto; top: 0; width: 1px; height: auto;
-  }
-  .era-line::before { bottom: 0; }
-  .era-line::after { height: var(--era, 0%); bottom: auto; transition: height .18s linear; box-shadow: 0 0 12px rgba(201, 162, 39, .6); }
-  .era-item { padding: 0 0 30px 36px; }
-  .era-item::before { top: 4px; left: 0; }
-  .era-item:last-child { padding-bottom: 0; }
-  .era-year { font-size: 1.6rem; }
   .pulse-facts { gap: 14px 22px; }
 }
 
@@ -427,6 +606,7 @@ html.intro-on .hero-cover .hero-title .ch { animation-play-state: paused; }
   .hero-cover .hero-ctrl { opacity: 1; animation: none; transform: none; }
   .hero-cover .scroll-hint { opacity: 1; animation: none; transform: translateX(-50%); }
   .hero-cover .hero-content { opacity: 1; transform: none; }
-  .hero-cover .hero-poster { transform: scale(1.03); }
-  .hero-cover .hero-video { transform: scale(1.03); }
+  .hero-cover .hero-media { transform: none; }
+  .hero-cover .hero-poster, .hero-cover .hero-video { transform: scale(1.03); }
+  .hero-cover::after, .hero-cover #snow-wall { display: none; }
 }

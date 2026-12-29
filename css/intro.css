@@ -1,200 +1,152 @@
 /* ==========================================================================
-   intro.css —— 首页开场动画「宫门启 · 盛京开城」
-   画面：夜色宫门两扇对开；门内远山、沈水金线、竖排楹联：
-        上联（右）山海有情 天辽地宁    下联（左）沈水之阳 我心向往
-        落款朱印「盛京」盖下后，宫门向两侧滑开，露出首页整屏视频首屏。
-   结构：.intro
-           ├─ .intro__door--l / --r   两扇门（带与门内一致的底色，开启时向两侧滑走）
-           └─ .intro__stage           门内画面：远山 / 沈水 / 楹联 / 朱印 / 跳过提示
-   时序（与 js/intro.js 约定）：
-         0.00s 山影浮现、金线开始描画
-         0.18s 上联逐字（每字 +0.075s）   0.52s 下联逐字
-         1.50s 朱印盖下（0.52s）          动画结束约 2.02s
-         由 JS 在朱印落下后 ~0.2s 加 .is-opening：门内画面淡出，两扇门对开
-   降级：系统「减少动态效果」时降级为静态定格版（html.intro-calm，?motion=1 可豁免）；
-        JS 失效时 CSS 3.9s 兜底淡出并放行点击。
+   intro.css —— 首页开场动画「盛京 · 启幕」（Apple 式极简）
+   近黑留白 + 一团极淡的暖光；一个焦点：大字「盛京」；
+   一条细线、两行联句、一方朱印，没有别的装饰。
+   动效由 Motion（Vanilla）驱动：spring（bounce 很小的克制弹簧）+ expo-out；
+   思路取自 React Bits 的 SplitText（逐字）、FadeContent（整行淡入）、GradientText（渐变字）。
+     0.00s 微光亮起
+     0.28s 「盛」「京」逐字落定（spring）
+     0.92s 金线自中心展开
+     1.05s 上联「山海有情　天辽地宁」、1.21s 下联「沈水之阳　我心向往」逐行浮现
+     1.62s 朱印落款
+     2.75s 整体上移淡出，露出首屏（任意点击 / 触摸 / 滚轮 / 按键可跳过）
+   降级：系统「减少动态效果」→ 静态定格约 2.2s 后淡出（?motion=1 强制完整动效）；
+         Motion 运行时缺失 → 撤回 intro-motion 静态呈现；脚本完全不跑 → 4.6s 兜底淡出。
    ========================================================================== */
 
 .intro {
-  --intro-bg:
-    radial-gradient(62% 46% at 50% 108%, rgba(158, 43, 37, .44) 0%, rgba(158, 43, 37, 0) 70%),
-    radial-gradient(46% 40% at 78% 6%, rgba(201, 162, 39, .11) 0%, rgba(201, 162, 39, 0) 70%),
-    radial-gradient(92% 82% at 50% 44%, rgba(22, 34, 50, .58) 0%, rgba(6, 9, 13, 0) 74%),
-    linear-gradient(180deg, #080C12 0%, #0A1018 46%, #0B0F14 100%);
-  --intro-font: "KaiTi", "STKaiti", "Kaiti SC", "KaiTi_GB2312", var(--serif, "SimSun", serif);
+  --intro-font: var(--serif);
+  --intro-ui: var(--sans);
+  --intro-gold: linear-gradient(180deg, #FFFFFF 0%, #F3E8D2 44%, #D8BD85 100%);
 
   position: fixed; inset: 0; z-index: 9000; overflow: hidden;
-  /* 根节点必须透明：两扇门滑开后要露出底下的首页；底色由 .intro__door / .intro__stage 提供 */
-  background: transparent; isolation: isolate;
-  /* CSS 兜底：即使 js/intro.js 没有运行，3.9s 后也自动淡出并放行点击（露出首页） */
-  animation: introFailsafe .01s linear 3.9s forwards;
+  background: #050506; isolation: isolate;
+  /* CSS 兜底：js/intro.js 没有运行或报错时，4.6s 后自动淡出并放行点击 */
+  animation: introFailsafe .01s linear 4.6s forwards;
 }
 @keyframes introFailsafe { to { opacity: 0; pointer-events: none; } }
 
-/* 开场期间：全站落雪（细雪 + 鼠标尾迹）抬到开场画面之上，让雪也落在宫门前；角色指针仍是最上层 */
+/* 开场期间：全站落雪（细雪 + 鼠标尾迹）落在开场画面之上；锁滚动 */
 html.intro-on #snow-ambient,
 html.intro-on #snow-cursor { z-index: 9001; }
 html.intro-on, html.intro-on body { overflow: hidden; }
 
-/* ---------- 两扇宫门 ---------- */
-.intro__door {
-  position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 1;
-  background: var(--intro-bg) left top / 100vw 100vh no-repeat;
-  transition: transform .86s cubic-bezier(.72, 0, .18, 1) .12s;
-  will-change: transform;
-}
-.intro__door--l { left: 0; }
-.intro__door--r { right: 0; background-position: right top; }
-/* 门缝处的细金线：开门时一闪而过 */
-.intro__door::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(232, 201, 106, .5) 22%, rgba(232, 201, 106, .5) 78%, transparent);
-}
-.intro__door--l::after { right: 0; }
-.intro__door--r::after { left: 0; }
-
-.intro.is-opening .intro__door--l { transform: translateX(-100.5%); }
-.intro.is-opening .intro__door--r { transform: translateX(100.5%); }
-.intro.is-skip .intro__door { transition-duration: .5s; transition-delay: 0s; }
-
-/* ---------- 门内画面 ---------- */
-.intro__stage {
-  position: absolute; inset: 0; z-index: 2; overflow: hidden;
-  display: grid; place-items: center;
-  background: var(--intro-bg) left top / 100vw 100vh no-repeat;
-  transition: opacity .42s ease, transform .42s var(--ease), filter .42s ease;
-}
-.intro.is-opening .intro__stage { opacity: 0; transform: translateY(-14px) scale(1.015); filter: blur(3px); }
-.intro.is-skip .intro__stage { transition-duration: .18s; }
-.intro.is-done { visibility: hidden; pointer-events: none; }
-
-/* 远山与沈水（纯 SVG，离线可用） */
-.intro__decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.intro__mountains {
-  position: absolute; left: 0; right: 0; bottom: 0; width: 100%;
-  height: clamp(170px, 34vh, 330px);
-  opacity: 0; transform: translateY(16px);
-  animation: introMtn 1.5s var(--ease) .1s forwards;
-}
-.intro__mountains .in-ridge,
-.intro__mountains .in-river { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.intro__mountains .in-ridge { animation: introDraw 1.9s ease .32s forwards; }
-.intro__mountains .in-river { animation: introDraw 2s cubic-bezier(.3, .1, .2, 1) .5s forwards; }
-.intro__mountains .in-river--2 { animation-delay: .74s; animation-duration: 2.1s; }
-@keyframes introMtn { to { opacity: 1; transform: none; } }
-@keyframes introDraw { to { stroke-dashoffset: 0; } }
-
-/* 顶部/底部压暗，让中间的字更亮 */
-.intro__stage::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+/* 唯一背景元素：一团极淡的暖光（margin 居中，不占用 transform） */
+.intro__glow {
+  position: absolute; left: 50%; top: 36%; width: min(92vw, 1040px); aspect-ratio: 1 / 1;
+  margin-left: calc(min(92vw, 1040px) / -2); margin-top: calc(min(92vw, 1040px) / -2);
+  border-radius: 50%;
   background:
-    radial-gradient(58% 52% at 50% 44%, rgba(8, 12, 18, 0) 0%, rgba(6, 9, 13, .42) 78%, rgba(5, 7, 10, .72) 100%),
-    linear-gradient(180deg, rgba(5, 8, 12, .55) 0%, rgba(5, 8, 12, 0) 26%, rgba(5, 8, 12, 0) 72%, rgba(5, 8, 12, .62) 100%);
+    radial-gradient(circle, rgba(232, 201, 106, .1) 0%, rgba(232, 201, 106, .035) 32%, rgba(232, 201, 106, 0) 62%),
+    radial-gradient(circle, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, 0) 58%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+html.intro-motion .intro__glow { opacity: 0; transform: scale(1.1); }
+
+/* 暗角：四周沉下去，中间亮起来 */
+.intro::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 88% at 50% 40%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .62) 100%);
 }
 
-/* ---------- 内容：小字题头 + 竖排楹联 + 朱印 ---------- */
+/* ---------- 内容 ---------- */
 .intro__inner {
-  position: relative; z-index: 3;
-  display: flex; flex-direction: column; align-items: center;
-  gap: clamp(14px, 2.4vh, 26px);
-  padding: 5vh 20px 11vh;
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; padding: 4vh 24px 10vh; text-align: center;
 }
+
 .intro__kicker {
-  display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px);
-  font-family: var(--serif); font-weight: 700;
-  font-size: clamp(10px, 1.02vw, 12.5px); letter-spacing: .56em; text-indent: .56em;
-  color: rgba(232, 201, 106, .86);
-  opacity: 0; animation: introFade .8s ease .08s forwards;
+  margin: 0 0 clamp(8px, 1.4vh, 16px);
+  font-family: var(--intro-ui); font-size: clamp(11px, 1vw, 13px); font-weight: 500;
+  letter-spacing: .5em; padding-left: .5em; color: rgba(245, 245, 247, .5);
+  will-change: transform, opacity;
 }
-.intro__kicker i {
-  width: clamp(22px, 4vw, 58px); height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, .68));
-}
-.intro__kicker i:last-child { background: linear-gradient(90deg, rgba(201, 162, 39, .68), transparent); }
+html.intro-motion .intro__kicker { opacity: 0; transform: translateY(10px); }
 
-.intro__couplet {
-  display: flex; flex-direction: row-reverse; align-items: flex-start;
-  gap: clamp(24px, 4.8vw, 70px);
+/* 大字「盛京」：白到暖金的渐变，逐字落定 */
+.intro__title {
+  display: flex; gap: clamp(4px, 1.4vw, 18px);
+  margin: 0; font-family: var(--intro-font); font-weight: 700;
+  font-size: clamp(5rem, min(18vw, 28vh), 14rem); line-height: 1; letter-spacing: 0;
+  filter: drop-shadow(0 18px 60px rgba(232, 201, 106, .14));
 }
-.intro__col {
-  display: flex; flex-direction: column; align-items: center;
-  gap: clamp(3px, .85vh, 9px);
-  font-family: var(--intro-font); font-weight: 400;
-  font-size: clamp(2.05rem, min(4.25vw, 7vh), 3.6rem);
-  line-height: 1.06; letter-spacing: 0; color: #F3EAD9;
+.intro__tch {
+  display: inline-block; padding: 0 .01em .04em;
+  background: var(--intro-gold);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  will-change: transform, opacity;
 }
-.intro__col span {
-  display: block; opacity: 0;
-  transform: translate3d(0, 18px, 0); filter: blur(9px);
-  text-shadow: 0 2px 22px rgba(0, 0, 0, .55);
-  animation: introChar .62s var(--ease) both;
-}
-/* 上联（右）：山海有情 天辽地宁 —— 先出；下联（左）：沈水之阳 我心向往 —— 后应 */
-.intro__col--up span { animation-delay: calc(.18s + var(--i) * .075s); }
-.intro__col--down span { animation-delay: calc(.52s + var(--i) * .075s); }
-.intro__col--down { color: #EFE6D6; }
-@keyframes introChar {
-  0% { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(9px); }
-  62% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
+html.intro-motion .intro__tch { opacity: 0; transform: translateY(26px) scale(1.045); }
 
-/* 朱印：盛京 */
+/* 金线 */
+.intro__rule {
+  display: block; width: clamp(36px, 4.4vw, 52px); height: 1px;
+  margin: clamp(14px, 2.2vh, 26px) 0 clamp(12px, 2vh, 22px);
+  background: linear-gradient(90deg, rgba(216, 189, 133, 0), rgba(216, 189, 133, .95) 50%, rgba(216, 189, 133, 0));
+  transform-origin: 50% 50%;
+}
+html.intro-motion .intro__rule { transform: scaleX(0); }
+
+/* 楹联两行：整行浮现，宽字距 */
+.intro__couplet { display: flex; flex-direction: column; align-items: center; gap: clamp(2px, .9vh, 8px); }
+.intro__line {
+  margin: 0; font-family: var(--intro-font); font-weight: 400;
+  font-size: clamp(1rem, min(1.5vw, 2.4vh), 1.24rem);
+  line-height: 1.9; letter-spacing: .3em; padding-left: .3em;
+  color: rgba(245, 245, 247, .74);
+  will-change: transform, opacity;
+}
+html.intro-motion .intro__line { opacity: 0; transform: translateY(14px); }
+
+/* 朱印落款：全画面唯一的颜色 */
 .intro__seal {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: clamp(40px, min(4.2vw, 6vh), 56px); aspect-ratio: 1 / 1.3;
-  margin-top: clamp(2px, .8vh, 8px);
+  width: clamp(34px, 3.2vw, 40px); aspect-ratio: 1 / 1.3;
+  margin-top: clamp(12px, 2.2vh, 22px);
   background: #A3251F; color: #FBEFE0;
-  font-family: var(--serif); font-weight: 700;
-  font-size: clamp(14px, min(1.62vw, 2.3vh), 20px); line-height: 1.16;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px rgba(255, 240, 222, .82), 0 8px 22px rgba(158, 43, 37, .4);
-  opacity: 0;
-  animation: introSeal .52s cubic-bezier(.2, .8, .3, 1) 1.5s both;
+  font-family: var(--intro-font); font-weight: 700;
+  font-size: clamp(12px, 1.2vw, 15px); line-height: 1.18;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 240, 222, .8), 0 6px 18px rgba(0, 0, 0, .45);
+  transform: rotate(-3deg);
+  will-change: transform, opacity;
 }
-@keyframes introSeal {
-  0% { opacity: 0; transform: scale(1.85) rotate(-9deg); filter: blur(3px); }
-  58% { opacity: 1; transform: scale(.94) rotate(-2deg); filter: blur(0); }
-  78% { transform: scale(1.04) rotate(-3.4deg); }
-  100% { opacity: 1; transform: scale(1) rotate(-3deg); filter: blur(0); }
-}
-@keyframes introFade { to { opacity: 1; } }
+html.intro-motion .intro__seal { opacity: 0; }
 
 /* 跳过提示 */
 .intro__skip {
-  position: absolute; left: 50%; bottom: clamp(20px, 4.2vh, 40px); z-index: 4;
+  position: absolute; left: 50%; bottom: clamp(20px, 4.2vh, 40px); z-index: 3;
   transform: translateX(-50%);
-  font-size: 11px; letter-spacing: .4em; text-indent: .4em; white-space: nowrap;
-  color: rgba(237, 232, 223, .52);
-  opacity: 0; animation: introFade .9s ease 1.6s forwards;
+  font-family: var(--intro-ui);
+  font-size: 11px; letter-spacing: .34em; text-indent: .34em; white-space: nowrap;
+  color: rgba(237, 232, 223, .46);
+  opacity: 0; animation: introFade .9s ease 2.2s forwards;
 }
+@keyframes introFade { to { opacity: 1; } }
 .intro.is-opening .intro__skip { animation: none; opacity: 0; }
 
+/* 退场（静态降级 / 无 Motion 回退时用 CSS 淡出） */
+.intro.is-cut { opacity: 0; transition: opacity .45s var(--ease); pointer-events: none; }
+
 /* ---------- 矮屏（横屏手机、小窗口） ---------- */
-@media (max-height: 560px) {
-  .intro__inner { gap: 10px; padding: 3vh 16px 8vh; }
-  .intro__col { font-size: clamp(1.25rem, 5.6vh, 2rem); gap: 2px; }
-  .intro__seal { width: 34px; font-size: 13px; margin-top: 2px; }
+@media (max-height: 620px) {
+  .intro__inner { padding: 3vh 16px 8vh; }
+  .intro__title { font-size: clamp(3.6rem, min(14vw, 24vh), 7rem); }
+  .intro__rule { margin: 10px 0; }
+  .intro__seal { margin-top: 10px; }
   .intro__skip { bottom: 10px; }
 }
 @media (max-width: 420px) {
-  .intro__couplet { gap: 26px; }
-  .intro__col span { text-shadow: 0 2px 16px rgba(0, 0, 0, .6); }
+  .intro__title { font-size: clamp(4.4rem, 24vw, 7rem); }
+  .intro__line { font-size: 1rem; letter-spacing: .2em; padding-left: .2em; }
 }
 
-/* ---------- 减少动态效果（系统「关闭动画效果」/ prefers-reduced-motion） ----------
-   不跳过开场，而是改为「静态定格 + 淡出」：直接给出完整构图（联句 / 朱印 / 远山），不做位移动画，
-   约 2.2s 后淡出；仍可点击跳过。html.intro-calm 由 index.html 的内联脚本在首次绘制前加上；
-   地址带 ?motion=1 可强制播放完整动效（方便系统关了动画的用户预览）。 */
-html.intro-calm .intro * { animation: none !important; }
-html.intro-calm .intro { animation: introFailsafe .01s linear 4.8s forwards !important; }
-html.intro-calm .intro__col span,
-html.intro-calm .intro__seal,
-html.intro-calm .intro__kicker,
-html.intro-calm .intro__skip { opacity: 1 !important; transform: none !important; filter: none !important; }
-html.intro-calm .intro__seal { transform: rotate(-3deg) !important; }
-html.intro-calm .intro__mountains { opacity: 1 !important; transform: none !important; }
-html.intro-calm .in-ridge,
-html.intro-calm .in-river { stroke-dashoffset: 0 !important; }
-html.intro-calm .intro.is-cut { opacity: 0; transition: opacity .45s ease; }
-html.intro-calm .intro.is-cut .intro__skip { animation: none !important; opacity: 0 !important; }
+/* ---------- 减少动态效果：静态定格 + 淡出（?motion=1 可豁免） ---------- */
+html.intro-calm .intro * { animation: none !important; transition: none !important; }
+html.intro-calm .intro { animation: introFailsafe .01s linear 4.6s forwards !important; }
+html.intro-calm .intro__skip { opacity: 1 !important; }
+html.intro-calm .intro.is-cut { opacity: 0 !important; transition: opacity .45s ease !important; }
+html.intro-calm .intro.is-cut .intro__skip { opacity: 0 !important; }

@@ -591,3 +591,9 @@ ul, ol { padding: 0; list-style: none; }
   .hero-title .ch { opacity: 1; transform: none; }
   #snow-ambient, #snow-wall, #snow-cursor { display: none; }
 }
+/* ---------- Motion 按钮弹簧（js/motion-buttons.js） ---------- */
+html.motion-btns .btn,
+html.motion-btns .btn-primary-gold,
+html.motion-btns .btn-secondary-gold {
+  transition-property: box-shadow, background, color, border-color;
+}
