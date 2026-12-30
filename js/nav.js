@@ -412,9 +412,16 @@
             <a href="${root}index.html#gate">盛京四门</a>
           </div>
         </div>
+        <div class="foot-legal" role="note" aria-label="网页著作权声明">
+          <span class="foot-legal-mark" aria-hidden="true">©</span>
+          <div>
+            <b>网页著作权声明</b>
+            <p>本网站由刘诗瑀、金美含、李勇澎共同设计与开发，页面设计、原创文字内容及前端代码的著作权归三人共同所有（标注来源的图片版权归原作者所有）。未经书面许可，任何单位或个人不得转载、摘编、复制或用于商业用途；转载请注明出处。</p>
+          </div>
+        </div>
         <div class="foot-bottom">
-          <span>© ${year} 盛京 · 沈阳　|　原生多页静态站</span>
-          <span class="clock">沈阳时间　<b data-clock>--:--:--</b></span>
+          <span>Copyright © ${year} 盛京 · 沈阳　|　刘诗瑀　金美含　李勇澎　All Rights Reserved.</span>
+          <span class="clock">北京时间　<b data-clock>--:--:--</b></span>
           <span>向下扎根，向上生长</span>
         </div>
       </div>

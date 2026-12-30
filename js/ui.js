@@ -2,7 +2,7 @@
    ui.js —— 全站交互增强
    1) 首屏标题逐字入场   2) 滚动进场 [data-reveal]   3) 视差
    4) 数字滚动           5) 首页视频控制            6) 年轮进度线
-   7) 跑马灯无缝克隆     8) 四门导览鼠标跟随预览    9) 沈阳时间
+   7) 跑马灯无缝克隆     8) 四门导览鼠标跟随预览    9) 北京时间（东八区）
    10) 滚动进度条 / 回到顶部 / 导航滚动态
    ========================================================================== */
 (function () {
@@ -291,7 +291,7 @@
     window.addEventListener('scroll', hide, { passive: true });
   }
 
-  /* ---------- 9. 沈阳时间（固定东八区，不依赖访客所在时区） ---------- */
+  /* ---------- 9. 北京时间（固定东八区，不依赖访客所在时区） ---------- */
   function initClock() {
     const clocks = $$('[data-clock]');
     const nowEls = $$('[data-now]');
@@ -310,7 +310,7 @@
     }
     function tick() {
       const now = new Date();
-      // 用 UTC+8 偏移换算，保证任何时区打开都显示沈阳当地时间
+      // 用 UTC+8 偏移换算，保证任何时区打开都显示北京时间
       const bj = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
       const h = bj.getHours(), m = bj.getMinutes(), s = bj.getSeconds();
       const time = `${pad(h)}:${pad(m)}:${pad(s)}`;
